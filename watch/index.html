@@ -151,7 +151,7 @@ function start(){const x=cur();$('play').style.display='none';$('poster').style.
  if(player&&player.loadVideoById){player.loadVideoById(x.v);return}
  if(!apiReady){if(!window.__yt){window.__yt=1;const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)}return}
  const d=document.createElement('div');d.id='yt';$('frame').prepend(d);
- player=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:x.v,playerVars:{autoplay:1,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3},
+ player=new YT.Player('yt',{videoId:x.v,playerVars:{origin:location.origin,autoplay:1,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3},
   events:{onStateChange:e=>{if(e.data===0)step(1)}}})}
 window.onYouTubeIframeAPIReady=()=>{apiReady=true;if(wantPlay)start()};
 function pick(l,i,play){curL=l;I=i;show(play)}
