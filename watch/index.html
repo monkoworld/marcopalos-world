@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f6">
+<title>Watch · Marco Palos</title>
+<link rel="stylesheet" href="../nav.css">
+<script src="../nav.js"></script>
+<link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f7f6;--ink:#141617;--mute:#5f6869;--teal:#12a5ae;--deep:#0c7f87;--warm:#ffb46a;--gx:max(4vw,16px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);overflow-x:clip}
+body{min-height:100svh;background:radial-gradient(80% 50% at 50% 30%,#fff,rgba(255,255,255,0) 70%),var(--bg);color:var(--ink);font:400 16px/1.5 Jost,'Century Gothic',Futura,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.top{position:sticky;z-index:9;top:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(12px + env(safe-area-inset-top,0px)) var(--gx) 12px;background:linear-gradient(180deg,var(--bg) 80%,rgba(246,247,246,0))}
+.mark{text-decoration:none;font-weight:500;font-size:14px;letter-spacing:.42em;white-space:nowrap}
+.wrap{display:grid;gap:22px;padding:6px var(--gx) calc(40px + env(safe-area-inset-bottom,0px));max-width:1440px;margin:0 auto}
+@media(min-width:960px){.wrap{grid-template-columns:minmax(0,1fr) 380px;gap:44px;align-items:start;padding-top:18px}.side{position:sticky;top:84px;max-height:calc(100svh - 100px);display:flex;flex-direction:column}}
+/* the screen: projected into the room, light spilling around it */
+.stage{position:relative}
+.screen{position:relative;margin:0 auto;aspect-ratio:16/9;width:100%;transition:width .6s cubic-bezier(.2,.7,.2,1),aspect-ratio .6s cubic-bezier(.2,.7,.2,1)}
+.screen.tall{aspect-ratio:9/16;width:min(100%,calc((100svh - 230px)*.5625))}
+@media(max-width:959px){.top{flex-direction:column;align-items:stretch;gap:8px}.mark{text-align:center;font-size:13px}.stage{position:sticky;top:96px;z-index:5;margin:0 calc(var(--gx)*-1);padding:0 var(--gx) 10px;background:linear-gradient(180deg,var(--bg) 85%,rgba(246,247,246,0))}.screen.tall{width:min(100%,calc(52svh*.5625))}}
+.spill{position:absolute;inset:-12% -10%;background:var(--glow) center/cover;filter:blur(38px) saturate(1.3) brightness(1.25);opacity:.55;pointer-events:none;transition:opacity 1s;-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent);mask-image:radial-gradient(closest-side,#000 40%,transparent)}
+.frame{position:absolute;inset:0;overflow:hidden;border-radius:2px;background:#0d0f10;box-shadow:0 30px 60px -34px rgba(20,40,42,.55)}
+.frame iframe,.frame #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
+.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(closest-side,rgba(0,0,0,.18),rgba(0,0,0,0))}
+.play span{display:grid;place-items:center;width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 10px 30px -10px rgba(0,0,0,.5);transition:transform .25s}
+.play span:after{content:"";margin-left:5px;border-left:20px solid var(--ink);border-top:12px solid transparent;border-bottom:12px solid transparent}
+.play:hover span{transform:scale(1.06)}
+.splice{position:absolute;inset:0;background:#fff7e8;opacity:0;pointer-events:none}
+.splice.go{animation:splice .55s ease}
+@keyframes splice{0%{opacity:0}25%{opacity:.85}100%{opacity:0}}
+.now{margin-top:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.now .k{font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--deep)}
+.now h1{font-weight:300;font-size:clamp(24px,3vw,38px);line-height:1.15;letter-spacing:.03em;margin-top:4px}
+.ctl{display:flex;gap:8px;flex:none}
+.ctl button{width:42px;height:42px;border-radius:3px;background:linear-gradient(180deg,#fff,#f1f4f3);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(20,30,32,.07),0 8px 14px -9px rgba(20,48,50,.35);font-size:17px}
+.ctl button:active{transform:translateY(1px)}
+@media(max-width:959px){.now{margin-top:12px}.now h1{font-size:22px}}
+/* playlist */
+.tabs{display:flex;gap:8px}
+.tabs button{flex:1;height:38px;border-radius:3px;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);background:linear-gradient(180deg,#fff,#f4f6f5);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(20,30,32,.06),0 8px 14px -10px rgba(20,48,50,.3);position:relative;overflow:hidden}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.tabs button:after{content:"";position:absolute;left:50%;right:50%;bottom:0;height:2px;background:var(--teal);transition:left .35s,right .35s}
+.tabs button[aria-selected=true]:after{left:14%;right:14%}
+.list{list-style:none;margin-top:14px;display:grid;gap:4px;overflow:auto;overscroll-behavior:contain;padding:2px 2px 8px;scrollbar-width:thin}
+.it{display:grid;grid-template-columns:128px 1fr;gap:14px;align-items:center;padding:8px;border-radius:3px;cursor:pointer;transition:background .25s;text-align:left;width:100%}
+.it:hover{background:rgba(255,255,255,.8)}
+.it.on{background:#fff;box-shadow:0 0 0 1px rgba(20,30,32,.06),0 10px 18px -12px rgba(20,48,50,.3),inset 3px 0 0 var(--teal)}
+.th{position:relative;aspect-ratio:16/9;border-radius:2px;overflow:hidden;background:#e7ebea}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th i{position:absolute;right:5px;bottom:5px;font-style:normal;font-size:9.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(10,12,13,.55);padding:2px 6px;border-radius:2px}
+.it.on .th:after{content:"";position:absolute;inset:0;background:rgba(18,165,174,.18)}
+.it b{display:block;font-weight:400;font-size:15px;line-height:1.3}
+.it small{display:block;margin-top:3px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+@media(max-width:959px){.it{grid-template-columns:112px 1fr}}
+.more{display:block;margin-top:14px;text-align:center;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);text-decoration:none}
+.more:hover{color:var(--deep)}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="../" data-back>MARCO PALOS</a>
+  <nav class="mnav"><a href="../music/">Music</a><a class="on" href="./">Watch</a><a href="https://phatcatswinger.com/shows" target="_blank" rel="noopener">Shows</a><a href="../story/">Story</a><a href="#" aria-disabled="true">Join</a></nav>
+</header>
+
+<main class="wrap">
+  <section class="stage" aria-label="Now playing">
+    <div class="screen" id="screen">
+      <div class="spill" id="spill"></div>
+      <div class="frame" id="frame">
+        <img class="poster" id="poster" alt="">
+        <button class="play" id="play" aria-label="Play"><span></span></button>
+        <div class="splice" id="splice"></div>
+      </div>
+    </div>
+    <div class="now">
+      <div><div class="k" id="nk"></div><h1 id="nt"></h1></div>
+      <div class="ctl"><button id="prev" aria-label="Previous video">&larr;</button><button id="next" aria-label="Next video">&rarr;</button></div>
+    </div>
+  </section>
+
+  <aside class="side" aria-label="Playlist">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <ul class="list" id="list" role="list"></ul>
+    <a class="more" href="https://youtube.com/@themarcopalos" target="_blank" rel="noopener">Everything on YouTube</a>
+  </aside>
+</main>
+
+<script>
+// v = YouTube id, s = vertical short
+const LISTS=[
+ {n:'Music videos',items:[
+  {v:'wHAVo3HyZuI',t:'Forever Wild',k:'Music video · 2024'},
+  {v:'k_YV0uQB9KM',t:'Slow Down',k:'Lyric video · the Adirondacks'},
+  {v:'udkdHX3H47o',t:"A Place We Don't Know",k:'Animated lyric video'},
+  {v:'zb0M5O2Py-I',t:'A Million To One',k:'First look',s:1},
+  {v:'3hXJRQuM-Aw',t:'Coffee Hula',k:'Original'},
+  {v:'ecGb0yd_88Y',t:'Till There Was You',k:'Live · Paris at sunset'}
+ ]},
+ {n:'Sessions',items:[
+  {v:'nRFOXB3FTT8',t:'5am, Los Angeles and Brazil',k:'Recorded at the same time',s:1},
+  {v:'R2ltWGux-7Q',t:'Voice memo, day 1',k:'Unreleased idea',s:1},
+  {v:'HqvjZZ9NWdo',t:'Voice memo, day 3',k:'Unreleased idea',s:1},
+  {v:'6tm8yNTau7k',t:'Voice memo, day 4',k:'Unreleased idea',s:1},
+  {v:'yQSeUFu6U7U',t:'The band showed up',k:'Session',s:1},
+  {v:'ZscZ96eT2Jc',t:'Sessions around the world',k:'Session',s:1},
+  {v:'xd01qDkit4g',t:'Film it in nature',k:'Behind the scenes',s:1},
+  {v:'WttYpw2tQmY',t:'Her first song',k:'Songwriting',s:1},
+  {v:'blSwkifPKqc',t:'Supervisor Hera',k:'Songwriting'}
+ ]},
+ {n:'On the road',items:[
+  {v:'2NPSKhtZGcc',t:'High Rockabilly 2017',k:'Friends, cafés and rock n’ roll'},
+  {v:'lKwe6_3CJcE',t:"The Rip'em Ups · Prissy Missy",k:'Live · High Rockabilly'},
+  {v:'spF1v7WJgy8',t:"Bill Haley's bassist",k:'Live · a birthday on stage'},
+  {v:'70czaJk9ftE',t:"It's Pat Boone",k:'On the road'},
+  {v:'xU3usmoRwxM',t:'Four minutes with Christian McBride',k:'Wisdom'},
+  {v:'tG2N0eloAyg',t:'A greeting from Amsterdam',k:'Travel'},
+  {v:'jskypCo7v2k',t:'Detroit light tunnel',k:'Travel'},
+  {v:'SlQJt95Drnc',t:"It's a long shot",k:'On the road'},
+  {v:'2ov0VE6Rupc',t:'Happy Birthday, Pops',k:'For my dad'},
+  {v:'WfiLjo6FI-w',t:'Making the cold call',k:'For musicians'}
+ ]}
+];
+const $=x=>document.getElementById(x);
+const th=v=>`https://i.ytimg.com/vi/${v}/hqdefault.jpg`, big=v=>`https://i.ytimg.com/vi/${v}/maxresdefault.jpg`;
+let L=0,I=0,player=null,apiReady=false,wantPlay=false;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function tabs(){$('tabs').innerHTML=LISTS.map((l,i)=>`<button role="tab" aria-selected="${i===L}" data-l="${i}">${l.n}</button>`).join('')}
+let shown=0;
+function list(){shown=L;$('list').innerHTML=LISTS[L].items.map((x,i)=>`<li><button class="it" data-i="${i}"><span class="th"><img loading="lazy" src="${th(x.v)}" alt=""><i>${x.s?'Short':'Video'}</i></span><span><b>${esc(x.t)}</b><small>${esc(x.k)}</small></span></button></li>`).join('');mark()}
+function mark(){document.querySelectorAll('.it').forEach(b=>b.classList.toggle('on',shown===curL&&+b.dataset.i===I))}
+let curL=0;
+function cur(){return LISTS[curL].items[I]}
+function show(play){const x=cur();
+ $('screen').classList.toggle('tall',!!x.s);
+ $('spill').style.setProperty('--glow',`url(${th(x.v)})`);
+ $('nt').textContent=x.t;$('nk').textContent=x.k;
+ const s=$('splice');s.classList.remove('go');void s.offsetWidth;s.classList.add('go');
+ mark();
+ try{history.replaceState(null,'','#'+x.v)}catch(e){}
+ if(play){wantPlay=true;start()}else{
+  const p=$('poster');p.onerror=()=>{p.onerror=null;p.src=th(x.v)};p.onload=()=>{if(p.naturalWidth<200&&p.src!==th(x.v))p.src=th(x.v)};p.src=x.s?th(x.v):big(x.v);p.style.opacity=1;$('play').style.display=''}}
+function start(){const x=cur();$('play').style.display='none';$('poster').style.opacity=0;
+ if(player&&player.loadVideoById){player.loadVideoById(x.v);return}
+ if(!apiReady){if(!window.__yt){window.__yt=1;const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t)}return}
+ const d=document.createElement('div');d.id='yt';$('frame').prepend(d);
+ player=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',videoId:x.v,playerVars:{autoplay:1,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3},
+  events:{onStateChange:e=>{if(e.data===0)step(1)}}})}
+window.onYouTubeIframeAPIReady=()=>{apiReady=true;if(wantPlay)start()};
+function pick(l,i,play){curL=l;I=i;show(play)}
+function step(d){const n=LISTS[curL].items.length;let i=I+d;if(i<0||i>=n){curL=(curL+(d>0?1:LISTS.length-1))%LISTS.length;i=d>0?0:LISTS[curL].items.length-1;L=curL;tabs();list()}I=i;show(true);
+ const el=document.querySelector(`.it[data-i="${I}"]`);if(el&&shown===curL)el.scrollIntoView({block:'nearest',behavior:'smooth'})}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;L=+b.dataset.l;tabs();list()};
+$('list').onclick=e=>{const b=e.target.closest('.it');if(!b)return;pick(L,+b.dataset.i,true);if(innerWidth<960)scrollTo({top:0,behavior:'smooth'})};
+$('play').onclick=()=>{wantPlay=true;start()};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+// open a shared link to a video
+const h=location.hash.slice(1);LISTS.forEach((l,li)=>l.items.forEach((x,i)=>{if(x.v===h){curL=L=li;I=i}}));
+tabs();list();show(false);
+</script>
+</body>
+</html>
