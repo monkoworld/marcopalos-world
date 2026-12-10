@@ -69,12 +69,12 @@ button,a{font:inherit;color:inherit}
 <style>
 /* the menu lives on the floor as a dock (shared styles in nav.css) */
 .base{bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:0 10px}
-.dk.snd{flex:0 0 40px;border-radius:50%}
+.dk.snd{flex:0 0 44px}
 .dk.snd svg{width:19px;height:19px;fill:none;stroke:#2b3133;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .dk.snd .spk{fill:#2b3133;stroke:none}
 .dk.snd .on{display:none}.dk.snd[aria-pressed=true] .on{display:block;stroke:var(--teal)}.dk.snd[aria-pressed=true] .off{display:none}
 .dk.snd[aria-pressed=true]{box-shadow:inset 0 1px 0 #fff,0 0 0 1.5px var(--teal),0 10px 16px -10px rgba(20,48,50,.32)}
-@media(min-width:701px){.dk.m,.dk.main{display:none}.dock{max-width:300px}}
+@media(min-width:701px){.dk.m,.dk.main{display:none}.dock{background:none;box-shadow:none;padding:0}.dock{max-width:300px}}
 </style>
 </head>
 <body>
@@ -89,9 +89,9 @@ button,a{font:inherit;color:inherit}
  <h1 class="name" id="nm" aria-label="Marco Palos"></h1>
  <div class="sub"><span>Singer</span><span>Songwriter</span><span>Performer</span></div></div>
 <div class="base"><nav class="dock" aria-label="Main">
- <a class="dk m" href="music/">Music</a><a class="dk m" href="watch/">Watch</a>
- <a class="dk main on" href="./" aria-current="page" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h5V14.5h3v5.8h5V11h2.7z"/></svg>Home</a>
- <a class="dk m" href="shows/">Shows</a><a class="dk m" href="story/">Story</a>
+ <a class="dk m" href="music/"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Music</span></a><a class="dk m" href="watch/"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg><span>Watch</span></a>
+ <a class="dk main on" href="./" aria-current="page" aria-label="Home"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 10v10h11V10"/></svg><span>Home</span></a>
+ <a class="dk m" href="shows/"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-7.5-7-12a7 7 0 0 1 14 0c0 4.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Shows</span></a><a class="dk m" href="story/"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><span>Story</span></a>
  <button id="snd" class="dk snd" aria-pressed="false" aria-label="Sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16.5 9.5l5 5m0-5l-5 5"/></svg></button>
 </nav></div>
 <audio id="amb" src="ambient.mp3" loop preload="none"></audio>
