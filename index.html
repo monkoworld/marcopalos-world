@@ -66,6 +66,16 @@ button,a{font:inherit;color:inherit}
 @media(max-width:700px){.name{flex-direction:column;align-items:stretch;font-size:clamp(44px,17.5vw,84px);line-height:.95}.wd{display:flex;justify-content:space-between}.gap{display:none}.sub{font-size:11px;letter-spacing:.18em}.st{font-size:17px}.acts button{padding:0 16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.film,.base,.l,.sub,.beam,.dust,.edge{opacity:1}}
 </style>
+<style>
+/* the menu lives on the floor as a dock (shared styles in nav.css) */
+.base{bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:0 10px}
+.dk.snd{flex:0 0 40px;border-radius:50%}
+.dk.snd svg{width:19px;height:19px;fill:none;stroke:#2b3133;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dk.snd .spk{fill:#2b3133;stroke:none}
+.dk.snd .on{display:none}.dk.snd[aria-pressed=true] .on{display:block;stroke:var(--teal)}.dk.snd[aria-pressed=true] .off{display:none}
+.dk.snd[aria-pressed=true]{box-shadow:inset 0 1px 0 #fff,0 0 0 1.5px var(--teal),0 10px 16px -10px rgba(20,48,50,.32)}
+@media(min-width:701px){.dk.m{display:none}.dock{max-width:300px}}
+</style>
 </head>
 <body>
 <div class="void" id="void">
@@ -75,10 +85,15 @@ button,a{font:inherit;color:inherit}
  <div class="dust" id="dust"></div>
  <button class="edge l" id="prev" aria-label="Look left">&larr;</button><button class="edge r" id="next" aria-label="Look right">&rarr;</button>
 </div>
-<div class="top"><nav class="mnav" style="--nd:3.6s"><a href="music/">Music</a><a href="watch/">Watch</a><a href="shows/">Shows</a><a href="story/">Story</a><a href="#" aria-disabled="true">Join</a></nav>
+<div class="top"><nav class="mnav" style="--nd:3.6s"><a href="music/">Music</a><a href="watch/">Watch</a><a href="shows/">Shows</a><a href="story/">Story</a></nav>
  <h1 class="name" id="nm" aria-label="Marco Palos"></h1>
  <div class="sub"><span>Singer</span><span>Songwriter</span><span>Performer</span></div></div>
-<div class="base"><div class="acts"><button class="main" onclick="var a=document.querySelector('.mnav a');a.click()">Listen</button><button id="snd" aria-pressed="false">Sound off</button></div></div>
+<div class="base"><nav class="dock" aria-label="Main">
+ <a class="dk m" href="music/">Music</a><a class="dk m" href="watch/">Watch</a>
+ <a class="dk main" href="music/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Listen</a>
+ <a class="dk m" href="shows/">Shows</a><a class="dk m" href="story/">Story</a>
+ <button id="snd" class="dk snd" aria-pressed="false" aria-label="Sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16.5 9.5l5 5m0-5l-5 5"/></svg></button>
+</nav></div>
 <audio id="amb" src="ambient.mp3" loop preload="none"></audio>
 <script>
 {
@@ -110,7 +125,7 @@ addEventListener('pointerup',e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0;i
 V.addEventListener('wheel',e=>{e.preventDefault();if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){ty=Math.max(-lim(),Math.min(lim(),ty-e.deltaX*.08));clearTimeout(V._w);V._w=setTimeout(()=>to(Math.round(-ty/step+mid)),180)}else td=Math.max(-200,Math.min(R*.8,td-e.deltaY*.8));go()},{passive:false});
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft')document.getElementById('prev').click();if(e.key==='ArrowRight')document.getElementById('next').click();if(e.key==='ArrowUp'){td=Math.min(R*.8,td+120);go()}if(e.key==='ArrowDown'){td=Math.max(-200,td-120);go()}});
 const amb=document.getElementById('amb'),snd=document.getElementById('snd');amb.volume=.55;
-snd.onclick=()=>{const on=amb.paused;if(on){amb.play().catch(()=>{});}else amb.pause();snd.textContent=on?'Sound on':'Sound off';snd.setAttribute('aria-pressed',on)};
+snd.onclick=()=>{const on=amb.paused;if(on){amb.play().catch(()=>{});}else amb.pause();snd.setAttribute('aria-label',on?'Sound on':'Sound off');snd.setAttribute('aria-pressed',on)};
 const ro=new ResizeObserver(size);ro.observe(V);
 }
 </script>

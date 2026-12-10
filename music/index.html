@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Music · Marco Palos</title><link rel="stylesheet" href="../nav.css"><script src="../nav.js"></script><style>@media(hover:none){.mirror,.beam,.motes{display:none!important}.bob{animation:none!important}}</style><meta name="theme-color" content="#f6f7f6"></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Music · Marco Palos</title><link rel="stylesheet" href="../nav.css"><script src="../nav.js"></script><style>@media(max-width:700px){.room{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}}@media(hover:none){.mirror,.beam,.motes{display:none!important}.bob{animation:none!important}}</style><meta name="theme-color" content="#f6f7f6"></head><body>
 <meta name="claude:search" content="Interactive record library for singer-songwriter Marco Palos, set in an endless white construct room. Fifteen releases stand on a glossy reflective floor along one turquoise line; glide across the shelf and the records lean out like flipping a crate, pinch into a 3D crate, then open a release with its vinyl sliding out, story, credits and listen links. Thin vinyl jackets show their edges and the disc inside as the view tilts with the phone or a drag. Song titles and lyric fragments float in the distance, like the white loading room in The Matrix.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -145,7 +145,7 @@ header p{color:var(--mute);font-size:14px;letter-spacing:.06em}
     <i class="door" style="left:9%;--w:16px;--h:17vh"></i><i class="door" style="left:21%;--w:9px;--h:11vh"></i>
     <i class="door" style="right:21%;--w:9px;--h:11vh"></i><i class="door" style="right:9%;--w:16px;--h:17vh"></i>
   </div>
-  <header><a class="mark d" href="../" data-back style="color:inherit;text-decoration:none;pointer-events:auto" aria-label="Back to the world of Marco Palos">Marco Palos</a><nav class="mnav"><a class="on" href="./">Music</a><a href="../watch/">Watch</a><a href="../shows/">Shows</a><a href="../story/">Story</a><a href="#" aria-disabled="true">Join</a></nav></header>
+  <header><a class="mark d" href="../" data-back style="color:inherit;text-decoration:none;pointer-events:auto" aria-label="Back to the world of Marco Palos">Marco Palos</a><div class="pg">Music</div><nav class="mnav"><a class="on" href="./">Music</a><a href="../watch/">Watch</a><a href="../shows/">Shows</a><a href="../story/">Story</a></nav></header>
   <div class="stage" id="stage" role="listbox" aria-label="Record library" tabindex="0">
     <div class="wordsL" id="wordsL" aria-hidden="true"><div class="words" id="words"></div></div>
     <div class="mirror" id="mirror" aria-hidden="true"></div>
@@ -216,8 +216,8 @@ function words(){seed=7;const placed=[],out=[],lim=W<600?11:16;
    out.push(`<span class="w" style="transform:translate3d(${(sx/f).toFixed(0)}px,${(sy/f).toFixed(0)}px,${zd.toFixed(0)}px) translateX(-50%);--fs:${fs}px;--c:${i%7===3?'rgba(18,165,174,.6)':`hsl(185 6% ${lt}%)`};--du:${(7+rnd()*7).toFixed(1)}s;--de:${(-rnd()*8).toFixed(1)}s"><i>${esc(w)}</i></span>`);break}}
  $('words').innerHTML=out.join('')}
 function size(){W=stage.clientWidth;H=stage.clientHeight;const ph=W<600;
- S=Math.round(ph?Math.min(W*.56,H*.35,260):Math.min(W*.28,H*.42,380));T=Math.round(cl(S*.028,6,10));G=Math.round(cl(S*.024,5,9));PITCH=Math.min(T+G+S*.06,(ph?W*.64:W*.6)/N);
- cy=Math.round(H*(ph?.44:.4));fy=cy+S/2;
+ S=Math.round(ph?Math.min(W*.62,H*.42,300):Math.min(W*.28,H*.42,380));T=Math.round(cl(S*.028,6,10));G=Math.round(cl(S*.024,5,9));PITCH=Math.min(T+G+S*.06,(ph?W*.64:W*.6)/N);
+ cy=Math.round(H*(ph?.5:.4));fy=cy+S/2;
  stage.style.cssText+=`;--S:${S}px;--T:${T}px;--cy:${cy}px;--fy:${fy}px;--capy:${Math.round(fy+S*.42)}px`;
  const m=`linear-gradient(to bottom,transparent ${fy-S*.5}px,#000 ${fy}px)`;mirror.style.webkitMaskImage=m;mirror.style.maskImage=m;
  const r=stage.getBoundingClientRect();room.style.setProperty('--hz',(r.top+cy)+'px');
@@ -361,4 +361,5 @@ Promise.all(R.map(r=>{const im=new Image();im.src=r.k+'.jpg';return (im.decode?i
 setTimeout(arrive,3500);go();
 }</script>
 
+<div class="dockbar"><nav class="dock" aria-label="Main"><a class="dk on" href="./">Music</a><a class="dk" href="../watch/">Watch</a><a class="dk main" href="../music/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Listen</a><a class="dk" href="../shows/">Shows</a><a class="dk" href="../story/">Story</a></nav></div>
 </body></html>

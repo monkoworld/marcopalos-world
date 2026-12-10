@@ -27,12 +27,12 @@ a{color:inherit}
 :root{--tx:calc(var(--gx) - 2px)}
 @media(min-width:900px){:root{--tx:50%}}
 /* opening */
-.open{min-height:88svh;display:grid;place-items:center;text-align:center;padding:150px var(--gx) 80px;position:relative;z-index:2}
+.open{min-height:auto;display:grid;place-items:center;text-align:center;padding:120px var(--gx) 36px;position:relative;z-index:2}
 .open h1{font-weight:300;font-size:clamp(46px,13vw,140px);letter-spacing:.28em;line-height:1;margin-right:-.28em}
 .open h1 span{display:inline-block;opacity:0;animation:land 1.4s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes land{0%{opacity:0;transform:translate3d(0,-.3em,0) scale(1.15)}40%{opacity:1}100%{opacity:1;transform:none}}
-.open q{display:block;max-width:24em;margin:34px auto 0;font-size:clamp(18px,2.2vw,24px);font-weight:300;quotes:none;opacity:0;animation:fade 1.6s ease 1.6s forwards}
-.open .sig{margin-top:14px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);opacity:0;animation:fade 1.4s ease 2.4s forwards}
+.open q{display:block;max-width:18em;margin:0 auto;font-size:clamp(26px,4.4vw,44px);line-height:1.3;font-weight:300;quotes:none;opacity:0;animation:fade 1.6s ease .3s forwards}
+.open .sig{margin-top:14px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);opacity:0;animation:fade 1.4s ease 1s forwards}
 .cue{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom,0px));left:0;right:0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);opacity:0;animation:fade 1s ease 3.2s forwards}
 .cue:after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--teal),rgba(18,165,174,0));animation:drop 2.4s ease-in-out infinite}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
@@ -40,8 +40,8 @@ a{color:inherit}
 /* chapters */
 .ch{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:5vh var(--gx) 5vh calc(var(--gx) + 26px);display:grid;gap:22px;align-items:center}
 @media(min-width:900px){.ch{grid-template-columns:1fr 1fr;gap:9vw;padding:7vh var(--gx)}.ch.flip .ph,.ch.flip .words{order:2}.ch .tx{padding:0 1vw}}
-.ch:before{content:"";position:absolute;z-index:3;left:calc(var(--gx) - 8px);top:calc(5vh + 6px);width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2px var(--teal);transition:background .6s}
-.ch.in:before{background:var(--teal)}
+.ch:before{content:"";position:absolute;z-index:3;left:calc(var(--gx) - 8px);top:calc(5vh + 6px);width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2px var(--teal);opacity:0;transition:background .6s,opacity .6s}
+.ch.in:before{background:var(--teal);opacity:1}
 @media(min-width:900px){.ch:before{left:calc(50% - 6px);top:50%}}
 .when{font-size:12px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--deep)}
 .ch h2{font-weight:300;font-size:clamp(34px,6.4vw,64px);line-height:1.05;letter-spacing:.06em;margin:10px 0 18px}
@@ -80,20 +80,19 @@ a{color:inherit}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.open h1 span,.open q,.open .sig,.cue,.tx>*,.pj{opacity:1!important;transform:none!important}}
 </style>
 </head>
-<body>
+<body class="docked">
 <header class="top">
-  <a class="mark" href="../" data-back>MARCO PALOS</a>
-  <nav class="mnav"><a href="../music/">Music</a><a href="../watch/">Watch</a><a href="../shows/">Shows</a><a class="on" href="./">Story</a><a href="#" aria-disabled="true">Join</a></nav>
+  <a class="mark" href="../" data-back>MARCO PALOS</a><div class="pg">Story</div>
+  <nav class="mnav"><a href="../music/">Music</a><a href="../watch/">Watch</a><a href="../shows/">Shows</a><a class="on" href="./">Story</a></nav>
 </header>
 <div class="thread" aria-hidden="true"><div class="fill"></div><div class="head"></div></div>
 
 <section class="open">
   <div>
-    <h1 id="t">STORY</h1>
     <q>My life has been more than just ordinary. There is adventure at every turn.</q>
     <div class="sig">Marco Palos</div>
   </div>
-  <div class="cue">Scroll</div>
+  
 </section>
 
 <section class="ch">
@@ -206,12 +205,13 @@ a{color:inherit}
 </section>
 
 <script>
-const t=document.getElementById('t');t.innerHTML=[...t.textContent].map((c,i)=>`<span style="animation-delay:${.2+i*.14}s">${c}</span>`).join('');
+
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});
 document.querySelectorAll('.ch').forEach(c=>io.observe(c));
 const th=document.querySelector('.thread');let raf=0;
 function prog(){raf=0;const h=document.documentElement.scrollHeight-innerHeight;const p=h>0?scrollY/h:0;th.style.setProperty('--p',(p*innerHeight).toFixed(1)+'px');th.style.setProperty('--to',scrollY>innerHeight*.5?1:0)}
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(prog)},{passive:true});addEventListener('resize',prog);prog();
 </script>
+<div class="dockbar"><nav class="dock" aria-label="Main"><a class="dk" href="../music/">Music</a><a class="dk" href="../watch/">Watch</a><a class="dk main" href="../music/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Listen</a><a class="dk" href="../shows/">Shows</a><a class="dk on" href="./">Story</a></nav></div>
 </body>
 </html>

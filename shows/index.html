@@ -60,10 +60,10 @@ main{max-width:980px;margin:0 auto;padding:4vh var(--gx) calc(70px + env(safe-ar
 @media(prefers-reduced-motion:reduce){.rise,.d{animation:none;opacity:1;transform:none}.live i{animation:none}}
 </style>
 </head>
-<body>
+<body class="docked">
 <header class="top">
-  <a class="mark" href="../" data-back>MARCO PALOS</a>
-  <nav class="mnav"><a href="../music/">Music</a><a href="../watch/">Watch</a><a class="on" href="./">Shows</a><a href="../story/">Story</a><a href="#" aria-disabled="true">Join</a></nav>
+  <a class="mark" href="../" data-back>MARCO PALOS</a><div class="pg">Shows</div>
+  <nav class="mnav"><a href="../music/">Music</a><a href="../watch/">Watch</a><a class="on" href="./">Shows</a><a href="../story/">Story</a></nav>
 </header>
 
 <main>
@@ -120,5 +120,6 @@ up.slice(1).forEach((x,i)=>{const a=D(x.s),mk=a.getFullYear()+'-'+a.getMonth();
  html+=`<li class="d${i===0?' first':''}" style="animation-delay:${.6+i*.08}s"><div class="dt"><b>${M[a.getMonth()]}</b><span>${day}</span><small>${sub}</small></div><div class="info"><h3>${esc(x.n)}</h3><p>${x.v?esc(x.v)+' · ':''}${esc(x.c)}</p><p>${esc(x.t)}</p>${x.x?`<span class="tag">${esc(x.x)}</span>`:''}</div><a class="go" href="${x.u}" target="_blank" rel="noopener">${esc(x.b)}</a></li>`});
 document.getElementById('run').innerHTML=html;
 </script>
+<div class="dockbar"><nav class="dock" aria-label="Main"><a class="dk" href="../music/">Music</a><a class="dk" href="../watch/">Watch</a><a class="dk main" href="../music/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Listen</a><a class="dk on" href="./">Shows</a><a class="dk" href="../story/">Story</a></nav></div>
 </body>
 </html>
