@@ -212,6 +212,6 @@ const th=document.querySelector('.thread');let raf=0;
 function prog(){raf=0;const h=document.documentElement.scrollHeight-innerHeight;const p=h>0?scrollY/h:0;th.style.setProperty('--p',(p*innerHeight).toFixed(1)+'px');th.style.setProperty('--to',scrollY>innerHeight*.5?1:0)}
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(prog)},{passive:true});addEventListener('resize',prog);prog();
 </script>
-<div class="dockbar"><nav class="dock" aria-label="Main"><a class="dk" href="../music/">Music</a><a class="dk" href="../watch/">Watch</a><a class="dk main" href="../music/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Listen</a><a class="dk" href="../shows/">Shows</a><a class="dk on" href="./">Story</a></nav></div>
+<div class="dockbar"><nav class="dock" aria-label="Main"><a class="dk" href="../music/">Music</a><a class="dk" href="../watch/">Watch</a><a class="dk main" href="../" data-back aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h5V14.5h3v5.8h5V11h2.7z"/></svg>Home</a><a class="dk" href="../shows/">Shows</a><a class="dk on" href="./">Story</a></nav></div>
 </body>
 </html>

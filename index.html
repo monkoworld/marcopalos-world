@@ -74,7 +74,7 @@ button,a{font:inherit;color:inherit}
 .dk.snd .spk{fill:#2b3133;stroke:none}
 .dk.snd .on{display:none}.dk.snd[aria-pressed=true] .on{display:block;stroke:var(--teal)}.dk.snd[aria-pressed=true] .off{display:none}
 .dk.snd[aria-pressed=true]{box-shadow:inset 0 1px 0 #fff,0 0 0 1.5px var(--teal),0 10px 16px -10px rgba(20,48,50,.32)}
-@media(min-width:701px){.dk.m{display:none}.dock{max-width:300px}}
+@media(min-width:701px){.dk.m,.dk.main{display:none}.dock{max-width:300px}}
 </style>
 </head>
 <body>
@@ -90,7 +90,7 @@ button,a{font:inherit;color:inherit}
  <div class="sub"><span>Singer</span><span>Songwriter</span><span>Performer</span></div></div>
 <div class="base"><nav class="dock" aria-label="Main">
  <a class="dk m" href="music/">Music</a><a class="dk m" href="watch/">Watch</a>
- <a class="dk main" href="music/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Listen</a>
+ <a class="dk main on" href="./" aria-current="page" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h5V14.5h3v5.8h5V11h2.7z"/></svg>Home</a>
  <a class="dk m" href="shows/">Shows</a><a class="dk m" href="story/">Story</a>
  <button id="snd" class="dk snd" aria-pressed="false" aria-label="Sound off"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16.5 9.5l5 5m0-5l-5 5"/></svg></button>
 </nav></div>
@@ -98,14 +98,14 @@ button,a{font:inherit;color:inherit}
 <script>
 {
 const F=[{n:4,c:'the wanderer'},{n:2,c:'the musician'},{n:1,c:'the musician'},{n:3,c:'the musician'},{n:6,c:'the road'},{n:5,c:'the wanderer'},{n:7,c:'the road'}];
-const ORDER=[5,0,1,2,3,4,6];
+const ORDER=[5,1,2,0,3,4,6];
 const V=document.getElementById('void'),cam=document.getElementById('cam'),rig=document.getElementById('rig'),root=document.documentElement;
 const nm=document.getElementById('nm');let k=0;
 nm.innerHTML=['MARCO','PALOS'].map((w,wi)=>`<span class="wd" aria-hidden="true">${[...w].map(c=>`<span class="l" style="--i:${k++}">${c}</span>`).join('')}</span>`).join('<span class="gap"></span>');
 let step=32,R=800,P=800,films=[],slots=[];
 rig.innerHTML=ORDER.map((fi,s)=>{const f=F[fi];return `<div class="film" data-s="${s}"><video class="spill" src="f/g${f.n}.mp4" autoplay muted loop playsinline aria-hidden="true"></video><video class="pic" src="f/f${f.n}.mp4" poster="f/p${f.n}.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="cap">${f.c}</div></div>`}).join('');
 films=[...rig.children];const N=films.length,mid=(N-1)/2;
-films.forEach((el,i)=>{setTimeout(()=>el.classList.add('lit'),2000+Math.abs(i-mid)*260);const v=el.querySelector('.pic'),g=el.querySelector('.spill');v.addEventListener('loadedmetadata',()=>{const t=(i*3.3)%Math.max(1,v.duration-1);v.currentTime=t;g.currentTime=t},{once:true})});
+films.forEach((el,i)=>{setTimeout(()=>el.classList.add('lit'),2000+Math.abs(i-mid)*260);const v=el.querySelector('.pic'),g=el.querySelector('.spill');v.addEventListener('loadedmetadata',()=>{const t=i==mid?0:(i*3.3)%Math.max(1,v.duration-1);v.currentTime=t;g.currentTime=t},{once:true})});
 const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(11);
 document.getElementById('dust').innerHTML=Array.from({length:30},()=>`<i class="du" style="--x:${50+(rnd()-.5)*rnd()*80}%;--y:${18+rnd()*55}%;--s:${2+rnd()*rnd()*6}px;--o:${.35+rnd()*.5};--d:${10+rnd()*14}s;--dl:${-rnd()*20}s;--dx:${(rnd()-.5)*90}px;--dy:${(rnd()-.3)*70}px"></i>`).join('');
 let yaw=0,pitch=0,dist=0,ty=0,tp=0,td=0,raf=0;

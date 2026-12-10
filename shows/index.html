@@ -120,6 +120,6 @@ up.slice(1).forEach((x,i)=>{const a=D(x.s),mk=a.getFullYear()+'-'+a.getMonth();
  html+=`<li class="d${i===0?' first':''}" style="animation-delay:${.6+i*.08}s"><div class="dt"><b>${M[a.getMonth()]}</b><span>${day}</span><small>${sub}</small></div><div class="info"><h3>${esc(x.n)}</h3><p>${x.v?esc(x.v)+' · ':''}${esc(x.c)}</p><p>${esc(x.t)}</p>${x.x?`<span class="tag">${esc(x.x)}</span>`:''}</div><a class="go" href="${x.u}" target="_blank" rel="noopener">${esc(x.b)}</a></li>`});
 document.getElementById('run').innerHTML=html;
 </script>
-<div class="dockbar"><nav class="dock" aria-label="Main"><a class="dk" href="../music/">Music</a><a class="dk" href="../watch/">Watch</a><a class="dk main" href="../music/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Listen</a><a class="dk on" href="./">Shows</a><a class="dk" href="../story/">Story</a></nav></div>
+<div class="dockbar"><nav class="dock" aria-label="Main"><a class="dk" href="../music/">Music</a><a class="dk" href="../watch/">Watch</a><a class="dk main" href="../" data-back aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h5V14.5h3v5.8h5V11h2.7z"/></svg>Home</a><a class="dk on" href="./">Shows</a><a class="dk" href="../story/">Story</a></nav></div>
 </body>
 </html>
