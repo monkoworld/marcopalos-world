@@ -91,8 +91,17 @@ const SHOWS=[
  {s:'2026-12-11',n:'A Not So Silent Night',v:'Redlands Bowl',c:'Redlands, CA',t:'7:30 PM',x:'Free show',u:PCS,b:'Details'},
  {s:'2026-12-19',n:'Disney Festival of Holidays',v:'Hollywood Backlot, Disney California Adventure Park',c:'Anaheim, CA',t:'Sets at 5:40, 6:45, 7:55 and 9:00 PM',x:'Park admission required',u:DISNEY,b:'Park tickets'},
  {s:'2026-12-27',n:'Disney Festival of Holidays',v:'Hollywood Backlot, Disney California Adventure Park',c:'Anaheim, CA',t:'Sets at 5:40, 6:45, 7:55 and 9:00 PM',x:'Park admission required',u:DISNEY,b:'Park tickets'},
- {s:'2026-12-30',e:'2027-01-03',n:'New Year’s in Laughlin',v:'The Riverside',c:'Laughlin, NV',t:'Five nights, two shows on New Year’s Eve',u:PCS,b:'Tickets'},
- {s:'2027-02-05',e:'2027-02-07',n:'Live From The South Point',v:'South Point Hotel, Casino & Spa',c:'Las Vegas, NV',t:'7:00 PM nightly',x:'Third time’s a charm',u:PCS,b:'Tickets'}
+ {s:'2026-12-30',e:'2027-01-03',n:'New Year’s in Laughlin',v:'The Riverside',c:'Laughlin, NV',t:'7:00 PM nightly, plus a 10:30 PM New Year’s Eve late show',x:'Two shows on New Year’s Eve',u:'https://www.bandsintown.com/t/108774229',b:'Tickets'},
+ {s:'2027-02-05',e:'2027-02-07',n:'Live From The South Point',v:'South Point Showroom',c:'Las Vegas, NV',t:'7:00 PM nightly',x:'Third time’s a charm',u:'https://www.ticketmaster.com/phat-cat-swinger-tickets/artist/3157388',b:'Tickets'},
+ {s:'2027-02-27',n:'Live in Concert',v:'Plant Riverside District',c:'Savannah, GA',t:'Time to be announced',u:PCS,b:'Details'},
+ {s:'2027-02-28',n:'Live in Concert',v:'Oxford Theatre',c:'Oxford, NC',t:'Time to be announced',u:PCS,b:'Details'},
+ {s:'2027-03-01',n:'Live in Concert',v:'Thalian Hall',c:'Wilmington, NC',t:'Time to be announced',u:PCS,b:'Details'},
+ {s:'2027-04-03',n:'Live in Concert',v:'',c:'Medford, OR',t:'7:00 PM',u:'https://www.bandsintown.com/t/108774256',b:'Tickets'},
+ {s:'2027-04-13',n:'Live in Concert',v:'Washington Center for the Performing Arts',c:'Olympia, WA',t:'7:30 PM',u:'https://www.bandsintown.com/t/1039851921',b:'Tickets'},
+ {s:'2027-04-14',n:'Live in Concert',v:'',c:'Wenatchee, WA',t:'Time to be announced',u:PCS,b:'Details'},
+ {s:'2027-04-15',n:'Live in Concert',v:'',c:'Edmonds, WA',t:'7:30 PM',u:'https://www.bandsintown.com/t/108774276',b:'Tickets'},
+ {s:'2027-04-17',n:'Live in Concert',v:'',c:'Palo Alto, CA',t:'7:00 PM',u:'https://www.bandsintown.com/t/108774288',b:'Tickets'},
+ {s:'2027-10-08',e:'2027-10-10',n:'Live From The South Point',v:'South Point Showroom',c:'Las Vegas, NV',t:'7:00 PM nightly',u:PCS,b:'Details'}
 ];
 const M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],MF=['January','February','March','April','May','June','July','August','September','October','November','December'],W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -102,13 +111,13 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const span=x=>{const a=D(x.s);if(!x.e)return `${M[a.getMonth()]} ${a.getDate()}`;const b=D(x.e);return a.getMonth()===b.getMonth()?`${M[a.getMonth()]} ${a.getDate()}-${b.getDate()}`:`${M[a.getMonth()]} ${a.getDate()} to ${M[b.getMonth()]} ${b.getDate()}`};
 if(up.length){const x=up[0],a=D(x.s),days=Math.round((a-today)/864e5);
  const cd=days<=0?(x.e?'On stage this week':'Tonight'):days===1?'Tomorrow':`In ${days} days`;
- document.getElementById('next').innerHTML=`<div class="k">Next up</div><div class="when">${span(x)}</div><div class="what">${esc(x.n)}</div><div class="where">${esc(x.v)} · ${esc(x.c)}</div><div class="cd">${cd}</div><a class="btn" href="${x.u}" target="_blank" rel="noopener">${esc(x.b)}</a>`}
+ document.getElementById('next').innerHTML=`<div class="k">Next up</div><div class="when">${span(x)}</div><div class="what">${esc(x.n)}</div><div class="where">${x.v?esc(x.v)+' · ':''}${esc(x.c)}</div><div class="cd">${cd}</div><a class="btn" href="${x.u}" target="_blank" rel="noopener">${esc(x.b)}</a>`}
 else document.getElementById('next').innerHTML='<div class="k">Next up</div><div class="what">New dates coming soon</div>';
 let lastM='',html='';
 up.slice(1).forEach((x,i)=>{const a=D(x.s),mk=a.getFullYear()+'-'+a.getMonth();
  if(mk!==lastM){lastM=mk;html+=`<li class="month">${MF[a.getMonth()]} ${a.getFullYear()}</li>`}
  const b=x.e?D(x.e):null,cross=b&&b.getMonth()!==a.getMonth();const day=b&&!cross?`${a.getDate()}-${b.getDate()}`:a.getDate();const sub=cross?`to ${M[b.getMonth()]} ${b.getDate()}`:W[a.getDay()];
- html+=`<li class="d${i===0?' first':''}" style="animation-delay:${.6+i*.08}s"><div class="dt"><b>${M[a.getMonth()]}</b><span>${day}</span><small>${sub}</small></div><div class="info"><h3>${esc(x.n)}</h3><p>${esc(x.v)} · ${esc(x.c)}</p><p>${esc(x.t)}</p>${x.x?`<span class="tag">${esc(x.x)}</span>`:''}</div><a class="go" href="${x.u}" target="_blank" rel="noopener">${esc(x.b)}</a></li>`});
+ html+=`<li class="d${i===0?' first':''}" style="animation-delay:${.6+i*.08}s"><div class="dt"><b>${M[a.getMonth()]}</b><span>${day}</span><small>${sub}</small></div><div class="info"><h3>${esc(x.n)}</h3><p>${x.v?esc(x.v)+' · ':''}${esc(x.c)}</p><p>${esc(x.t)}</p>${x.x?`<span class="tag">${esc(x.x)}</span>`:''}</div><a class="go" href="${x.u}" target="_blank" rel="noopener">${esc(x.b)}</a></li>`});
 document.getElementById('run').innerHTML=html;
 </script>
 </body>
