@@ -230,7 +230,19 @@ const th=document.querySelector('.thread');let raf=0;
 function prog(){raf=0;const h=document.documentElement.scrollHeight-innerHeight;const p=h>0?scrollY/h:0;th.style.setProperty('--p',(p*innerHeight).toFixed(1)+'px');th.style.setProperty('--to',scrollY>innerHeight*.5?1:0)}
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(prog)},{passive:true});addEventListener('resize',prog);prog();
 </script>
-<footer class="sitefoot"><div class="sf-k">Booking and hello</div><a class="sf-mail" href="mailto:info@marcopalos.com">info@marcopalos.com</a><div class="sf-links"><a href="https://instagram.com/themarcopalos" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/marcopalos" target="_blank" rel="noopener">Facebook</a><a href="https://phatcatswinger.com" target="_blank" rel="noopener">Phat Cat Swinger</a></div></footer>
+<footer class="sitefoot"><form class="sf-join" novalidate><div class="sf-k">Hear Chapter Two first</div><p class="sf-sub">New songs, shows and voice memos, straight to your inbox.</p><div class="sf-row"><input type="email" name="email" placeholder="you@email.com" autocomplete="email" aria-label="Your email" required><button type="submit">Join</button></div><p class="sf-msg" aria-live="polite"></p></form><div class="sf-k">Booking and hello</div><a class="sf-mail" href="mailto:info@marcopalos.com">info@marcopalos.com</a><div class="sf-links"><a href="https://instagram.com/themarcopalos" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/marcopalos" target="_blank" rel="noopener">Facebook</a><a href="https://phatcatswinger.com" target="_blank" rel="noopener">Phat Cat Swinger</a></div></footer>
 <div class="dockbar"><nav class="dock" aria-label="Main"><a class="dk" href="../music/"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Music</span></a><a class="dk" href="../watch/"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg><span>Watch</span></a><a class="dk main" href="../" data-back aria-label="Home"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 10v10h11V10"/></svg><span>Home</span></a><a class="dk" href="../shows/"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-7.5-7-12a7 7 0 0 1 14 0c0 4.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Shows</span></a><a class="dk on" href="./"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><span>Story</span></a></nav></div>
+
+<script>
+document.querySelectorAll('.sf-join').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();
+ const i=f.querySelector('input'),m=f.querySelector('.sf-msg'),b=f.querySelector('button'),v=i.value.trim();
+ m.classList.remove('err');
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){m.textContent='Check that email and try again.';m.classList.add('err');i.focus();return}
+ b.disabled=true;m.textContent='Adding you…';
+ try{const r=await fetch('https://formsubmit.co/ajax/info@marcopalos.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({email:v,_subject:'New signup from marcopalos.com',page:location.pathname,_template:'table'})});
+  if(!r.ok)throw 0;m.textContent="You're on the list. Talk soon.";i.value=''}
+ catch(_){m.textContent='That didn\'t go through. Email info@marcopalos.com and I\'ll add you.';m.classList.add('err')}
+ b.disabled=false}));
+</script>
 </body>
 </html>
