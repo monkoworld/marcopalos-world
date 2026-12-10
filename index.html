@@ -34,7 +34,7 @@ button,a{font:inherit;color:inherit}
 .rig{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
 .film{position:absolute;left:50%;top:var(--cy);width:var(--fw);height:var(--fh);margin-left:calc(var(--fw)/-2);margin-top:calc(var(--fh)/-2);backface-visibility:hidden;-webkit-backface-visibility:hidden;cursor:pointer;opacity:0;transition:opacity 1.6s ease}
 .film.lit{opacity:1}
-.spill{position:absolute;left:-30%;top:-18%;width:160%;height:136%;object-fit:fill;opacity:.75;pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 50%,transparent);mask-image:radial-gradient(closest-side,#000 50%,transparent)}
+.spill{position:absolute;left:-30%;top:-18%;width:160%;height:136%;object-fit:fill;opacity:.32;filter:saturate(.55);pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 50%,transparent);mask-image:radial-gradient(closest-side,#000 50%,transparent)}
 .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 3%,#000 97%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 3%,#000 97%,transparent);mask-composite:intersect;animation:flick 6s steps(1) infinite}
 @keyframes flick{0%{opacity:1}31%{opacity:.97}32%{opacity:1}67%{opacity:.98}68%{opacity:1}}
 .cap{position:absolute;left:-20%;right:-20%;top:calc(100% + 22px);text-align:center;font-size:13px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);opacity:0;transition:opacity .5s}
@@ -45,7 +45,7 @@ button,a{font:inherit;color:inherit}
 .horizon b{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,180,106,0),var(--warm) 30%,#ffd49c 50%,var(--warm) 70%,rgba(255,180,106,0));opacity:0;animation:warm 9s ease-in-out infinite}
 @keyframes draw{from{clip-path:inset(0 50%)}to{clip-path:inset(0)}}
 @keyframes breath{0%{transform:translateX(-60%) scaleX(.6);opacity:0}45%{opacity:1}100%{transform:translateX(60%) scaleX(1.2);opacity:0}}
-@keyframes warm{0%,100%{opacity:0}50%{opacity:.85}}
+@keyframes warm{0%,100%{opacity:0}50%{opacity:.4}}
 .edge{position:absolute;top:var(--cy);width:44px;height:44px;margin-top:-22px;border:0;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(20,22,23,.12);font-size:18px;color:var(--ink);cursor:pointer;z-index:3;opacity:0;animation:fadein 1s ease 4.4s forwards}
 .edge.l{left:max(3vw,10px)}.edge.r{right:max(3vw,10px)}
 .edge[disabled]{visibility:hidden}
@@ -105,7 +105,7 @@ nm.innerHTML=['MARCO','PALOS'].map((w,wi)=>`<span class="wd" aria-hidden="true">
 let step=32,R=800,P=800,films=[],slots=[];
 rig.innerHTML=ORDER.map((fi,s)=>{const f=F[fi];return `<div class="film" data-s="${s}"><video class="spill" src="f/g${f.n}.mp4" autoplay muted loop playsinline aria-hidden="true"></video><video class="pic" src="f/f${f.n}.mp4" poster="f/p${f.n}.jpg" autoplay muted loop playsinline preload="metadata"></video><div class="cap">${f.c}</div></div>`}).join('');
 films=[...rig.children];const N=films.length,mid=(N-1)/2;
-films.forEach((el,i)=>{setTimeout(()=>el.classList.add('lit'),2000+Math.abs(i-mid)*260);const v=el.querySelector('.pic'),g=el.querySelector('.spill');v.addEventListener('loadedmetadata',()=>{const t=i==mid?0:(i*3.3)%Math.max(1,v.duration-1);v.currentTime=t;g.currentTime=t},{once:true})});
+films.forEach((el,i)=>{setTimeout(()=>{el.classList.add('lit');if(i==mid){const v=el.querySelector('.pic'),g=el.querySelector('.spill');try{v.currentTime=0;g.currentTime=0;v.play();g.play()}catch(e){}}},2000+Math.abs(i-mid)*260);const v=el.querySelector('.pic'),g=el.querySelector('.spill');v.addEventListener('loadedmetadata',()=>{const t=i==mid?0:(i*3.3)%Math.max(1,v.duration-1);v.currentTime=t;g.currentTime=t},{once:true})});
 const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(11);
 document.getElementById('dust').innerHTML=Array.from({length:30},()=>`<i class="du" style="--x:${50+(rnd()-.5)*rnd()*80}%;--y:${18+rnd()*55}%;--s:${2+rnd()*rnd()*6}px;--o:${.35+rnd()*.5};--d:${10+rnd()*14}s;--dl:${-rnd()*20}s;--dx:${(rnd()-.5)*90}px;--dy:${(rnd()-.3)*70}px"></i>`).join('');
 let yaw=0,pitch=0,dist=0,ty=0,tp=0,td=0,raf=0;
