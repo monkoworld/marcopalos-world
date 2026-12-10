@@ -89,9 +89,9 @@ header p{color:var(--mute);font-size:14px;letter-spacing:.06em}
 .arrows button,.dtop button{height:44px;min-width:44px;border-radius:4px;border:1px solid rgba(18,21,22,.16);background:rgba(255,255,255,.85);font-size:17px;padding:0 12px}
 .arrows button:hover,.dtop button:hover,.seg button:hover{border-color:var(--teal);color:var(--ink)}
 /* an open record */
-.det{position:fixed;inset:0;z-index:20;overflow:auto;background:radial-gradient(60% 40% at 30% 45%,#fff,rgba(255,255,255,0) 70%),var(--bg);padding:calc(92px + env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px))}
+.det{position:fixed;inset:0;z-index:20;overflow:auto;background:radial-gradient(60% 40% at 30% 45%,#fff,rgba(255,255,255,0) 70%),var(--bg);padding:calc(92px + env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) calc(120px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px))}
 .det[hidden]{display:none}
-.dtop{position:sticky;z-index:25;top:0;margin:calc(-92px - env(safe-area-inset-top,0px)) calc(-1*max(5vw,16px)) 24px;padding:calc(16px + env(safe-area-inset-top,0px)) max(5vw,16px) 22px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;background:linear-gradient(var(--bg) 70%,rgba(247,248,248,0))}
+.dtop{position:fixed;z-index:25;top:0;left:0;right:0;margin:0;padding:calc(16px + env(safe-area-inset-top,0px)) max(5vw,16px) 22px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;background:linear-gradient(var(--bg) 70%,rgba(247,248,248,0))}
 .dtop+.dg{padding-top:18px}
 .dtop>*{pointer-events:auto}
 .dtop button{font-weight:500;font-size:14px;letter-spacing:.06em}
