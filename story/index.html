@@ -70,6 +70,11 @@ a{color:inherit}
 .ch.in .words span{opacity:var(--o)}
 .words span{transition:opacity 1.4s ease}
 @keyframes float{to{transform:translate3d(var(--dx),-14px,0)}}
+.press{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:6vh var(--gx);text-align:center}
+.press q{display:block;font-weight:300;font-size:clamp(24px,4.4vw,38px);line-height:1.25;letter-spacing:.02em;quotes:"\201C" "\201D"}
+.press cite{display:block;margin-top:14px;font-style:normal;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
+.press a,.inpress a{color:var(--deep);text-underline-offset:4px}
+.inpress{margin-top:28px!important;font-size:12px;letter-spacing:.12em;line-height:2}
 /* end */
 .end{position:relative;z-index:2;text-align:center;padding:9vh var(--gx) calc(16vh + env(safe-area-inset-bottom,0px))}
 .end h2{font-weight:300;font-size:clamp(30px,6vw,56px);letter-spacing:.08em}
@@ -89,19 +94,18 @@ a{color:inherit}
 
 <section class="open">
   <div>
-    <q>My life has been more than just ordinary. There is adventure at every turn.</q>
+    <q>I grew up between two radios. I've been trying to make them sing together ever since.</q>
     <div class="sig">Marco Palos</div>
   </div>
-  
 </section>
 
 <section class="ch">
   <div class="ph"><div class="pj"><img class="sp" src="g-snow.jpg" alt=""><img class="im" src="snow.jpg" alt="Marco standing in the snow among tall evergreens"></div></div>
   <div class="tx">
     <div class="when">Los Angeles · Whidbey Island</div>
-    <h2>Born in LA.<br>Raised up north.</h2>
-    <p>I was born in Los Angeles in the 80s and grew up a Navy kid in Oak Harbor, on Whidbey Island, and in Everett, Washington.</p>
-    <p>Every school break I went back north. A lot of my heart still lives there.</p>
+    <h2>Two homes.<br>Two radios.</h2>
+    <p>I was born in Los Angeles in the 80s. My parents split up, and I grew up a Navy kid in Oak Harbor, on Whidbey Island, and in Everett, Washington, going back north every school break.</p>
+    <p>At my mom's, the AM radio was always on. At my dad's, there was a huge wall of cassettes. Two houses, two soundtracks, and I loved them both.</p>
   </div>
 </section>
 
@@ -119,28 +123,50 @@ a{color:inherit}
   <div class="tx">
     <div class="when">Childhood</div>
     <h2>The mixtapes.</h2>
-    <p>As a kid I made mixtapes that mixed every genre on one tape. People made fun of them. They said my tapes never made sense.</p>
-    <p>I still make music that way. My voice is the thread that ties it together.</p>
+    <p>So I put both radios on the same tape. Swing next to rock. Motown next to pop. People made fun of my mixtapes. They said they never made sense.</p>
+    <p>They made sense to me. I still make music that way, and my voice is the thread that ties it all together.</p>
   </div>
 </section>
 
 <section class="ch">
-  <div class="ph"><div class="pj"><img class="sp" src="g-desert.jpg" alt=""><img class="im" src="desert.jpg" alt="Marco in an orange suit beside a piano among desert boulders"></div></div>
+  <div class="ph"><div class="pj"><img class="sp" src="g-desert.jpg" alt=""><img class="im" src="desert.jpg" alt="Marco in an orange suit at a piano among desert boulders"></div></div>
   <div class="tx">
-    <div class="when">The High Desert · 2002</div>
-    <h2>Garages and<br>living rooms.</h2>
-    <p>It started in a garage in Victorville. Then living rooms, then more garages. For years we rehearsed Tuesday and Thursday nights in Apple Valley, and the neighbors brought lawn chairs to listen.</p>
-    <p>That's where my big band, Phat Cat Swinger, was born.</p>
+    <div class="when">First love</div>
+    <h2>The piano.</h2>
+    <p>Before the sax, before the voice, there was a little toy keyboard. Then a Casio of my own.</p>
+    <p>My uncle from El Salvador was the music guy in his town, and he was the reason I believed music could be a life. My family had a different path in mind for me.</p>
+    <p>I kept playing anyway.</p>
   </div>
 </section>
 
 <section class="ch flip">
+  <div class="ph"><div class="pj"><img class="sp" src="g-stage.jpg" alt=""><img class="im" src="stage.jpg" alt="Marco singing into a vintage microphone in a tuxedo"></div></div>
+  <div class="tx">
+    <div class="when">Age 14</div>
+    <h2>Make it<br>yours.</h2>
+    <p>At fourteen I was playing saxophone in a band of brothers, managed by their dad.</p>
+    <p>He taught us to make every song part of ourselves. I've carried that into every song I've sung since.</p>
+  </div>
+</section>
+
+<section class="ch">
   <div class="ph"><div class="pj"><img class="sp" src="g-streets.jpg" alt=""><img class="im" src="streets.jpg" alt="Marco on a balcony above a sunlit street"></div></div>
   <div class="tx">
-    <div class="when">Berlin to Leipzig · 2010</div>
-    <h2>The melody box.</h2>
-    <p>On a tour through Europe, a venue owner drove up to Berlin just to meet me. On the last day he drove me down to Leipzig himself, in a fully restored classic Buick with its original radio.</p>
-    <p>We stopped for gas and picked up a roaming musician carrying a melody box. He was a music therapist. He sang and played us a song right there. I still remember how those sounds felt.</p>
+    <div class="when">The High Desert · 2002</div>
+    <h2>Garages and<br>living rooms.</h2>
+    <p>It started in a garage in Victorville. Then living rooms, then more garages. For years we rehearsed Tuesday and Thursday nights in Apple Valley, and the neighbors brought lawn chairs to listen.</p>
+    <p>That's where my big band, Phat Cat Swinger, was born. Those lawn chairs turned into Dollywood, Disneyland, the Kennedy Center and the South Point Showroom.</p>
+  </div>
+</section>
+
+<section class="ch flip">
+  <div class="ph"><div class="pj"><img class="sp" src="g-window.jpg" alt=""><img class="im" src="window.jpg" alt="Marco sitting by a tall window over a reflective floor"></div></div>
+  <div class="tx">
+    <div class="when">2020</div>
+    <h2>Slow down.</h2>
+    <p>For years I ran. I put the career first and kept running from the people I loved, because I didn't know how to love them well. I wrote a song about it called Again.</p>
+    <p>Then the whole world stopped, and I was burned out. So I slowed down, and wrote about that too.</p>
+    <p>Slow Down became the heart of Chapter One, an album about finding my way back to myself. <a href="../music/" style="color:var(--deep);text-underline-offset:4px">Walk the record shelf</a></p>
   </div>
 </section>
 
@@ -155,28 +181,14 @@ a{color:inherit}
     <div class="when">Everywhere</div>
     <h2>The wanderer.</h2>
     <p>Underwater. Down waterfalls. Under the northern lights. Chasing a comet down an empty desert road.</p>
-    <p>I roam outside and inside my own mind, and every song is a place I've been.</p>
+    <p>On a tour through Germany, a venue owner drove me from Berlin to Leipzig in a restored classic Buick. We stopped for gas and picked up a roaming music therapist with a melody box. He played us a song right there. I still remember how it felt.</p>
+    <p>Every song is a place I've been.</p>
   </div>
 </section>
 
-<section class="ch flip">
-  <div class="ph"><div class="pj"><img class="sp" src="g-window.jpg" alt=""><img class="im" src="window.jpg" alt="Marco sitting by a tall window over a reflective floor"></div></div>
-  <div class="tx">
-    <div class="when">2020</div>
-    <h2>Slow down.</h2>
-    <p>When the whole world was forced to slow down, I wrote a song about it.</p>
-    <p>Slow Down became the heart of Chapter One.</p>
-  </div>
-</section>
-
-<section class="ch">
-  <div class="ph"><div class="pj"><img class="sp" src="g-stage.jpg" alt=""><img class="im" src="stage.jpg" alt="Marco singing into a vintage microphone in a tuxedo"></div></div>
-  <div class="tx">
-    <div class="when">2021 to 2023</div>
-    <h2>Chapter One.</h2>
-    <p>In 2021, A Place We Don't Know became my first single. Then Slow Down, A Million To One, Kings &amp; Queens, December Song, Waltz For Two, Ghost, and more, one song at a time.</p>
-    <p><a href="../music/" style="color:var(--deep);text-underline-offset:4px">Walk the record shelf</a></p>
-  </div>
+<section class="press">
+  <q>Music is THE essential medicine for life.</q>
+  <cite>Marco, to <a href="https://mysticsons.com/node/12122" target="_blank" rel="noopener">Mystic Sons</a> · 2021</cite>
 </section>
 
 <section class="ch flip">
@@ -191,17 +203,19 @@ a{color:inherit}
 <section class="ch">
   <div class="ph"><div class="pj"><img class="sp" src="g-stars.jpg" alt=""><img class="im" src="stars.jpg" alt="A night sky full of stars over desert mountains"></div></div>
   <div class="tx">
-    <div class="when">Now</div>
-    <h2>Still writing.</h2>
-    <p>This year we created. We haven't finished yet.</p>
-    <p>The next chapter is being written.</p>
+    <div class="when">Now · Chapter Two</div>
+    <h2>All of me.</h2>
+    <p>Growing up, I was taught to play down my Latino roots. For a long time, I filtered myself to fit in.</p>
+    <p>Chapter Two is where I stopped. These songs are about trust, identity and letting go. Mamacita is my first song in Spanish and English, and it sounds like every part of me at once.</p>
+    <p>It isn't finished yet. It's the most honest thing I've ever made.</p>
   </div>
 </section>
 
 <section class="end">
   <h2>To be continued.</h2>
-  <p>Step back into the world.</p>
-  <div class="acts"><a class="main" href="../music/">Listen</a><a href="../" data-back>The world</a></div>
+  <p>Start where the story started.</p>
+  <div class="acts"><a class="main" href="../music/">Hear Chapter One</a><a href="../shows/">See a show</a></div>
+  <p class="inpress">In the press · <a href="https://allmusicmagazine.com/phat-cat-swingers-marco-palos-discusses-dollywood-disney-band-dynamic-making-music-magic" target="_blank" rel="noopener">All Music Magazine</a> · <a href="https://mysticsons.com/node/12122" target="_blank" rel="noopener">Mystic Sons</a> · <a href="https://indiemusiccenter.com/artists/marco-palos-120" target="_blank" rel="noopener">Indie Music Center</a></p>
 </section>
 
 <script>
