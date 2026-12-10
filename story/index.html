@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f7f6">
 <title>Story · Marco Palos</title>
+<link rel="stylesheet" href="../nav.css">
+<script src="../nav.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#f6f7f6;--ink:#141617;--mute:#5f6869;--teal:#12a5ae;--deep:#0c7f87;--warm:#ffb46a;--gx:max(5vw,18px)}
@@ -16,10 +18,7 @@ a{color:inherit}
 /* top bar */
 .top{position:fixed;z-index:9;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(12px + env(safe-area-inset-top,0px)) var(--gx) 12px;background:linear-gradient(180deg,rgba(246,247,246,.96) 60%,rgba(246,247,246,0))}
 .mark{text-decoration:none;font-weight:500;font-size:14px;letter-spacing:.42em;white-space:nowrap}
-nav{display:flex;gap:clamp(12px,2.4vw,28px)}
-nav a{text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:4px 0;border-bottom:1.5px solid transparent}
-nav a.on{color:var(--ink);border-color:var(--teal)}
-@media(max-width:700px){.top{flex-direction:column;align-items:stretch;gap:8px;background:linear-gradient(180deg,var(--bg) 82%,rgba(246,247,246,0))}.mark{text-align:center;font-size:13px}nav{justify-content:space-between;gap:6px}nav a{font-size:11px;letter-spacing:.1em}}
+@media(max-width:700px){.top{flex-direction:column;align-items:stretch;gap:8px;background:linear-gradient(180deg,var(--bg) 82%,rgba(246,247,246,0))}.mark{text-align:center;font-size:13px}}
 /* the one line */
 .thread{opacity:var(--to,0);transition:opacity .8s;position:fixed;z-index:1;top:0;bottom:0;left:var(--tx);width:2px;pointer-events:none;background:linear-gradient(180deg,rgba(18,165,174,0),rgba(18,165,174,.18) 12%,rgba(18,165,174,.18) 88%,rgba(18,165,174,0))}
 .thread .fill{position:absolute;left:0;top:0;width:2px;height:var(--p,0px);background:linear-gradient(180deg,rgba(18,165,174,0),var(--teal) 80px)}
@@ -28,7 +27,7 @@ nav a.on{color:var(--ink);border-color:var(--teal)}
 :root{--tx:calc(var(--gx) - 2px)}
 @media(min-width:900px){:root{--tx:50%}}
 /* opening */
-.open{min-height:100svh;display:grid;place-items:center;text-align:center;padding:150px var(--gx) 80px;position:relative;z-index:2}
+.open{min-height:88svh;display:grid;place-items:center;text-align:center;padding:150px var(--gx) 80px;position:relative;z-index:2}
 .open h1{font-weight:300;font-size:clamp(46px,13vw,140px);letter-spacing:.28em;line-height:1;margin-right:-.28em}
 .open h1 span{display:inline-block;opacity:0;animation:land 1.4s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes land{0%{opacity:0;transform:translate3d(0,-.3em,0) scale(1.15)}40%{opacity:1}100%{opacity:1;transform:none}}
@@ -39,9 +38,9 @@ nav a.on{color:var(--ink);border-color:var(--teal)}
 @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @keyframes fade{to{opacity:1}}
 /* chapters */
-.ch{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:12vh var(--gx) 12vh calc(var(--gx) + 26px);display:grid;gap:28px;align-items:center}
-@media(min-width:900px){.ch{grid-template-columns:1fr 1fr;gap:9vw;padding-left:var(--gx)}.ch.flip .ph{order:2}.ch .tx{padding:0 1vw}}
-.ch:before{content:"";position:absolute;z-index:3;left:calc(var(--gx) - 8px);top:calc(12vh + 6px);width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2px var(--teal);transition:background .6s}
+.ch{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:5vh var(--gx) 5vh calc(var(--gx) + 26px);display:grid;gap:22px;align-items:center}
+@media(min-width:900px){.ch{grid-template-columns:1fr 1fr;gap:9vw;padding:7vh var(--gx)}.ch.flip .ph,.ch.flip .words{order:2}.ch .tx{padding:0 1vw}}
+.ch:before{content:"";position:absolute;z-index:3;left:calc(var(--gx) - 8px);top:calc(5vh + 6px);width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2px var(--teal);transition:background .6s}
 .ch.in:before{background:var(--teal)}
 @media(min-width:900px){.ch:before{left:calc(50% - 6px);top:50%}}
 .when{font-size:12px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--deep)}
@@ -66,13 +65,13 @@ nav a.on{color:var(--ink);border-color:var(--teal)}
 .col .pj{inset:auto}
 .col .a{left:0;top:4%;width:52%;height:58%}.col .b{right:0;top:0;width:44%;height:46%;transition-delay:.25s}.col .c{left:12%;bottom:0;width:40%;height:36%;transition-delay:.5s}.col .d{right:4%;bottom:4%;width:42%;height:46%;transition-delay:.75s}
 /* floating words */
-.words{position:relative;height:260px;width:min(100%,460px);justify-self:center;pointer-events:none}
+.words{position:relative;height:200px;width:min(100%,460px);justify-self:center;pointer-events:none}
 .words span{position:absolute;left:var(--x);top:var(--y);font-weight:300;font-size:var(--s);color:var(--c,#8a9495);opacity:0;white-space:nowrap;animation:float var(--d) ease-in-out var(--dl) infinite alternate}
 .ch.in .words span{opacity:var(--o)}
 .words span{transition:opacity 1.4s ease}
 @keyframes float{to{transform:translate3d(var(--dx),-14px,0)}}
 /* end */
-.end{position:relative;z-index:2;text-align:center;padding:14vh var(--gx) calc(16vh + env(safe-area-inset-bottom,0px))}
+.end{position:relative;z-index:2;text-align:center;padding:9vh var(--gx) calc(16vh + env(safe-area-inset-bottom,0px))}
 .end h2{font-weight:300;font-size:clamp(30px,6vw,56px);letter-spacing:.08em}
 .end p{color:var(--mute);margin-top:10px}
 .acts{display:flex;justify-content:center;gap:12px;margin-top:32px;flex-wrap:wrap}
@@ -83,8 +82,8 @@ nav a.on{color:var(--ink);border-color:var(--teal)}
 </head>
 <body>
 <header class="top">
-  <a class="mark" href="../">MARCO PALOS</a>
-  <nav><a href="../music/">Music</a><a href="https://youtube.com/@themarcopalos" target="_blank" rel="noopener">Watch</a><a href="#">Shows</a><a class="on" href="./">Story</a><a href="#">Join</a></nav>
+  <a class="mark" href="../" data-back>MARCO PALOS</a>
+  <nav class="mnav"><a href="../music/">Music</a><a href="https://youtube.com/@themarcopalos" target="_blank" rel="noopener">Watch</a><a href="https://phatcatswinger.com/shows" target="_blank" rel="noopener">Shows</a><a class="on" href="./">Story</a><a href="#" aria-disabled="true">Join</a></nav>
 </header>
 <div class="thread" aria-hidden="true"><div class="fill"></div><div class="head"></div></div>
 
@@ -203,7 +202,7 @@ nav a.on{color:var(--ink);border-color:var(--teal)}
 <section class="end">
   <h2>To be continued.</h2>
   <p>Step back into the world.</p>
-  <div class="acts"><a class="main" href="../music/">Listen</a><a href="../">The world</a></div>
+  <div class="acts"><a class="main" href="../music/">Listen</a><a href="../" data-back>The world</a></div>
 </section>
 
 <script>

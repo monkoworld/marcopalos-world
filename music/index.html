@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Music · Marco Palos</title><meta name="theme-color" content="#f6f7f6"></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Music · Marco Palos</title><link rel="stylesheet" href="../nav.css"><script src="../nav.js"></script><style>@media(hover:none){.mirror,.beam,.motes{display:none!important}.bob{animation:none!important}}</style><meta name="theme-color" content="#f6f7f6"></head><body>
 <meta name="claude:search" content="Interactive record library for singer-songwriter Marco Palos, set in an endless white construct room. Fifteen releases stand on a glossy reflective floor along one turquoise line; glide across the shelf and the records lean out like flipping a crate, pinch into a 3D crate, then open a release with its vinyl sliding out, story, credits and listen links. Thin vinyl jackets show their edges and the disc inside as the view tilts with the phone or a drag. Song titles and lyric fragments float in the distance, like the white loading room in The Matrix.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -28,7 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes rise{0%{transform:translate3d(0,0,0);opacity:0}12%,85%{opacity:1}100%{transform:translate3d(var(--dx),-104vh,0);opacity:0}}
 .door{position:absolute;bottom:calc(100% - var(--hz));width:var(--w);height:var(--h);background:linear-gradient(180deg,#fff 0%,#fdfefe 100%);box-shadow:0 0 0 1px rgba(18,21,22,.05),0 0 40px 10px rgba(255,255,255,.9);opacity:.85}
 .door:after{content:"";position:absolute;left:0;right:0;top:100%;height:70%;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0));opacity:.7}
-header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:calc(18px + env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px));position:relative;z-index:5}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(18px + env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px));position:relative;z-index:5}
 header .mark{font-size:16px;letter-spacing:.42em;font-weight:400}
 header p{color:var(--mute);font-size:14px;letter-spacing:.06em}
 .stage{position:relative;touch-action:none;cursor:grab;overflow:hidden}
@@ -127,7 +127,7 @@ header p{color:var(--mute);font-size:14px;letter-spacing:.06em}
 .fade{animation:fd .5s ease both}
 @keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(max-width:760px){
- header p{display:none}
+ header{flex-direction:column;align-items:stretch;gap:10px}header .mark{text-align:center;font-size:13px}
  .doors{display:none}
  .bar .count{display:none}
  .arrows{flex:0}
@@ -145,7 +145,7 @@ header p{color:var(--mute);font-size:14px;letter-spacing:.06em}
     <i class="door" style="left:9%;--w:16px;--h:17vh"></i><i class="door" style="left:21%;--w:9px;--h:11vh"></i>
     <i class="door" style="right:21%;--w:9px;--h:11vh"></i><i class="door" style="right:9%;--w:16px;--h:17vh"></i>
   </div>
-  <header><a class="mark d" href="../" style="color:inherit;text-decoration:none;pointer-events:auto" aria-label="Back to the world of Marco Palos">Marco Palos</a><p>The library · 15 releases</p></header>
+  <header><a class="mark d" href="../" data-back style="color:inherit;text-decoration:none;pointer-events:auto" aria-label="Back to the world of Marco Palos">Marco Palos</a><nav class="mnav"><a class="on" href="./">Music</a><a href="https://youtube.com/@themarcopalos" target="_blank" rel="noopener">Watch</a><a href="https://phatcatswinger.com/shows" target="_blank" rel="noopener">Shows</a><a href="../story/">Story</a><a href="#" aria-disabled="true">Join</a></nav></header>
   <div class="stage" id="stage" role="listbox" aria-label="Record library" tabindex="0">
     <div class="wordsL" id="wordsL" aria-hidden="true"><div class="words" id="words"></div></div>
     <div class="mirror" id="mirror" aria-hidden="true"></div>
@@ -197,7 +197,7 @@ const N=R.length,$=x=>document.getElementById(x),stage=$('stage'),world=$('world
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,touchy=matchMedia('(hover:none)').matches;
 const spot=r=>r.l||'https://open.spotify.com/search/'+encodeURIComponent('Marco Palos '+(r.sh||r.t));
 const recHTML=(r,i)=>`<div class="rec" data-i="${i}" style="--img:url(${r.k}.jpg);--sp:${r.sp};--spi:${r.si}"><div class="shd"></div><div class="bob" style="--bd:${(5.5+(i*37%10)/4).toFixed(2)}s;--bdl:${(-(i*53%40)/10).toFixed(1)}s"><div class="back"></div><div class="disc"></div><div class="top"></div><div class="bot"></div><div class="side"></div><div class="spine"><b>${esc(r.sh||r.t)}</b><i>${r.y}</i></div><div class="face"></div></div></div>`;
-world.innerHTML=R.map(recHTML).join('');mirror.innerHTML=world.innerHTML;
+world.innerHTML=R.map(recHTML).join('');if(!touchy)mirror.innerHTML=world.innerHTML;
 const recs=[...world.children],mrecs=[...mirror.children];
 recs.forEach((el,i)=>{el.setAttribute('role','option');el.setAttribute('aria-label',`${R[i].t}, ${R[i].y}`)});
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),L=(a,b,t)=>a+(b-a)*t;
@@ -247,7 +247,7 @@ function layout(){
   const vis=(z>.5&&Math.abs(d)>far)||ar<=0||i===hideI?'hidden':'visible';
   const op=ae<1?ae.toFixed(2):'',fg=fog.toFixed(2),pkv=pk.toFixed(2),key=tr+zi+op+fg+pkv+vis;
   if(LAST[i]===key)return;LAST[i]=key;
-  for(const e of [el,mrecs[i]]){e.style.transform=tr;e.style.zIndex=zi;e.style.opacity=op;e.style.setProperty('--fog',fg);e.style.setProperty('--pk',pkv);e.style.visibility=vis}
+  for(const e of touchy?[el]:[el,mrecs[i]]){e.style.transform=tr;e.style.zIndex=zi;e.style.opacity=op;e.style.setProperty('--fog',fg);e.style.setProperty('--pk',pkv);e.style.visibility=vis}
  });
  const we=born?cl((now-born-300)/1800,0,1)||0:1,wz=(1-Math.pow(1-we,3))-1;
  const wt=`translate3d(${(-(pos-(N-1)/2)*z*26-tx*40).toFixed(1)}px,${(ty*26).toFixed(1)}px,${(wz*2400).toFixed(0)}px)`;
@@ -281,7 +281,7 @@ function aim(cx){const raw=shelfIdx(cx);if(raw<-.8||raw>N-.2){tamt=0;focusI=null
 const shelfIdx=cx=>{const r=stage.getBoundingClientRect(),pitch=PITCH;return (cx-r.left-W/2)/pitch+(N-1)/2};
 const pts=new Map();
 function askGyro(){if(gyro!==null)return;gyro=false;try{const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function')D.requestPermission().then(r=>{if(r==='granted')listenGyro()}).catch(()=>{});else listenGyro()}catch(err){}}
-function listenGyro(){addEventListener('deviceorientation',e=>{if(e.beta==null||e.gamma==null)return;if(!g0)g0={b:e.beta,g:e.gamma};gyro=true;lastIn=performance.now();ttx=cl((e.gamma-g0.g)/22,-1,1);tty=cl((e.beta-g0.b)/22-.3,-1,.15);go()})}
+function listenGyro(){addEventListener('deviceorientation',e=>{if(e.beta==null||e.gamma==null)return;if(!g0)g0={b:e.beta,g:e.gamma};gyro=true;lastIn=performance.now();const nx=cl((e.gamma-g0.g)/22,-1,1),ny=cl((e.beta-g0.b)/22-.3,-1,.15);if(Math.abs(nx-ttx)<.012&&Math.abs(ny-tty)<.012)return;ttx=nx;tty=ny;go()})}
 if(!(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'))listenGyro();
 stage.addEventListener('pointerdown',e=>{clearTimeout(rest);if(e.pointerType!=='mouse')askGyro();lastIn=performance.now();dragTilt=gyro?null:{y0:e.clientY,b:tty};stage.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});intro=0;
  if(pts.size===2){const [a,b]=[...pts.values()];pinch={d0:Math.hypot(a.x-b.x,a.y-b.y),z0:z,at:cl(Math.round(shelfIdx((a.x+b.x)/2)),0,N-1)};drag=null;go();return}
@@ -290,7 +290,7 @@ stage.addEventListener('pointerdown',e=>{clearTimeout(rest);if(e.pointerType!=='
 stage.addEventListener('pointermove',e=>{
  if(!gyro){go();lastIn=performance.now();const r=stage.getBoundingClientRect();if(e.pointerType==='mouse'){ttx=((e.clientX-r.left)/W-.5)*.55;tty=cl(((e.clientY-r.top)/H-.62)*1.6,-1,.15)}else if(dragTilt&&pts.size<2){tty=cl(dragTilt.b-(e.clientY-dragTilt.y0)/140,-1,.15);ttx=cl(((e.clientX-r.left)/W-.5)*1.2,-1,1)}}
  if(pts.has(e.pointerId))pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
- if(pinch&&pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch.z0<.5&&z<.05){pos=tpos=pinch.at}z=cl(pinch.z0+(d-pinch.d0)/220,0,1);tamt=0;return}
+ if(pinch&&pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch.z0<.5&&d<pinch.d0*.6&&!window.__out){window.__out=1;const h=document.querySelector('header .mark');h.click();return}if(pinch.z0<.5&&z<.05){pos=tpos=pinch.at}z=cl(pinch.z0+(d-pinch.d0)/220,0,1);tamt=0;return}
  if(z<.5&&(e.pointerType==='mouse'||drag)){aim(e.clientX);clearTimeout(rest);go()}
  if(drag){const dx=e.clientX-drag.x0;if(Math.hypot(dx,e.clientY-drag.y0)>8)drag.moved=true;
   if(z>.5&&drag.moved){const now=performance.now();drag.v=(e.clientX-drag.lx)/Math.max(1,now-drag.lt);drag.lx=e.clientX;drag.lt=now;pos=cl(drag.p0-dx/(S*(W<600?.3:.27)),-.4,N-.6)}}
