@@ -17,9 +17,9 @@ a{color:inherit}
 .top{position:sticky;z-index:9;top:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(12px + env(safe-area-inset-top,0px)) var(--gx) 12px;background:linear-gradient(180deg,var(--bg) 80%,rgba(246,247,246,0))}
 .mark{text-decoration:none;font-weight:500;font-size:14px;letter-spacing:.42em;white-space:nowrap}
 @media(max-width:700px){.top{flex-direction:column;align-items:stretch;gap:8px}.mark{text-align:center;font-size:13px}}
-main{max-width:980px;margin:0 auto;padding:4vh var(--gx) calc(70px + env(safe-area-inset-bottom,0px))}
+main{max-width:980px;margin:0 auto;padding:2vh var(--gx) calc(120px + env(safe-area-inset-bottom,0px))}
 /* the statement */
-.hero{text-align:center;padding:5vh 0 6vh}
+.hero{text-align:center;padding:2vh 0 4vh}
 .live{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--deep)}
 .live i{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 rgba(18,165,174,.5);animation:ping 2.4s ease-out infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(18,165,174,.45)}70%,100%{box-shadow:0 0 0 12px rgba(18,165,174,0)}}
@@ -55,8 +55,40 @@ main{max-width:980px;margin:0 auto;padding:4vh var(--gx) calc(70px + env(safe-ar
 .go:hover{color:var(--deep)}
 .month{margin:26px 0 12px 0;font-size:11px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;color:var(--mute)}
 @media(max-width:640px){.run{padding-left:26px}.run:before{left:5px}.d{grid-template-columns:64px 1fr;gap:14px;padding:14px}.d:before{left:-27px}.dt span{font-size:26px}.go{grid-column:1/-1;justify-content:center}}
-.foot{text-align:center;margin-top:7vh;color:var(--mute)}
-.foot a{display:inline-block;margin-top:10px;color:var(--deep);text-underline-offset:4px;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+/* three stages */
+.lives{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 auto 7vh}
+.life{position:relative;padding:20px 18px 18px;text-align:left;background:linear-gradient(180deg,#fff,#f8faf9);border-radius:4px;box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(20,30,32,.05),0 18px 28px -20px rgba(20,48,50,.35)}
+.life:before{content:"";position:absolute;left:18px;top:0;width:28px;height:2px;background:var(--teal)}
+.life.soon:before{background:var(--warm)}
+.lk{font-size:10.5px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--deep)}
+.life.soon .lk{color:#c0712c}
+.life h2{margin-top:8px;font-weight:400;font-size:20px;line-height:1.2}
+.life p{margin-top:6px;font-size:14px;color:#3a4143}
+.lc{display:inline-block;margin-top:10px;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);text-decoration:none}
+a.lc{color:var(--deep);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.lives{grid-template-columns:1fr;gap:10px}.life{padding:16px 16px 14px}}
+/* finder */
+.finder{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 6px}
+.near{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px;border:0;border-radius:19px;font:500 11px/1 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:var(--ink);box-shadow:inset 0 -2px 0 var(--warm);cursor:pointer}
+.near svg{width:14px;height:14px;fill:currentColor}
+.near.on{background:var(--deep);box-shadow:none}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:34px;padding:0 13px;border:0;border-radius:17px;font:500 11px/1 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#2b3133;background:#fff;box-shadow:0 0 0 1px rgba(20,30,32,.1);cursor:pointer}
+.chip.on{color:#fff;background:var(--deep);box-shadow:none}
+.note{margin:8px 0 0;font-size:13px;color:var(--mute)}
+.mi{display:inline-block;margin-left:8px;font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--deep)}
+/* actions on each date */
+.acts2{display:flex;gap:6px;align-items:center}
+.ic{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:3px;background:linear-gradient(180deg,#fff,#f1f4f3);box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(20,30,32,.08),0 8px 14px -9px rgba(20,48,50,.35);color:#2b3133;border:0;cursor:pointer}
+.ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.next .acts2{justify-content:center;margin-top:18px}.next .acts2 .btn{margin-top:0}.next .ic{width:44px;height:44px}
+@media(max-width:640px){.acts2{grid-column:1/-1}.acts2 .go{flex:1;justify-content:center}}
+.foot h3{font-weight:300;font-size:clamp(26px,4.4vw,36px);letter-spacing:.04em;color:var(--ink)}
+.foot p{margin-top:6px}
+.played{margin-top:6vh;font-size:13px;line-height:1.9;color:var(--mute)}
+.played b{display:block;font-size:10.5px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--deep);margin-bottom:4px}
+.foot{text-align:center;margin-top:8vh;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.rise,.d{animation:none;opacity:1;transform:none}.live i{animation:none}}
 </style>
 </head>
@@ -68,18 +100,29 @@ main{max-width:980px;margin:0 auto;padding:4vh var(--gx) calc(70px + env(safe-ar
 
 <main>
   <section class="hero">
-    <div class="live rise"><i></i>On tour now</div>
-    <h1 class="rise" style="animation-delay:.15s">Marco is on the road<br>with <em>Phat Cat Swinger</em></h1>
-    <p class="rise" style="animation-delay:.3s">Fronting his 11-piece big band, the one he started in a High Desert garage. Here's where to find him on stage this season.</p>
+    <div class="live rise"><i></i>Where to find Marco</div>
+    <h1 class="rise" style="animation-delay:.15s">Three stages.<br><em>One voice.</em></h1>
+  </section>
+
+  <section class="lives rise" style="animation-delay:.3s" aria-label="Where Marco performs">
+    <div class="life"><div class="lk">On tour</div><h2>Leading Phat Cat Swinger</h2><p>Bandleader, sax and lead vocals for the 11-piece big band I started in a High Desert garage.</p><div class="lc" id="tourcount"></div></div>
+    <div class="life"><div class="lk">Every week</div><h2>At Disney</h2><p>When I'm not on tour, I'm on stage at the Disneyland Resort most weeks.</p><div class="lc">Anaheim, CA</div></div>
+    <div class="life soon"><div class="lk">Someday soon</div><h2>My own band</h2><p>I'm writing the songs on this site for a band of my own. The first shows will be announced here.</p><a class="lc" href="../music/">Hear the songs</a></div>
   </section>
 
   <section class="next rise" id="next" style="animation-delay:.45s" aria-label="Next show"></section>
 
+  <div class="finder" id="finder">
+    <button type="button" class="near" id="near"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Shows near me</span></button>
+    <div class="chips" id="chips"></div>
+  </div>
   <ol class="run" id="run" aria-label="Upcoming shows"></ol>
 
   <div class="foot">
-    <div>Private events and more dates live on the band's site.</div>
-    <a href="https://phatcatswinger.com/shows" target="_blank" rel="noopener">Phat Cat Swinger tour</a>
+    <h3>Not near you yet?</h3>
+    <p>Follow on Bandsintown and you'll get an alert when we're coming your way.</p>
+    <a class="btn" href="https://www.bandsintown.com/a/41711" target="_blank" rel="noopener">Follow on Bandsintown</a>
+    <div class="played"><b>Stages so far</b>The Kennedy Center · Dollywood · Disneyland · South Point Showroom · U.S. Embassy in Serbia</div>
   </div>
 </main>
 
@@ -87,10 +130,10 @@ main{max-width:980px;margin:0 auto;padding:4vh var(--gx) calc(70px + env(safe-ar
 // s = start, e = last day (optional). Past dates drop off on their own.
 const PCS='https://phatcatswinger.com/shows', DISNEY='https://disneyland.disney.go.com/admission/tickets/';
 const SHOWS=[
- {s:'2026-12-10',n:'Disney Festival of Holidays',v:'Hollywood Backlot, Disney California Adventure Park',c:'Anaheim, CA',t:'Sets at 5:40, 6:45, 7:55 and 9:00 PM',x:'Park admission required',u:DISNEY,b:'Park tickets'},
+ {s:'2026-12-10',n:'Disney Festival of Holidays',v:'Hollywood Backlot, Disney California Adventure Park',c:'Anaheim, CA',t:'Sets at 5:40 · 6:45 · 7:55 · 9:00 PM',x:'Park admission required',u:DISNEY,b:'Park tickets'},
  {s:'2026-12-11',n:'A Not So Silent Night',v:'Redlands Bowl',c:'Redlands, CA',t:'7:30 PM',x:'Free show',u:PCS,b:'Details'},
- {s:'2026-12-19',n:'Disney Festival of Holidays',v:'Hollywood Backlot, Disney California Adventure Park',c:'Anaheim, CA',t:'Sets at 5:40, 6:45, 7:55 and 9:00 PM',x:'Park admission required',u:DISNEY,b:'Park tickets'},
- {s:'2026-12-27',n:'Disney Festival of Holidays',v:'Hollywood Backlot, Disney California Adventure Park',c:'Anaheim, CA',t:'Sets at 5:40, 6:45, 7:55 and 9:00 PM',x:'Park admission required',u:DISNEY,b:'Park tickets'},
+ {s:'2026-12-19',n:'Disney Festival of Holidays',v:'Hollywood Backlot, Disney California Adventure Park',c:'Anaheim, CA',t:'Sets at 5:40 · 6:45 · 7:55 · 9:00 PM',x:'Park admission required',u:DISNEY,b:'Park tickets'},
+ {s:'2026-12-27',n:'Disney Festival of Holidays',v:'Hollywood Backlot, Disney California Adventure Park',c:'Anaheim, CA',t:'Sets at 5:40 · 6:45 · 7:55 · 9:00 PM',x:'Park admission required',u:DISNEY,b:'Park tickets'},
  {s:'2026-12-30',e:'2027-01-03',n:'New Year’s in Laughlin',v:'The Riverside',c:'Laughlin, NV',t:'7:00 PM nightly, plus a 10:30 PM New Year’s Eve late show',x:'Two shows on New Year’s Eve',u:'https://www.bandsintown.com/t/108774229',b:'Tickets'},
  {s:'2027-02-05',e:'2027-02-07',n:'Live From The South Point',v:'South Point Showroom',c:'Las Vegas, NV',t:'7:00 PM nightly',x:'Third time’s a charm',u:'https://www.ticketmaster.com/phat-cat-swinger-tickets/artist/3157388',b:'Tickets'},
  {s:'2027-02-27',n:'Live in Concert',v:'Plant Riverside District',c:'Savannah, GA',t:'Time to be announced',u:PCS,b:'Details'},
@@ -103,22 +146,62 @@ const SHOWS=[
  {s:'2027-04-17',n:'Live in Concert',v:'',c:'Palo Alto, CA',t:'7:00 PM',u:'https://www.bandsintown.com/t/108774288',b:'Tickets'},
  {s:'2027-10-08',e:'2027-10-10',n:'Live From The South Point',v:'South Point Showroom',c:'Las Vegas, NV',t:'7:00 PM nightly',u:PCS,b:'Details'}
 ];
+const GEO={'Anaheim, CA':[33.8366,-117.9143],'Redlands, CA':[34.0556,-117.1825],'Laughlin, NV':[35.1678,-114.573],'Las Vegas, NV':[36.1699,-115.1398],'Savannah, GA':[32.0809,-81.0912],'Oxford, NC':[36.3107,-78.59],'Wilmington, NC':[34.2257,-77.9447],'Medford, OR':[42.3265,-122.8756],'Olympia, WA':[47.0379,-122.9007],'Wenatchee, WA':[47.4235,-120.3103],'Edmonds, WA':[47.8107,-122.3774],'Palo Alto, CA':[37.4419,-122.143]};
+const REG={CA:'California',NV:'Nevada',OR:'Northwest',WA:'Northwest',GA:'Southeast',NC:'Southeast',FL:'Southeast'};
 const M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],MF=['January','February','March','April','May','June','July','August','September','October','November','December'],W=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const D=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const today=new Date();today.setHours(0,0,0,0);
 const up=SHOWS.filter(x=>D(x.e||x.s)>=today);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const span=x=>{const a=D(x.s);if(!x.e)return `${M[a.getMonth()]} ${a.getDate()}`;const b=D(x.e);return a.getMonth()===b.getMonth()?`${M[a.getMonth()]} ${a.getDate()}-${b.getDate()}`:`${M[a.getMonth()]} ${a.getDate()} to ${M[b.getMonth()]} ${b.getDate()}`};
+const region=x=>REG[x.c.slice(-2)]||'Other';
+const PIN='<svg viewBox="0 0 24 24"><path d="M12 21s-7-7.5-7-12a7 7 0 0 1 14 0c0 4.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>';
+const CAL='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>';
+const maps=x=>'https://maps.apple.com/?q='+encodeURIComponent((x.v?x.v+', ':'')+x.c);
+const acts=(x,i,big)=>`<div class="acts2"><a class="${big?'btn':'go'}" href="${x.u}" target="_blank" rel="noopener">${esc(x.b)}</a><a class="ic" href="${maps(x)}" target="_blank" rel="noopener" aria-label="Directions">${PIN}</a><button type="button" class="ic" data-cal="${i}" aria-label="Add to calendar">${CAL}</button></div>`;
+// fold repeat dates of the same show into one card
+const groups=[];up.forEach((x,i)=>{x.i=i;const g=!x.e&&groups.find(g=>!g[0].e&&g[0].n===x.n&&g[0].v===x.v&&g[0].t===x.t&&D(x.s)-D(g[g.length-1].s)<40*864e5);g?g.push(x):groups.push([x])});
+// next up
 if(up.length){const x=up[0],a=D(x.s),days=Math.round((a-today)/864e5);
  const cd=days<=0?(x.e?'On stage this week':'Tonight'):days===1?'Tomorrow':`In ${days} days`;
- document.getElementById('next').innerHTML=`<div class="k">Next up</div><div class="when">${span(x)}</div><div class="what">${esc(x.n)}</div><div class="where">${x.v?esc(x.v)+' · ':''}${esc(x.c)}</div><div class="cd">${cd}</div><a class="btn" href="${x.u}" target="_blank" rel="noopener">${esc(x.b)}</a>`}
+ document.getElementById('next').innerHTML=`<div class="k">Next up</div><div class="when">${span(x)}</div><div class="what">${esc(x.c)}</div><div class="where">${esc(x.n)}${x.v?' · '+esc(x.v):''}</div><div class="where">${esc(x.t)}</div><div class="cd">${cd}</div>${acts(x,0,1)}`}
 else document.getElementById('next').innerHTML='<div class="k">Next up</div><div class="what">New dates coming soon</div>';
-let lastM='',html='';
-up.slice(1).forEach((x,i)=>{const a=D(x.s),mk=a.getFullYear()+'-'+a.getMonth();
- if(mk!==lastM){lastM=mk;html+=`<li class="month">${MF[a.getMonth()]} ${a.getFullYear()}</li>`}
- const b=x.e?D(x.e):null,cross=b&&b.getMonth()!==a.getMonth();const day=b&&!cross?`${a.getDate()}-${b.getDate()}`:a.getDate();const sub=cross?`to ${M[b.getMonth()]} ${b.getDate()}`:W[a.getDay()];
- html+=`<li class="d${i===0?' first':''}" style="animation-delay:${.6+i*.08}s"><div class="dt"><b>${M[a.getMonth()]}</b><span>${day}</span><small>${sub}</small></div><div class="info"><h3>${esc(x.n)}</h3><p>${x.v?esc(x.v)+' · ':''}${esc(x.c)}</p><p>${esc(x.t)}</p>${x.x?`<span class="tag">${esc(x.x)}</span>`:''}</div><a class="go" href="${x.u}" target="_blank" rel="noopener">${esc(x.b)}</a></li>`});
-document.getElementById('run').innerHTML=html;
+const cities=new Set(up.map(x=>x.c)).size;
+document.getElementById('tourcount').textContent=`${up.length} dates · ${cities} cities ahead`;
+let me=null,reg='All';
+const miles=x=>{const g=GEO[x.c];if(!me||!g)return 1e9;const R=3959,r=Math.PI/180,dl=(g[0]-me[0])*r,dg=(g[1]-me[1])*r,h=Math.sin(dl/2)**2+Math.cos(me[0]*r)*Math.cos(g[0]*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+function card(g,i,first){const x=g[0],a=D(x.s);
+ const b=x.e?D(x.e):null,cross=b&&b.getMonth()!==a.getMonth();
+ let day,sub;
+ if(g.length>1){day=g.map(y=>D(y.s).getDate()).join(' · ');sub=g.length+' dates'}
+ else{day=b&&!cross?`${a.getDate()}-${b.getDate()}`:a.getDate();sub=cross?`to ${M[b.getMonth()]} ${b.getDate()}`:W[a.getDay()]}
+ const mi=me&&GEO[x.c]?`<span class="mi">${Math.round(miles(x)).toLocaleString()} mi</span>`:'';
+ return `<li class="d${first?' first':''}" style="animation-delay:${.2+i*.06}s"><div class="dt"><b>${M[a.getMonth()]}</b><span${g.length>1?' style="font-size:21px;white-space:nowrap"':''}>${day}</span><small>${sub}</small></div><div class="info"><h3>${esc(x.c)}${mi}</h3><p>${esc(x.n)}${x.v?' · '+esc(x.v):''}</p><p>${esc(x.t)}</p>${x.x?`<span class="tag">${esc(x.x)}</span>`:''}</div>${acts(x,x.i)}</li>`}
+function draw(){let list=groups.filter(g=>g[0].i!==0||g.length>1).map(g=>g[0].i===0?g.slice(1):g);
+ if(reg!=='All')list=list.filter(g=>region(g[0])===reg);
+ list.sort((p,q)=>D(p[0].s)-D(q[0].s));
+ let html='';
+ if(me){list.sort((p,q)=>miles(p[0])-miles(q[0]));list.forEach((g,i)=>html+=card(g,i,i===0))}
+ else{let lastM='';list.forEach((g,i)=>{const a=D(g[0].s),mk=a.getFullYear()+'-'+a.getMonth();if(mk!==lastM){lastM=mk;html+=`<li class="month">${MF[a.getMonth()]} ${a.getFullYear()}</li>`}html+=card(g,i,i===0)})}
+ document.getElementById('run').innerHTML=html||'<li class="note">No dates in this region yet. Follow along below and you\'ll hear first.</li>'}
+const regs=['All',...new Set(up.map(region))];
+const chips=document.getElementById('chips');
+chips.innerHTML=regs.map(r=>`<button type="button" class="chip${r==='All'?' on':''}" data-r="${r}">${r}</button>`).join('');
+chips.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;reg=c.dataset.r;chips.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b===c));draw()});
+const nb=document.getElementById('near');
+nb.addEventListener('click',()=>{
+ if(me){me=null;nb.classList.remove('on');nb.querySelector('span').textContent='Shows near me';draw();return}
+ if(!navigator.geolocation){nb.querySelector('span').textContent='Location not available';return}
+ nb.querySelector('span').textContent='Finding you…';
+ navigator.geolocation.getCurrentPosition(p=>{me=[p.coords.latitude,p.coords.longitude];nb.classList.add('on');nb.querySelector('span').textContent='Closest first';draw()},()=>{nb.querySelector('span').textContent='Shows near me';},{maximumAge:6e5,timeout:12000})});
+// add to calendar: a small file made right on the phone
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cal]');if(!b)return;const x=up[+b.dataset.cal];
+ const f=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+ const s=D(x.s),en=new Date(D(x.e||x.s).getTime()+864e5);
+ const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Marco Palos//Shows//EN','BEGIN:VEVENT','UID:'+x.s+'-'+x.c.replace(/\W/g,'')+'@marcopalos','DTSTAMP:'+f(new Date())+'T000000Z','DTSTART;VALUE=DATE:'+f(s),'DTEND;VALUE=DATE:'+f(en),'SUMMARY:Marco Palos · '+x.n,'LOCATION:'+((x.v?x.v+', ':'')+x.c).replace(/,/g,'\\,'),'DESCRIPTION:'+x.t+'\\n'+x.u,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='marco-palos-'+x.s+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)});
+draw();
+
 </script>
 <div class="dockbar"><nav class="dock" aria-label="Main"><a class="dk" href="../music/">Music</a><a class="dk" href="../watch/">Watch</a><a class="dk main" href="../" data-back aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 2.8 11h2.7v9.3h5V14.5h3v5.8h5V11h2.7z"/></svg>Home</a><a class="dk on" href="./">Shows</a><a class="dk" href="../story/">Story</a></nav></div>
 </body>
