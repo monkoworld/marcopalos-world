@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f6">
+<title>Story · Marco Palos</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f7f6;--ink:#141617;--mute:#5f6869;--teal:#12a5ae;--deep:#0c7f87;--warm:#ffb46a;--gx:max(5vw,18px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);overflow-x:clip}
+section{overflow-x:clip}
+body{background:radial-gradient(90% 40% at 50% 0%,#fff,rgba(255,255,255,0) 70%),var(--bg);color:var(--ink);font:400 17px/1.6 Jost,'Century Gothic',Futura,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+/* top bar */
+.top{position:fixed;z-index:9;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(12px + env(safe-area-inset-top,0px)) var(--gx) 12px;background:linear-gradient(180deg,rgba(246,247,246,.96) 60%,rgba(246,247,246,0))}
+.mark{text-decoration:none;font-weight:500;font-size:14px;letter-spacing:.42em;white-space:nowrap}
+nav{display:flex;gap:clamp(12px,2.4vw,28px)}
+nav a{text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:4px 0;border-bottom:1.5px solid transparent}
+nav a.on{color:var(--ink);border-color:var(--teal)}
+@media(max-width:700px){.top{flex-direction:column;align-items:stretch;gap:8px;background:linear-gradient(180deg,var(--bg) 82%,rgba(246,247,246,0))}.mark{text-align:center;font-size:13px}nav{justify-content:space-between;gap:6px}nav a{font-size:11px;letter-spacing:.1em}}
+/* the one line */
+.thread{opacity:var(--to,0);transition:opacity .8s;position:fixed;z-index:1;top:0;bottom:0;left:var(--tx);width:2px;pointer-events:none;background:linear-gradient(180deg,rgba(18,165,174,0),rgba(18,165,174,.18) 12%,rgba(18,165,174,.18) 88%,rgba(18,165,174,0))}
+.thread .fill{position:absolute;left:0;top:0;width:2px;height:var(--p,0px);background:linear-gradient(180deg,rgba(18,165,174,0),var(--teal) 80px)}
+.thread .head{position:absolute;left:-7px;top:var(--p,0px);width:16px;height:16px;margin-top:-8px;border-radius:50%;background:radial-gradient(circle,#ffd49c,rgba(255,180,106,.6) 40%,rgba(255,180,106,0) 70%);animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.8);opacity:.6}}
+:root{--tx:calc(var(--gx) - 2px)}
+@media(min-width:900px){:root{--tx:50%}}
+/* opening */
+.open{min-height:100svh;display:grid;place-items:center;text-align:center;padding:150px var(--gx) 80px;position:relative;z-index:2}
+.open h1{font-weight:300;font-size:clamp(46px,13vw,140px);letter-spacing:.28em;line-height:1;margin-right:-.28em}
+.open h1 span{display:inline-block;opacity:0;animation:land 1.4s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes land{0%{opacity:0;transform:translate3d(0,-.3em,0) scale(1.15)}40%{opacity:1}100%{opacity:1;transform:none}}
+.open q{display:block;max-width:24em;margin:34px auto 0;font-size:clamp(18px,2.2vw,24px);font-weight:300;quotes:none;opacity:0;animation:fade 1.6s ease 1.6s forwards}
+.open .sig{margin-top:14px;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);opacity:0;animation:fade 1.4s ease 2.4s forwards}
+.cue{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom,0px));left:0;right:0;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);opacity:0;animation:fade 1s ease 3.2s forwards}
+.cue:after{content:"";display:block;width:1px;height:34px;margin:10px auto 0;background:linear-gradient(var(--teal),rgba(18,165,174,0));animation:drop 2.4s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes fade{to{opacity:1}}
+/* chapters */
+.ch{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:12vh var(--gx) 12vh calc(var(--gx) + 26px);display:grid;gap:28px;align-items:center}
+@media(min-width:900px){.ch{grid-template-columns:1fr 1fr;gap:9vw;padding-left:var(--gx)}.ch.flip .ph{order:2}.ch .tx{padding:0 1vw}}
+.ch:before{content:"";position:absolute;z-index:3;left:calc(var(--gx) - 8px);top:calc(12vh + 6px);width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2px var(--teal);transition:background .6s}
+.ch.in:before{background:var(--teal)}
+@media(min-width:900px){.ch:before{left:calc(50% - 6px);top:50%}}
+.when{font-size:12px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--deep)}
+.ch h2{font-weight:300;font-size:clamp(34px,6.4vw,64px);line-height:1.05;letter-spacing:.06em;margin:10px 0 18px}
+.ch p{max-width:30em;color:#2b3133}
+.ch p+p{margin-top:12px}
+.tx>*{opacity:0;transform:translate3d(0,18px,0);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.ch.in .tx>*{opacity:1;transform:none}
+.ch.in .tx>*:nth-child(2){transition-delay:.15s}.ch.in .tx>*:nth-child(3){transition-delay:.3s}.ch.in .tx>*:nth-child(4){transition-delay:.45s}.ch.in .tx>*:nth-child(5){transition-delay:.6s}
+/* projected photo */
+.ph{position:relative;aspect-ratio:4/5;width:min(100%,460px);justify-self:center}
+.ph.wide{aspect-ratio:7/5;width:min(100%,560px)}
+.pj{position:absolute;inset:0;opacity:0;transform:scale(.96);transition:opacity 1.6s ease,transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.ch.in .pj{opacity:1;transform:none}
+.pj .sp{position:absolute;left:-30%;top:-18%;width:160%;height:136%;object-fit:fill;opacity:.9;-webkit-mask-image:radial-gradient(closest-side,#000 45%,transparent);mask-image:radial-gradient(closest-side,#000 45%,transparent)}
+.pj .im{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(130% 120% at 50% 50%,#000 58%,transparent 72%);mask-image:radial-gradient(130% 120% at 50% 50%,#000 58%,transparent 72%)}
+.pj:after{content:"";position:absolute;inset:0;background:#fff7e8;opacity:0;pointer-events:none}
+.ch.in .pj:after{animation:splice .5s ease .2s}
+@keyframes splice{0%{opacity:0}20%{opacity:.75}100%{opacity:0}}
+/* wanderer collage */
+.ph.col{aspect-ratio:1/1;width:min(100%,520px)}
+.col .pj{inset:auto}
+.col .a{left:0;top:4%;width:52%;height:58%}.col .b{right:0;top:0;width:44%;height:46%;transition-delay:.25s}.col .c{left:12%;bottom:0;width:40%;height:36%;transition-delay:.5s}.col .d{right:4%;bottom:4%;width:42%;height:46%;transition-delay:.75s}
+/* floating words */
+.words{position:relative;height:260px;width:min(100%,460px);justify-self:center;pointer-events:none}
+.words span{position:absolute;left:var(--x);top:var(--y);font-weight:300;font-size:var(--s);color:var(--c,#8a9495);opacity:0;white-space:nowrap;animation:float var(--d) ease-in-out var(--dl) infinite alternate}
+.ch.in .words span{opacity:var(--o)}
+.words span{transition:opacity 1.4s ease}
+@keyframes float{to{transform:translate3d(var(--dx),-14px,0)}}
+/* end */
+.end{position:relative;z-index:2;text-align:center;padding:14vh var(--gx) calc(16vh + env(safe-area-inset-bottom,0px))}
+.end h2{font-weight:300;font-size:clamp(30px,6vw,56px);letter-spacing:.08em}
+.end p{color:var(--mute);margin-top:10px}
+.acts{display:flex;justify-content:center;gap:12px;margin-top:32px;flex-wrap:wrap}
+.acts a{display:inline-flex;align-items:center;height:48px;padding:0 24px;border:1.5px solid rgba(20,22,23,.18);border-radius:4px;text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;background:#fff}
+.acts a.main{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:inset 0 -2px 0 var(--warm)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.open h1 span,.open q,.open .sig,.cue,.tx>*,.pj{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="../">MARCO PALOS</a>
+  <nav><a href="../music/">Music</a><a href="https://youtube.com/@themarcopalos" target="_blank" rel="noopener">Watch</a><a href="#">Shows</a><a class="on" href="./">Story</a><a href="#">Join</a></nav>
+</header>
+<div class="thread" aria-hidden="true"><div class="fill"></div><div class="head"></div></div>
+
+<section class="open">
+  <div>
+    <h1 id="t">STORY</h1>
+    <q>My life has been more than just ordinary. There is adventure at every turn.</q>
+    <div class="sig">Marco Palos</div>
+  </div>
+  <div class="cue">Scroll</div>
+</section>
+
+<section class="ch">
+  <div class="ph"><div class="pj"><img class="sp" src="g-snow.jpg" alt=""><img class="im" src="snow.jpg" alt="Marco standing in the snow among tall evergreens"></div></div>
+  <div class="tx">
+    <div class="when">Los Angeles · Whidbey Island</div>
+    <h2>Born in LA.<br>Raised up north.</h2>
+    <p>I was born in Los Angeles in the 80s and grew up a Navy kid in Oak Harbor, on Whidbey Island, and in Everett, Washington.</p>
+    <p>Every school break I went back north. A lot of my heart still lives there.</p>
+  </div>
+</section>
+
+<section class="ch flip">
+  <div class="words" aria-hidden="true">
+    <span style="--x:4%;--y:8%;--s:30px;--o:.7;--d:7s;--dl:0s;--dx:12px">swing</span>
+    <span style="--x:52%;--y:2%;--s:20px;--o:.5;--d:9s;--dl:-2s;--dx:-10px">soul</span>
+    <span style="--x:30%;--y:30%;--s:44px;--o:.85;--d:8s;--dl:-1s;--dx:8px;--c:#12a5ae">side A</span>
+    <span style="--x:68%;--y:36%;--s:22px;--o:.55;--d:10s;--dl:-4s;--dx:-14px">rock</span>
+    <span style="--x:6%;--y:56%;--s:24px;--o:.6;--d:8.5s;--dl:-3s;--dx:10px">pop</span>
+    <span style="--x:40%;--y:62%;--s:34px;--o:.75;--d:9.5s;--dl:-5s;--dx:-8px">jazz</span>
+    <span style="--x:20%;--y:84%;--s:18px;--o:.45;--d:11s;--dl:-6s;--dx:12px">motown</span>
+    <span style="--x:64%;--y:80%;--s:26px;--o:.6;--d:7.5s;--dl:-2.5s;--dx:-10px;--c:#d9843a">side B</span>
+  </div>
+  <div class="tx">
+    <div class="when">Childhood</div>
+    <h2>The mixtapes.</h2>
+    <p>As a kid I made mixtapes that mixed every genre on one tape. People made fun of them. They said my tapes never made sense.</p>
+    <p>I still make music that way. My voice is the thread that ties it together.</p>
+  </div>
+</section>
+
+<section class="ch">
+  <div class="ph"><div class="pj"><img class="sp" src="g-desert.jpg" alt=""><img class="im" src="desert.jpg" alt="Marco in an orange suit beside a piano among desert boulders"></div></div>
+  <div class="tx">
+    <div class="when">The High Desert · 2002</div>
+    <h2>Garages and<br>living rooms.</h2>
+    <p>It started in a garage in Victorville. Then living rooms, then more garages. For years we rehearsed Tuesday and Thursday nights in Apple Valley, and the neighbors brought lawn chairs to listen.</p>
+    <p>That's where my big band, Phat Cat Swinger, was born.</p>
+  </div>
+</section>
+
+<section class="ch flip">
+  <div class="ph"><div class="pj"><img class="sp" src="g-streets.jpg" alt=""><img class="im" src="streets.jpg" alt="Marco on a balcony above a sunlit street"></div></div>
+  <div class="tx">
+    <div class="when">Berlin to Leipzig · 2010</div>
+    <h2>The melody box.</h2>
+    <p>On a tour through Europe, a venue owner drove up to Berlin just to meet me. On the last day he drove me down to Leipzig himself, in a fully restored classic Buick with its original radio.</p>
+    <p>We stopped for gas and picked up a roaming musician carrying a melody box. He was a music therapist. He sang and played us a song right there. I still remember how those sounds felt.</p>
+  </div>
+</section>
+
+<section class="ch">
+  <div class="ph col">
+    <div class="pj a"><img class="sp" src="g-under.jpg" alt=""><img class="im" src="under.jpg" alt="Marco smiling underwater"></div>
+    <div class="pj b"><img class="sp" src="g-falls.jpg" alt=""><img class="im" src="falls.jpg" alt="Marco rappelling down a waterfall"></div>
+    <div class="pj c"><img class="sp" src="g-aurora.jpg" alt=""><img class="im" src="aurora.jpg" alt="Friends silhouetted under the northern lights"></div>
+    <div class="pj d"><img class="sp" src="g-comet.jpg" alt=""><img class="im" src="comet.jpg" alt="Marco with a guitar on an empty road under a comet"></div>
+  </div>
+  <div class="tx">
+    <div class="when">Everywhere</div>
+    <h2>The wanderer.</h2>
+    <p>Underwater. Down waterfalls. Under the northern lights. Chasing a comet down an empty desert road.</p>
+    <p>I roam outside and inside my own mind, and every song is a place I've been.</p>
+  </div>
+</section>
+
+<section class="ch flip">
+  <div class="ph"><div class="pj"><img class="sp" src="g-window.jpg" alt=""><img class="im" src="window.jpg" alt="Marco sitting by a tall window over a reflective floor"></div></div>
+  <div class="tx">
+    <div class="when">2020</div>
+    <h2>Slow down.</h2>
+    <p>When the whole world was forced to slow down, I wrote a song about it.</p>
+    <p>Slow Down became the heart of Chapter One.</p>
+  </div>
+</section>
+
+<section class="ch">
+  <div class="ph"><div class="pj"><img class="sp" src="g-stage.jpg" alt=""><img class="im" src="stage.jpg" alt="Marco singing into a vintage microphone in a tuxedo"></div></div>
+  <div class="tx">
+    <div class="when">2021 to 2023</div>
+    <h2>Chapter One.</h2>
+    <p>In 2021, A Place We Don't Know became my first single. Then Slow Down, A Million To One, Kings &amp; Queens, December Song, Waltz For Two, Ghost, and more, one song at a time.</p>
+    <p><a href="../music/" style="color:var(--deep);text-underline-offset:4px">Walk the record shelf</a></p>
+  </div>
+</section>
+
+<section class="ch flip">
+  <div class="ph"><div class="pj"><img class="sp" src="g-sky.jpg" alt=""><img class="im" src="sky.jpg" alt="Marco mid-jump against a blue sky"></div></div>
+  <div class="tx">
+    <div class="when">2024 to 2025</div>
+    <h2>Forever Wild.</h2>
+    <p>Forever Wild was filmed in places most people never reach. It opened a new chapter, followed by Adventure of a Lifetime and Pleasant Dreams To You.</p>
+  </div>
+</section>
+
+<section class="ch">
+  <div class="ph"><div class="pj"><img class="sp" src="g-stars.jpg" alt=""><img class="im" src="stars.jpg" alt="A night sky full of stars over desert mountains"></div></div>
+  <div class="tx">
+    <div class="when">Now</div>
+    <h2>Still writing.</h2>
+    <p>This year we created. We haven't finished yet.</p>
+    <p>The next chapter is being written.</p>
+  </div>
+</section>
+
+<section class="end">
+  <h2>To be continued.</h2>
+  <p>Step back into the world.</p>
+  <div class="acts"><a class="main" href="../music/">Listen</a><a href="../">The world</a></div>
+</section>
+
+<script>
+const t=document.getElementById('t');t.innerHTML=[...t.textContent].map((c,i)=>`<span style="animation-delay:${.2+i*.14}s">${c}</span>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.25});
+document.querySelectorAll('.ch').forEach(c=>io.observe(c));
+const th=document.querySelector('.thread');let raf=0;
+function prog(){raf=0;const h=document.documentElement.scrollHeight-innerHeight;const p=h>0?scrollY/h:0;th.style.setProperty('--p',(p*innerHeight).toFixed(1)+'px');th.style.setProperty('--to',scrollY>innerHeight*.5?1:0)}
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(prog)},{passive:true});addEventListener('resize',prog);prog();
+</script>
+</body>
+</html>
