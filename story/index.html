@@ -5,9 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f6f7f6">
 <title>Story · Marco Palos</title>
+<meta name="description" content="How a kid between two radios became a singer, songwriter and the bandleader of Phat Cat Swinger.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Marco Palos"><meta property="og:title" content="Story · Marco Palos"><meta property="og:description" content="How a kid between two radios became a singer, songwriter and the bandleader of Phat Cat Swinger."><meta property="og:url" content="https://monkoworld.github.io/marcopalos-world/story/"><meta property="og:image" content="https://monkoworld.github.io/marcopalos-world/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../icon.png">
+
 <link rel="stylesheet" href="../nav.css">
 <script src="../nav.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
 <style>
 :root{color-scheme:light;--bg:#f6f7f6;--ink:#141617;--mute:#5f6869;--teal:#12a5ae;--deep:#0c7f87;--warm:#ffb46a;--gx:max(5vw,18px)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -76,7 +80,7 @@ a{color:inherit}
 .press a,.inpress a{color:var(--deep);text-underline-offset:4px}
 .inpress{margin-top:28px!important;font-size:12px;letter-spacing:.12em;line-height:2}
 /* end */
-.end{position:relative;z-index:2;text-align:center;padding:9vh var(--gx) calc(16vh + env(safe-area-inset-bottom,0px))}
+.end{position:relative;z-index:2;text-align:center;padding:9vh var(--gx) 4vh}
 .end h2{font-weight:300;font-size:clamp(30px,6vw,56px);letter-spacing:.08em}
 .end p{color:var(--mute);margin-top:10px}
 .acts{display:flex;justify-content:center;gap:12px;margin-top:32px;flex-wrap:wrap}
@@ -226,6 +230,7 @@ const th=document.querySelector('.thread');let raf=0;
 function prog(){raf=0;const h=document.documentElement.scrollHeight-innerHeight;const p=h>0?scrollY/h:0;th.style.setProperty('--p',(p*innerHeight).toFixed(1)+'px');th.style.setProperty('--to',scrollY>innerHeight*.5?1:0)}
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(prog)},{passive:true});addEventListener('resize',prog);prog();
 </script>
+<footer class="sitefoot"><div class="sf-k">Booking and hello</div><a class="sf-mail" href="mailto:info@marcopalos.com">info@marcopalos.com</a><div class="sf-links"><a href="https://instagram.com/themarcopalos" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com/marcopalos" target="_blank" rel="noopener">Facebook</a><a href="https://phatcatswinger.com" target="_blank" rel="noopener">Phat Cat Swinger</a></div></footer>
 <div class="dockbar"><nav class="dock" aria-label="Main"><a class="dk" href="../music/"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Music</span></a><a class="dk" href="../watch/"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg><span>Watch</span></a><a class="dk main" href="../" data-back aria-label="Home"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 10v10h11V10"/></svg><span>Home</span></a><a class="dk" href="../shows/"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-7.5-7-12a7 7 0 0 1 14 0c0 4.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Shows</span></a><a class="dk on" href="./"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><span>Story</span></a></nav></div>
 </body>
 </html>

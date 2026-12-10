@@ -1,7 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Music · Marco Palos</title><link rel="stylesheet" href="../nav.css"><script src="../nav.js"></script><style>@media(max-width:700px){.room{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}}@media(hover:none){.mirror,.beam,.motes{display:none!important}.bob{animation:none!important}}</style><meta name="theme-color" content="#f6f7f6"></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Music · Marco Palos</title>
+<meta name="description" content="Every Marco Palos release, from A Place We Don't Know to Adventure of a Lifetime. Pull a record off the shelf and listen.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Marco Palos"><meta property="og:title" content="Music · Marco Palos"><meta property="og:description" content="Every Marco Palos release, from A Place We Don't Know to Adventure of a Lifetime. Pull a record off the shelf and listen."><meta property="og:url" content="https://monkoworld.github.io/marcopalos-world/music/"><meta property="og:image" content="https://monkoworld.github.io/marcopalos-world/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../icon.png">
+<link rel="stylesheet" href="../nav.css"><script src="../nav.js"></script><style>@media(max-width:700px){.room{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}}@media(hover:none){.mirror,.beam,.motes{display:none!important}.bob{animation:none!important}}</style><meta name="theme-color" content="#f6f7f6"></head><body>
 <meta name="claude:search" content="Interactive record library for singer-songwriter Marco Palos, set in an endless white construct room. Fifteen releases stand on a glossy reflective floor along one turquoise line; glide across the shelf and the records lean out like flipping a crate, pinch into a 3D crate, then open a release with its vinyl sliding out, story, credits and listen links. Thin vinyl jackets show their edges and the disc inside as the view tilts with the phone or a drag. Song titles and lyric fragments float in the distance, like the white loading room in The Matrix.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
 <style>
 /* VOICE an endless white construct where a whole catalog loads in around you: calm, expensive, few words
    IDEA the Matrix loading room meets a record crate: records stand on a mirror floor, the room is open and waiting to be built on
@@ -316,15 +320,15 @@ $('next').onclick=()=>{if(z<.5)view(1,Math.round(pos));to(Math.round(tpos)+1)};
 stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){$('prev').click();e.preventDefault()}else if(e.key==='ArrowRight'){$('next').click();e.preventDefault()}else if(e.key==='Enter'){z>.5?open(Math.round(pos)):view(1)}else if(e.key==='Escape'||e.key==='-')view(0);else if(e.key==='+'||e.key==='=')view(1)});
 // ---- one record, opened ----
 const det=$('det');let tab='rel';
-function fill(i){const r=R[i],tabs=[['rel','Release'],['story','Story'],['cred','Credits']].concat(r.v?[['watch','Watch']]:[]);if(!tabs.some(t=>t[0]===tab))tab='rel';
+function fill(i){const r=R[i],tabs=[['rel','Release']].concat(r.s?[['story','Story']]:[]).concat(r.v?[['watch','Watch']]:[]);if(!tabs.some(t=>t[0]===tab))tab='rel';
  const pane={
   rel:`<div class="rows"><div><span>Released</span><b>${r.y}</b></div><div><span>Format</span><b>Single</b></div><div><span>Chapter</span><b>${r.ch}</b></div><div><span>Artist</span><b>Marco Palos</b></div></div><div class="cta"><a href="${spot(r)}">Listen ↗</a>${r.v?`<a class="ghost" href="https://youtu.be/${r.v}">Watch the video ↗</a>`:''}</div>`,
-  story:`${r.s?`<p>${esc(r.s)}</p>`:''}<p class="wait">${r.s?'More of the story':'The story behind this one'} is coming from Marco.</p>`,
-  cred:`<div class="rows"><div><span>Written by</span><b>Marco Palos</b></div><div><span>Performed by</span><b>Marco Palos</b></div></div><p class="wait">Full credits (players, producer, mix, master, artwork, photography) coming from Marco.</p>`,
+  story:`${r.s?`<p>${esc(r.s)}</p>`:''}`,
+  cred:`<div class="rows"><div><span>Written by</span><b>Marco Palos</b></div><div><span>Performed by</span><b>Marco Palos</b></div></div>`,
   watch:r.v?`<p>${esc(r.vt)}.</p><div class="cta"><a href="https://youtu.be/${r.v}">Watch on YouTube ↗</a></div>`:''
  }[tab];
  $('head').innerHTML=`<div class="fade"><div class="k">${r.y} · ${r.ch}</div><h1 class="d${r.t.length>26?' long':''}" id="dt">${esc(r.t)}</h1></div>`;
- $('body').innerHTML=`<div class="tabs" role="tablist">${tabs.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${t[0]===tab}">${t[1]}</button>`).join('')}</div><div class="pane fade" role="tabpanel">${pane}</div><p class="note">Mockup: stories, credits and the rest of the listen links fill in from Marco.</p>`;
+ $('body').innerHTML=`<div class="tabs" role="tablist">${tabs.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${t[0]===tab}">${t[1]}</button>`).join('')}</div><div class="pane fade" role="tabpanel">${pane}</div>`;
  $('body').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;fill(i)})}
 function paint(i){det.style.setProperty('--img',`url(${R[i].k}.jpg)`);fill(i)}
 function spinUp(){const v=$('vin');det.classList.remove('out');v.classList.remove('spin');setTimeout(()=>{det.classList.add('out');setTimeout(()=>v.classList.add('spin'),1000)},reduce?0:360)}
