@@ -13,10 +13,10 @@
    the curtains move with the breeze, and the song's film plays through the open doors. */
 :root{--ink:#1d2a2c;--acc:#3ec9c9}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#f3f0ea;overflow:hidden;font-family:'Jost',system-ui,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:'Jost',system-ui,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-.veil{position:fixed;inset:0;background:#f7f8f8;pointer-events:none;transition:opacity 1.8s ease;z-index:5}
+.veil{position:fixed;inset:0;background:#fff;pointer-events:none;transition:opacity 1.8s ease;z-index:5}
 .veil.off{opacity:0}
 .load{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:rgba(29,42,44,.6);z-index:6;transition:opacity .8s}
 .top{position:fixed;left:0;right:0;top:0;padding:calc(16px + env(safe-area-inset-top,0px)) max(5vw,16px) 0;pointer-events:none;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -208,7 +208,7 @@ function frame(now){requestAnimationFrame(frame);const t=(now-t0)/1000;
  if(filmT&&film.readyState>1){up(2,T.film,film);if(songOn()&&Math.abs(film.currentTime-songTime())>.4)try{film.currentTime=songTime()}catch(e){}}
  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
  if(!zoomTo)placeSpots();
- dx.clearRect(0,0,dust.width,dust.height);dx.fillStyle='rgba(255,248,230,.75)';
+ dx.clearRect(0,0,dust.width,dust.height);dx.fillStyle='rgba(214,178,120,.55)';
  motes.forEach(m=>{m.y-=m.s*.0004;m.x+=Math.sin(t*.3+m.p)*.0003;if(m.y<0)m.y=1;const X=m.x*dust.width,Y=m.y*dust.height;dx.globalAlpha=.25+.35*Math.sin(t+m.p)**2;dx.beginPath();dx.arc(X,Y,m.r,0,7);dx.fill()})}
 requestAnimationFrame(frame);
 window.__room={act,set:k=>{key=k;S=SONGS[k];dress()}};
