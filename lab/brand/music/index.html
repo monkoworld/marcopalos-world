@@ -151,6 +151,8 @@ header p{color:var(--mute);font-size:14px;letter-spacing:.06em}
 .inside{position:fixed;inset:0;z-index:80;background:var(--w1,#111);color:#fff;overflow:hidden}
 .inside[hidden]{display:none}
 .inside.world .it,.inside.world .iv,.inside.world .glow{display:none}
+.roomf{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity 1.2s ease;z-index:6;background:#f3f0ea}
+.roomf.on{opacity:1}
 .inside .big{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:0 0}
 .inside .glow{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(70% 55% at 50% 42%,rgba(255,246,230,.28),rgba(255,246,230,0) 70%)}
 .inside .iv{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,0) 34%,rgba(0,0,0,.05) 50%,rgba(0,0,0,.78));opacity:0;transition:opacity .8s .45s}
@@ -403,25 +405,21 @@ function inside(i){const r=R[i];inI=i;
  requestAnimationFrame(()=>requestAnimationFrame(()=>ins.classList.add('in')));
  try{const s=new Set(JSON.parse(localStorage.getItem('mp-seen')||'[]'));s.add(r.k);localStorage.setItem('mp-seen',JSON.stringify([...s]))}catch(e){}
  $('iback').focus({preventScroll:true});
- if(AUD.has(r.k)){const src='music/audio/'+r.k+'.m4a',d=D();
-  const W=r.k==='slow-down'&&window.SDW;ins.classList.toggle('world',!!W);
-  const go=()=>{const dd=D();if(dd)dd.play({title:r.sh||r.t,src,onend:W?()=>SDW.ended():null});else{lone=lone||new Audio();lone.src='audio/'+r.k+'.m4a';lone.onended=W?()=>SDW.ended():null;lone.play().catch(()=>{})}};
-  go();
-  if(W)setTimeout(()=>{if(inI!==i)return;SDW.open({root:ins,play:go,onBack:outside,
-   time:()=>{const dd=D();return dd&&dd.time?dd.time():lone?lone.currentTime:0},
-   playing:()=>{const dd=D();return dd?dd.on():!!(lone&&!lone.paused)},
-   level:()=>{const dd=D();return dd?dd.level():0},
-   pace:s=>{const dd=D();dd&&dd.pace&&dd.pace(s)}})},reduce?0:950)}
+ // step through the cover into the writing room
+ ins.classList.add('world');const old=ins.querySelector('.roomf');old&&old.remove();
+ const fr=document.createElement('iframe');fr.className='roomf';fr.title='The writing room';fr.allow='autoplay';
+ fr.src='../lab/brand/room/?embed=1&song='+encodeURIComponent(r.k)+'&acc='+encodeURIComponent(LC[r.k]||'#3ec9c9')+'&t='+encodeURIComponent(r.sh||r.t);
+ ins.appendChild(fr);setTimeout(()=>{if(inI===i)fr.classList.add('on')},reduce?0:850);
  const ln=ins.querySelector('.iln'),glow=ins.querySelector('.glow');cancelAnimationFrame(breathe);
  const loop=()=>{if(inI==null)return;const d=D(),lv=d?d.level():0;ln.style.transform='scaleY('+(1+lv*2.4).toFixed(2)+')';ln.style.opacity=(.55+lv*1.2).toFixed(2);
   glow.style.opacity=Math.min(1,lv*1.6).toFixed(2);breathe=requestAnimationFrame(loop)};
  if(!reduce)breathe=requestAnimationFrame(loop)}
-function outside(){if(inI==null)return;inI=null;if(window.SDW)SDW.close();ins.classList.remove('world');cancelAnimationFrame(breathe);ins.querySelector('.glow').style.opacity=0;{const d=D();if(d)d.stop();if(lone)lone.pause()}ins.classList.remove('in');
+function outside(){if(inI==null)return;inI=null;if(window.SDW)SDW.close();ins.classList.remove('world');{const f=ins.querySelector('.roomf');if(f){f.classList.remove('on');setTimeout(()=>f.remove(),700)}}cancelAnimationFrame(breathe);ins.querySelector('.glow').style.opacity=0;{const d=D();if(d)d.stop();if(lone)lone.pause()}ins.classList.remove('in');
  const end=()=>{ins.hidden=true;const b=det.querySelector('[data-in]');b&&b.focus({preventScroll:true})};
  det.scrollTop=0;if(reduce){end();return}const a=artRect();
  ibig.animate([{transform:'none',opacity:1},{transform:`translate(${a.left}px,${a.top}px) scale(${a.width/innerWidth},${a.height/innerHeight})`,opacity:.9}],{duration:760,easing:'cubic-bezier(.6,0,.25,1)',fill:'forwards'}).onfinish=()=>{ibig.getAnimations().forEach(x=>x.cancel());end()};
  ins.animate([{backgroundColor:getComputedStyle(ins).backgroundColor},{backgroundColor:'rgba(247,248,248,0)'}],{duration:760,easing:'ease',fill:'forwards'}).onfinish=function(){this.cancel()}}
-$('iback').onclick=outside;window.__mpOpen=k=>{const i=R.findIndex(r=>r.k===k);if(i>-1)open(i)};
+$('iback').onclick=outside;addEventListener('message',e=>{if(e.data&&e.data.room==='leave')outside()});window.__mpOpen=k=>{const i=R.findIndex(r=>r.k===k);if(i>-1)open(i)};
 document.addEventListener('keydown',e=>{if(inI!=null){if(e.key==='Escape'){outside()}e.stopImmediatePropagation()}},true);
 $('close').onclick=close;$('dprev').onclick=()=>step(-1);$('dnext').onclick=()=>step(1);
 document.addEventListener('keydown',e=>{if(openI==null)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1)});
