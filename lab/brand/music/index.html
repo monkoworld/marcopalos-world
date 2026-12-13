@@ -156,7 +156,7 @@ header p{color:var(--mute);font-size:14px;letter-spacing:.06em}
 .inside.in .iv,.inside.in .it{opacity:1;transform:none}
 .inside .mk{font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
 .inside h2{margin:0;font-weight:300;font-size:clamp(34px,6vw,84px);line-height:1.02;letter-spacing:.14em;text-transform:uppercase;max-width:14em}
-.inside .iln{display:block;height:2px;width:min(420px,60vw);background:var(--w2,#fff)}
+.inside .iln{display:block;transform-origin:left center;height:2px;width:min(420px,60vw);background:var(--w2,#fff)}
 .inside p{margin:0;font-weight:300;font-size:clamp(17px,1.7vw,21px);max-width:30em}
 .inside .row{display:flex;gap:10px;flex-wrap:wrap}
 .inside .row a,.inside .row button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:4px;font:inherit;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;color:#fff;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.55)}
@@ -229,6 +229,8 @@ const WORDS=['slow down','look around you','breathe it in','let it go',"the sun'
 const LC={'apwdk':'#3dcac9','slow-down':'#a15f4c','amto':'#806f6e','kings-queens':'#853c21','december':'#bb8651','waltz':'#c5957d','ghost':'#a07b70','again':'#71b7d1','one-step-closer':'#8a2611','pieces-of-me':'#505050','irreplaceable':'#5fb8b1','forever-wild':'#a3703a','time':'#c65c6e','adventure':'#65855e','pleasant-dreams':'#c3884d'};
 const W2={'apwdk':'#d1e9ef','slow-down':'#c58d77','amto':'#a5a7ae','kings-queens':'#99b2b1','december':'#eccd97','waltz':'#dac1b0','ghost':'#bb998c','again':'#e6ecf5','one-step-closer':'#e5cca6','pieces-of-me':'#b4b4b4','irreplaceable':'#c4faf9','forever-wild':'#a3703a','time':'#c65c6e','adventure':'#96bb94','pleasant-dreams':'#dbbdb0'};
 const WORLD={'apwdk':'From a small floating idea into a big cinematic explosion.','slow-down':'Slow down. Look around at everything you already have.','kings-queens':'The rise and fall of kingdoms in love, passion and temptation.','december':'December 2020, and everything that crossed my mind.','one-step-closer':'A blanket for the hardest nights.','time':'Looking back to say sorry to the ones I never got to tell in person.'};
+const AUD=new Set(['apwdk','pieces-of-me','again','kings-queens','ghost','amto','irreplaceable','slow-down','waltz','december','time','one-step-closer']);
+const D=()=>{try{return parent!==window&&parent.deck?parent.deck:null}catch(e){return null}};let lone=null,breathe=0;
 const lineTo=c=>{c?document.documentElement.style.setProperty('--teal',c):document.documentElement.style.removeProperty('--teal')};
 const N=R.length,$=x=>document.getElementById(x),stage=$('stage'),world=$('world'),mirror=$('mirror'),room=$('room');
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,touchy=matchMedia('(hover:none)').matches;
@@ -397,8 +399,14 @@ function inside(i){const r=R[i];inI=i;
   ins.animate([{backgroundColor:'rgba(0,0,0,0)'},{backgroundColor:r.sp}],{duration:600,easing:'ease'})}
  requestAnimationFrame(()=>requestAnimationFrame(()=>ins.classList.add('in')));
  try{const s=new Set(JSON.parse(localStorage.getItem('mp-seen')||'[]'));s.add(r.k);localStorage.setItem('mp-seen',JSON.stringify([...s]))}catch(e){}
- $('iback').focus({preventScroll:true})}
-function outside(){if(inI==null)return;inI=null;ins.classList.remove('in');
+ $('iback').focus({preventScroll:true});
+ if(AUD.has(r.k)){const src='music/audio/'+r.k+'.m4a',d=D();
+  if(d)d.play({title:r.sh||r.t,src});else{lone=lone||new Audio();lone.src='audio/'+r.k+'.m4a';lone.play().catch(()=>{})}}
+ const ln=ins.querySelector('.iln');cancelAnimationFrame(breathe);
+ const loop=()=>{if(inI==null)return;const d=D(),lv=d?d.level():0;ln.style.transform='scaleY('+(1+lv*2.4).toFixed(2)+')';ln.style.opacity=(.55+lv*1.2).toFixed(2);
+  ibig.style.filter='brightness('+(1+lv*.18).toFixed(3)+')';breathe=requestAnimationFrame(loop)};
+ if(!reduce)breathe=requestAnimationFrame(loop)}
+function outside(){if(inI==null)return;inI=null;cancelAnimationFrame(breathe);ibig.style.filter='';{const d=D();if(d)d.stop();if(lone)lone.pause()}ins.classList.remove('in');
  const end=()=>{ins.hidden=true;const b=det.querySelector('[data-in]');b&&b.focus({preventScroll:true})};
  det.scrollTop=0;if(reduce){end();return}const a=artRect();
  ibig.animate([{transform:'none',opacity:1},{transform:`translate(${a.left}px,${a.top}px) scale(${a.width/innerWidth},${a.height/innerHeight})`,opacity:.9}],{duration:760,easing:'cubic-bezier(.6,0,.25,1)',fill:'forwards'}).onfinish=()=>{ibig.getAnimations().forEach(x=>x.cancel());end()};
