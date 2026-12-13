@@ -294,7 +294,7 @@ spk.addEventListener('click',function(){
 
 /* ---------- the song deck: stepping inside a song presses play on this same deck ---------- */
 var song=document.createElement('audio');song.preload='none';song.setAttribute('playsinline','');document.body.appendChild(song);
-var songOn=false,songT=null,an=null,anBuf=null,sg=null;
+var songOn=false,songT=null,an=null,anBuf=null,sg=null,songEnd=null;
 function sgTo(v,secs){if(sg){var t=A.currentTime;sg.gain.cancelScheduledValues(t);sg.gain.setValueAtTime(sg.gain.value,t);sg.gain.linearRampToValueAtTime(v,t+secs)}else{song.volume=v}}
 function songLevel(){if(!an||!songOn)return 0;an.getByteFrequencyData(anBuf);var s=0;for(var i=2;i<42;i++)s+=anBuf[i];return s/(40*255)}
 function songStop(quiet){if(!songOn)return;songOn=false;clearInterval(songT);document.body.classList.remove('songing');
@@ -302,7 +302,7 @@ function songStop(quiet){if(!songOn)return;songOn=false;clearInterval(songT);doc
   document.getElementById('rn').textContent=ROOMS[cur].label;setCounter(ROOMS[cur].n,500);setPacks(ROOMS[cur].n);
   try{if(!amb.paused)amb.volume=.55}catch(e){}}
 function songPlay(o){audio();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
-  if(songOn)songStop(true);songOn=true;
+  if(songOn)songStop(true);songOn=true;songEnd=o.onend||null;songPace(0);
   var src=new URL(o.src,BASE).href;if(song.src!==src)song.src=src;try{song.currentTime=0}catch(e){}
   if(A&&!sg){try{var ms=A.createMediaElementSource(song);sg=A.createGain();an=A.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.82;anBuf=new Uint8Array(an.frequencyBinCount);ms.connect(sg);sg.connect(an);an.connect(A.destination)}catch(e){sg=null;an=null}}
   if(sg)sg.gain.value=0;else song.volume=0;
@@ -312,8 +312,9 @@ function songPlay(o){audio();try{if(navigator.audioSession)navigator.audioSessio
   try{if(!amb.paused)amb.volume=.12}catch(e){}
   songT=setInterval(function(){var t=Math.floor(song.currentTime||0),d=song.duration||1;setCounter(Math.min(999,t),300);
     document.getElementById('pl').style.setProperty('--p',(1-t/d).toFixed(3));document.getElementById('pr').style.setProperty('--p',(t/d).toFixed(3))},1000)}
-song.addEventListener('ended',function(){songStop(true)});
-window.deck={play:songPlay,stop:songStop,level:songLevel,on:function(){return songOn}};
+song.addEventListener('ended',function(){var f=songEnd;songEnd=null;songStop(true);songPace(0);if(f)try{f()}catch(e){}});
+function songPace(sec){var r=sec?1.3/sec:1;[].forEach.call(document.querySelectorAll('.spin'),function(el){try{el.getAnimations().forEach(function(a){a.updatePlaybackRate?a.updatePlaybackRate(r):(a.playbackRate=r)})}catch(e){}})}
+window.deck={play:songPlay,stop:function(q){songEnd=null;songPace(0);songStop(q)},level:songLevel,on:function(){return songOn},time:function(){return song.currentTime||0},pace:songPace};
 
 /* first room: the deck is already sitting there with its key down */
 var start=(location.hash||'#home').slice(1);if(!ROOMS[start])start='home';
