@@ -1,0 +1,504 @@
+{
+"song": "slow-down",
+"src": "music/audio/slow-down.m4a",
+"dur": 284.4,
+"note": "Timed from Slow Down Lyric Video Draft 9 (every frame scanned; audio offset 0.019s vs master). t = song seconds when each line appears on screen.",
+"beat": 0.79,
+"sections": {
+"intro": [
+0,
+20.5
+],
+"v1": [
+20.5,
+45.7
+],
+"ch1": [
+45.7,
+70.8
+],
+"sd1": [
+70.8,
+83.8
+],
+"v2": [
+83.8,
+109.5
+],
+"ch2": [
+109.5,
+134.8
+],
+"sd2": [
+134.8,
+148.5
+],
+"br": [
+148.5,
+171.5
+],
+"v3": [
+171.5,
+199.8
+],
+"out": [
+199.8,
+223.5
+],
+"inst": [
+223.5,
+256
+],
+"tail": [
+256,
+284.4
+]
+},
+"lines": [
+{
+"t": 21.08,
+"w": "Slow down",
+"s": "v1"
+},
+{
+"t": 24.18,
+"w": "What's your hurry?",
+"s": "v1"
+},
+{
+"t": 28.38,
+"w": "Breathe it in",
+"s": "v1"
+},
+{
+"t": 30.38,
+"w": "Let it go",
+"s": "v1"
+},
+{
+"t": 33.68,
+"w": "You've got more than you've been seeing",
+"s": "v1"
+},
+{
+"t": 36.88,
+"w": "Just slow down, look around you",
+"s": "v1"
+},
+{
+"t": 40.08,
+"w": "The sun's breaking through,",
+"s": "v1"
+},
+{
+"t": 42.58,
+"w": "Feel its glow",
+"s": "v1"
+},
+{
+"t": 46.08,
+"w": "My heart's been racing",
+"s": "ch1"
+},
+{
+"t": 47.88,
+"w": "The world spins faster",
+"s": "ch1"
+},
+{
+"t": 49.38,
+"w": "I feel it deep in my soul",
+"s": "ch1"
+},
+{
+"t": 52.88,
+"w": "A river rushes",
+"s": "ch1"
+},
+{
+"t": 54.18,
+"w": "It pushes me",
+"s": "ch1"
+},
+{
+"t": 55.88,
+"w": "Further into the storm",
+"s": "ch1"
+},
+{
+"t": 58.88,
+"w": "And life keeps passing by",
+"s": "ch1"
+},
+{
+"t": 60.68,
+"w": "Every minute now",
+"s": "ch1"
+},
+{
+"t": 62.18,
+"w": "Where it's going?",
+"s": "ch1"
+},
+{
+"t": 63.38,
+"w": "I don't know",
+"s": "ch1"
+},
+{
+"t": 65.38,
+"w": "Take a look inside",
+"s": "ch1"
+},
+{
+"t": 66.88,
+"w": "Take it for a ride",
+"s": "ch1"
+},
+{
+"t": 68.38,
+"w": "Or we just can go",
+"s": "ch1"
+},
+{
+"t": 71.38,
+"w": "and",
+"s": "sd1"
+},
+{
+"t": 71.98,
+"w": "Slow",
+"s": "sd1"
+},
+{
+"t": 72.88,
+"w": "down",
+"s": "sd1"
+},
+{
+"t": 77.48,
+"w": "let's",
+"s": "sd1"
+},
+{
+"t": 78.18,
+"w": "Slow",
+"s": "sd1"
+},
+{
+"t": 80.08,
+"w": "down",
+"s": "sd1"
+},
+{
+"t": 84.38,
+"w": "Stand still, watch all the seasons",
+"s": "v2"
+},
+{
+"t": 87.68,
+"w": "How they change before you",
+"s": "v2"
+},
+{
+"t": 90.88,
+"w": "Take a minute",
+"s": "v2"
+},
+{
+"t": 92.18,
+"w": "Breathe it in",
+"s": "v2"
+},
+{
+"t": 93.68,
+"w": "And you'll know",
+"s": "v2"
+},
+{
+"t": 97.18,
+"w": "Once full of life",
+"s": "v2"
+},
+{
+"t": 98.18,
+"w": "leaves fall",
+"s": "v2"
+},
+{
+"t": 100.88,
+"w": "A circle of life",
+"s": "v2"
+},
+{
+"t": 101.88,
+"w": "that we all live",
+"s": "v2"
+},
+{
+"t": 103.48,
+"w": "And time's pushing you",
+"s": "v2"
+},
+{
+"t": 106.18,
+"w": "We must go",
+"s": "v2"
+},
+{
+"t": 110.18,
+"w": "Your heart keeps racing",
+"s": "ch2"
+},
+{
+"t": 111.48,
+"w": "The world spins faster",
+"s": "ch2"
+},
+{
+"t": 113.18,
+"w": "You feel it deep in your soul",
+"s": "ch2"
+},
+{
+"t": 116.48,
+"w": "A river rushes",
+"s": "ch2"
+},
+{
+"t": 118.18,
+"w": "It pushes you",
+"s": "ch2"
+},
+{
+"t": 119.68,
+"w": "Further into the storm",
+"s": "ch2"
+},
+{
+"t": 122.68,
+"w": "And life keeps passing by",
+"s": "ch2"
+},
+{
+"t": 124.18,
+"w": "Every minute now",
+"s": "ch2"
+},
+{
+"t": 125.98,
+"w": "Where it's going?",
+"s": "ch2"
+},
+{
+"t": 127.18,
+"w": "You don't know",
+"s": "ch2"
+},
+{
+"t": 128.88,
+"w": "Take a look inside",
+"s": "ch2"
+},
+{
+"t": 130.48,
+"w": "Take it for a ride",
+"s": "ch2"
+},
+{
+"t": 132.68,
+"w": "Or we just can go",
+"s": "ch2"
+},
+{
+"t": 135.18,
+"w": "and",
+"s": "sd2"
+},
+{
+"t": 135.98,
+"w": "Slow",
+"s": "sd2"
+},
+{
+"t": 137.18,
+"w": "down",
+"s": "sd2"
+},
+{
+"t": 141.68,
+"w": "and Slow",
+"s": "sd2"
+},
+{
+"t": 143.88,
+"w": "down",
+"s": "sd2"
+},
+{
+"t": 149.98,
+"w": "There'll always be",
+"s": "br"
+},
+{
+"t": 151.48,
+"w": "another mountain",
+"s": "br"
+},
+{
+"t": 152.98,
+"w": "Life's not always about",
+"s": "br"
+},
+{
+"t": 154.38,
+"w": "conquering",
+"s": "br"
+},
+{
+"t": 155.88,
+"w": "Every minute",
+"s": "br"
+},
+{
+"t": 156.68,
+"w": "every second",
+"s": "br"
+},
+{
+"t": 157.48,
+"w": "every day",
+"s": "br"
+},
+{
+"t": 159.28,
+"w": "Just plant your feet",
+"s": "br"
+},
+{
+"t": 160.78,
+"w": "and stay",
+"s": "br"
+},
+{
+"t": 162.98,
+"w": "The world will find its way",
+"s": "br"
+},
+{
+"t": 164.88,
+"w": "to keep on spinning",
+"s": "br"
+},
+{
+"t": 166.18,
+"w": "without you",
+"s": "br"
+},
+{
+"t": 168.18,
+"w": "So just breathe...",
+"s": "br"
+},
+{
+"t": 175.18,
+"w": "Slow down",
+"s": "v3"
+},
+{
+"t": 178.68,
+"w": "What's your hurry?",
+"s": "v3"
+},
+{
+"t": 182.98,
+"w": "Breathe it in",
+"s": "v3"
+},
+{
+"t": 184.88,
+"w": "Let it go",
+"s": "v3"
+},
+{
+"t": 187.98,
+"w": "You've got more than you've been seeing",
+"s": "v3"
+},
+{
+"t": 190.98,
+"w": "Just slow down, look around you",
+"s": "v3"
+},
+{
+"t": 194.68,
+"w": "The sun's breaking through,",
+"s": "v3"
+},
+{
+"t": 197.68,
+"w": "Feel its glow",
+"s": "v3"
+},
+{
+"t": 200.18,
+"w": "and just",
+"s": "out"
+},
+{
+"t": 200.78,
+"w": "Slow",
+"s": "out"
+},
+{
+"t": 202.18,
+"w": "down",
+"s": "out"
+},
+{
+"t": 206.38,
+"w": "let's just",
+"s": "out"
+},
+{
+"t": 207.18,
+"w": "Slow",
+"s": "out"
+},
+{
+"t": 208.98,
+"w": "down",
+"s": "out"
+},
+{
+"t": 213.18,
+"w": "just",
+"s": "out"
+},
+{
+"t": 213.88,
+"w": "Slow",
+"s": "out"
+},
+{
+"t": 214.98,
+"w": "slow down",
+"s": "out"
+},
+{
+"t": 219.98,
+"w": "and we'll",
+"s": "out"
+},
+{
+"t": 220.38,
+"w": "Slow",
+"s": "out"
+},
+{
+"t": 221.38,
+"w": "down",
+"s": "out"
+}
+]
+}
