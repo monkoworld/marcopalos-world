@@ -51,7 +51,7 @@ body{font:400 16px/1.4 Jost,'Century Gothic',Futura,sans-serif;color:var(--ink);
 @keyframes turn{to{transform:rotate(360deg)}}
 body.songing .spin{animation-duration:1.3s}
 .tape{position:absolute;left:calc(50% - 39px);right:calc(50% - 39px);bottom:4px;height:2px;background:linear-gradient(180deg,#6b5139,#3d2e21)}
-.room-name{position:absolute;left:10px;top:50%;transform:translateY(-50%);font:500 8.5px/1 Jost,sans-serif;letter-spacing:.3em;color:rgba(233,236,234,.55);text-transform:uppercase}
+.room-name{position:absolute;left:10px;top:50%;transform:translateY(-50%);max-width:calc(50% - 66px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:500 8.5px/1 Jost,sans-serif;letter-spacing:.3em;color:rgba(233,236,234,.55);text-transform:uppercase}
 .spk{flex:none;width:26px;height:26px;border:0;border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer;color:#3a4244;
   background:linear-gradient(180deg,#fbfcfb,#e3e7e5);box-shadow:inset 0 1px 0 #fff,0 2px 0 var(--lip),0 0 0 1px rgba(20,30,32,.06)}
 .spk svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
