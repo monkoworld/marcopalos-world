@@ -244,5 +244,6 @@ document.querySelectorAll('.sf-join').forEach(f=>f.addEventListener('submit',asy
  catch(_){m.textContent='That didn\'t go through. Email info@marcopalos.com and I\'ll add you.';m.classList.add('err')}
  b.disabled=false}));
 </script>
+<script>/* a photo that drops on a slow connection reloads itself (up to twice) */document.querySelectorAll("img").forEach(function(i){var n=0;function r(){if(n++<2)setTimeout(function(){var u=i.getAttribute("src").split("?")[0];i.src=u+"?r="+n},800*n)}i.addEventListener("error",r);if(i.complete&&!i.naturalWidth&&i.getAttribute("src"))r()})</script>
 </body>
 </html>
