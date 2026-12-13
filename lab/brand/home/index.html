@@ -108,8 +108,8 @@ button,a{font:inherit;color:inherit}
 <audio id="amb" src="ambient.mp3" loop preload="none"></audio>
 <script>
 {
-const F=[{n:4,c:'the wanderer'},{n:2,c:'the musician'},{n:1,c:'the musician'},{n:3,c:'the musician'},{n:6,c:'the road'},{n:5,c:'the wanderer'},{n:7,c:'the road'}];
-const ORDER=[5,1,2,0,3,4,6];
+const F=[{n:8,c:'the dreamer'},{n:9,c:'the wanderer'},{n:10,c:'the adventurer'},{n:11,c:'the musician'},{n:12,c:'the maker'},{n:13,c:'the road'},{n:14,c:'the seeker'}];
+const ORDER=[0,1,2,3,4,5,6];
 const V=document.getElementById('void'),cam=document.getElementById('cam'),rig=document.getElementById('rig'),root=document.documentElement;
 const nm=document.getElementById('nm');let k=0;
 nm.innerHTML=['MARCO','PALOS'].map((w,wi)=>`<span class="wd" aria-hidden="true">${[...w].map(c=>`<span class="l" style="--i:${k++}">${c}</span>`).join('')}</span>`).join('<span class="gap"></span>');
@@ -121,7 +121,7 @@ const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(11);
 document.getElementById('dust').innerHTML=Array.from({length:30},()=>`<i class="du" style="--x:${50+(rnd()-.5)*rnd()*80}%;--y:${18+rnd()*55}%;--s:${2+rnd()*rnd()*6}px;--o:${.35+rnd()*.5};--d:${10+rnd()*14}s;--dl:${-rnd()*20}s;--dx:${(rnd()-.5)*90}px;--dy:${(rnd()-.3)*70}px"></i>`).join('');
 let yaw=0,pitch=0,dist=0,ty=0,tp=0,td=0,raf=0;
 const lim=()=>step*mid;
-function size(){const w=V.clientWidth,h=V.clientHeight,ph=w<700;const top=document.querySelector('.top').getBoundingClientRect().bottom;const base=V.clientHeight-document.querySelector('.base').getBoundingClientRect().top;const room=h-top-base-(ph?56:70);const fh=Math.max(220,Math.min(room,ph?w*1.08:h*.66));const fw=fh*.8;const cy=top+34+fh/2;root.style.setProperty('--fw',fw+'px');root.style.setProperty('--fh',fh+'px');root.style.setProperty('--cy',cy+'px');root.style.setProperty('--hy',(cy+fh/2+14)+'px');step=ph?36:32;R=fw/(2*Math.tan(step/2*Math.PI/180))*1.18;P=ph?R*1.15:R*2.1;cam.style.perspective=P+'px';films.forEach((el,i)=>el.style.transform=`rotateY(${(i-mid)*step}deg) translateZ(${-R}px)`);draw()}
+function size(){const w=V.clientWidth,h=V.clientHeight,ph=w<700;const top=document.querySelector('.top').getBoundingClientRect().bottom;const base=Math.max(V.clientHeight-document.querySelector('.base').getBoundingClientRect().top,window.parent!==window?(w<701?150:160):0);const room=h-top-base-(ph?56:70);const fh=Math.max(220,Math.min(room,ph?w*1.08:h*.66));const fw=fh*.8;const cy=top+34+fh/2;root.style.setProperty('--fw',fw+'px');root.style.setProperty('--fh',fh+'px');root.style.setProperty('--cy',cy+'px');root.style.setProperty('--hy',(cy+fh/2+50)+'px');step=ph?36:32;R=fw/(2*Math.tan(step/2*Math.PI/180))*1.18;P=ph?R*1.15:R*2.1;cam.style.perspective=P+'px';films.forEach((el,i)=>el.style.transform=`rotateY(${(i-mid)*step}deg) translateZ(${-R}px)`);draw()}
 function cur(){return Math.round(-yaw/step+mid)}
 function draw(){rig.style.transform=`translateZ(${R+dist}px) rotateX(${pitch}deg) rotateY(${yaw}deg)`;const c=Math.max(0,Math.min(N-1,Math.round(-ty/step+mid)));films.forEach((el,i)=>{el.classList.toggle('face',i==c);el.style.visibility=Math.abs((i-mid)*step+yaw)>(V.clientWidth<700?58:80)?'hidden':''});document.getElementById('prev').disabled=c<=0;document.getElementById('next').disabled=c>=N-1}
 function tick(){const kk=.09;yaw+=(ty-yaw)*kk;pitch+=(tp-pitch)*kk;dist+=(td-dist)*kk;draw();if(Math.abs(ty-yaw)+Math.abs(tp-pitch)+Math.abs(td-dist)>.05)raf=requestAnimationFrame(tick);else raf=0}
