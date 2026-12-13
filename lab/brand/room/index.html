@@ -91,7 +91,9 @@ function songOn(){const d=P();return d?d.on():!lone.paused}
 const cv=$('gl');const gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false});
 const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}';
 const FS=`precision mediump float;varying vec2 v;
-uniform sampler2D base,mask,film;uniform vec2 scale,off;uniform float t,lv,filmOn,gust;uniform vec3 acc,flower,sky;
+uniform sampler2D base,mask,film;uniform vec2 res;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}uniform vec2 scale,off;uniform float t,lv,filmOn,gust;uniform vec3 acc,flower,sky;
 void main(){
  vec2 uv=v*scale+off;
  vec4 m=texture2D(mask,uv);
@@ -110,6 +112,12 @@ void main(){
  vec3 f=texture2D(film,(uv-vec2(.25,.12))/vec2(.5,.5)).rgb;
  col=mix(col,mix(col,f*1.08+.06,.88),o*filmOn);
  col*=1.+lv*.07+c*.04*sin(t*.4);
+ // dream light: highlights bloom, a slow haze drifts through, and the edges of the room melt into white
+ vec3 hi=max(col-.62,0.);col+=hi*hi*1.6+hi*.35;
+ float mist=n2(uv*vec2(3.,2.)+vec2(t*.025,t*.01))*.6+n2(uv*vec2(7.,5.)-vec2(t*.04,0.))*.4;
+ col=mix(col,vec3(1.,.995,.985),mist*.16+.05);
+ vec2 e=v-.5;float edge=smoothstep(.18,.62,length(e*vec2(1.,1.15)));
+ col=mix(col,vec3(1.),edge*.62);
  gl_FragColor=vec4(col,1.);}`;
 function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s}
 const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
