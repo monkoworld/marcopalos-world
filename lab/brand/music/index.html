@@ -151,6 +151,7 @@ header p{color:var(--mute);font-size:14px;letter-spacing:.06em}
 .inside{position:fixed;inset:0;z-index:80;background:var(--w1,#111);color:#fff;overflow:hidden}
 .inside[hidden]{display:none}
 .inside .big{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:0 0}
+.inside .glow{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(70% 55% at 50% 42%,rgba(255,246,230,.28),rgba(255,246,230,0) 70%)}
 .inside .iv{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,0) 34%,rgba(0,0,0,.05) 50%,rgba(0,0,0,.78));opacity:0;transition:opacity .8s .45s}
 .inside .it{position:absolute;left:0;right:0;bottom:0;padding:0 max(6vw,20px) calc(140px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-start;gap:12px;opacity:0;transform:translateY(14px);transition:opacity .7s .6s,transform .7s .6s}
 .inside.in .iv,.inside.in .it{opacity:1;transform:none}
@@ -199,6 +200,7 @@ header p{color:var(--mute);font-size:14px;letter-spacing:.06em}
 
 <section class="inside" id="ins" hidden role="dialog" aria-modal="true" aria-labelledby="it">
  <img class="big" id="ibig" alt="">
+ <div class="glow"></div>
  <div class="iv"></div>
  <div class="it"><div class="mk" id="imk"></div><h2 id="it"></h2><i class="iln"></i><p id="ip"></p>
   <div class="row"><a id="ilisten" href="#">Listen ↗</a><button id="iback">Back to the room</button></div></div>
@@ -402,11 +404,11 @@ function inside(i){const r=R[i];inI=i;
  $('iback').focus({preventScroll:true});
  if(AUD.has(r.k)){const src='music/audio/'+r.k+'.m4a',d=D();
   if(d)d.play({title:r.sh||r.t,src});else{lone=lone||new Audio();lone.src='audio/'+r.k+'.m4a';lone.play().catch(()=>{})}}
- const ln=ins.querySelector('.iln');cancelAnimationFrame(breathe);
+ const ln=ins.querySelector('.iln'),glow=ins.querySelector('.glow');cancelAnimationFrame(breathe);
  const loop=()=>{if(inI==null)return;const d=D(),lv=d?d.level():0;ln.style.transform='scaleY('+(1+lv*2.4).toFixed(2)+')';ln.style.opacity=(.55+lv*1.2).toFixed(2);
-  ibig.style.filter='brightness('+(1+lv*.18).toFixed(3)+')';breathe=requestAnimationFrame(loop)};
+  glow.style.opacity=Math.min(1,lv*1.6).toFixed(2);breathe=requestAnimationFrame(loop)};
  if(!reduce)breathe=requestAnimationFrame(loop)}
-function outside(){if(inI==null)return;inI=null;cancelAnimationFrame(breathe);ibig.style.filter='';{const d=D();if(d)d.stop();if(lone)lone.pause()}ins.classList.remove('in');
+function outside(){if(inI==null)return;inI=null;cancelAnimationFrame(breathe);ins.querySelector('.glow').style.opacity=0;{const d=D();if(d)d.stop();if(lone)lone.pause()}ins.classList.remove('in');
  const end=()=>{ins.hidden=true;const b=det.querySelector('[data-in]');b&&b.focus({preventScroll:true})};
  det.scrollTop=0;if(reduce){end();return}const a=artRect();
  ibig.animate([{transform:'none',opacity:1},{transform:`translate(${a.left}px,${a.top}px) scale(${a.width/innerWidth},${a.height/innerHeight})`,opacity:.9}],{duration:760,easing:'cubic-bezier(.6,0,.25,1)',fill:'forwards'}).onfinish=()=>{ibig.getAnimations().forEach(x=>x.cancel());end()};
