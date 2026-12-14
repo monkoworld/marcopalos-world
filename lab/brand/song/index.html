@@ -55,6 +55,9 @@ body.playing .spin{animation-play-state:running}
 .draft p{font-family:'Courier Prime','Courier New',monospace;font-size:14px;line-height:1.6;margin:0}
 .draft .gap{height:.8em}
 .draft s{text-decoration:none;background:linear-gradient(transparent 52%,rgba(60,60,60,.7) 52%,rgba(60,60,60,.7) 60%,transparent 60%)}
+.chart pre{margin:12px 0 0;font-family:'Courier Prime','Courier New',monospace;font-size:13px;line-height:1.55;white-space:pre-wrap}
+.chart .ch{color:color-mix(in srgb,var(--acc) 75%,#6a5a40);font-weight:700}
+.chart .pub{margin-top:16px;font:500 9.5px/1.5 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .draft em{font-family:var(--hand);font-style:normal;font-size:1.35em;color:#8a4b3d;margin-left:.3em}
 .down{margin-top:22px;text-align:center;font:500 10px/1 Jost,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}.track,.ln{transition:none}}
@@ -78,7 +81,7 @@ body.playing .spin{animation-play-state:running}
 const Q=new URLSearchParams(location.search),K=Q.get('song')||'slow-down',$=id=>document.getElementById(id);
 const T=Q.get('t')||K,ACC=Q.get('acc')||'#3ec9c9',WASH=Q.get('w')||'#fff',NOTE=Q.get('n')||'',STORY=Q.get('s')||'';
 const ROOT='../../../';
-const LYR={'slow-down':'../worlds/slow-down/lyrics.json','adventure':'../worlds/adventure/lyrics.json'};
+const LYR={'slow-down':'../worlds/slow-down/lyrics.json','adventure':'../worlds/adventure/lyrics.json','amto':'../worlds/amto/lyrics.json'};
 const BY={'adventure':'Lyrics by Marco Palos & Mary Carr · Music by Marco Palos'};
 /* the 2020 draft of Slow Down, with the pencil marks the recording made */
 const DRAFT={'slow-down':['Slow down, what\'s your hurry?','You\'ve been running for so long','<s>Take a second,</s> breathe it in <s>now</s>','Let it go...','You\'ve got more than you\'ve been seeing','Just slow down, look around you','The sun\'s breaking through','Feel its glow','',
@@ -115,11 +118,16 @@ $('pb').onclick=()=>{if(!started||!rec.on()){rec.play();document.body.classList.
 let lines=[],els=[],cur=-1;
 const track=$('track');
 if(LYR[K])fetch(LYR[K]).then(r=>r.json()).then(d=>{lines=d.lines||[];let prev='',h='';
+ if(d.credits&&d.credits.by)$('by').textContent=d.credits.by;
+ /* his chart, as he wrote it: chord lines picked out in the song's color */
+ if(d.chart){const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');const isCh=l=>/^[\s(]*([A-G][b#]?(m|maj|sus|dim|aug|add)?[0-9]*(\/[A-G][b#]?)?\s*(sus\s*\d)?[\s\-()]*)+$/.test(l.trim())&&l.trim().length>0;
+  const body=d.chart.text.replace(/[ \t]{2,}\|/g,' |').split('\n').map(l=>isCh(l)?'<span class="ch">'+esc(l)+'</span>':esc(l)).join('\n');
+  $('notes').insertAdjacentHTML('beforeend',`<div class="card chart"><div class="k">${d.chart.k||'The chart'}</div><pre>${d.chart.title?esc(d.chart.title)+'\n'+esc(d.credits&&d.credits.by||'')+'\n\n':''}${body}</pre>${d.credits&&d.credits.pub?'<div class="pub">'+esc(d.credits.pub)+'</div>':''}</div>`);$('down').hidden=false}
  lines.forEach((l,i)=>{if(prev&&l.s!==prev)h+='<div class="ln gap"></div>';prev=l.s;h+=`<div class="ln" data-i="${i}">${l.w}</div>`});
  track.innerHTML=h;els=[...track.querySelectorAll('.ln[data-i]')];place(0)}).catch(()=>noWords());
 else noWords();
 function noWords(){$('words').innerHTML='<div class="wait">The words for this one are on their way.<br>For now, just listen.</div>';$('words').style.height='120px'}
-function place(i){const el=els[i];if(!el)return;const h=$('words').clientHeight;track.style.transform=`translateY(${h*.42-el.offsetTop-el.offsetHeight/2}px)`}
+function place(i){const el=els[i];if(!el)return;const h=$('words').clientHeight;track.style.transform=`translateY(${h*.32-el.offsetTop-el.offsetHeight/2}px)`}
 const fmt=s=>{s=Math.max(0,s|0);return (s/60|0)+':'+String(s%60).padStart(2,'0')};
 let wasOn=false,lastKey='';
 (function loop(){const on=rec.on(),t=rec.time(),d=rec.dur();
