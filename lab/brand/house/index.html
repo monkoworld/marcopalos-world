@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Casa Palos · Marco Palos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Casa Palos: the front door of Marco's world.
+   Outside: a white island house in late sun, saffron shutters, bougainvillea, palms moving in the breeze, the door left open with light inside.
+   Knock, walk through the light, and you're in the hall: a white rotunda with four doorways, each glowing with its room.
+   Both scenes are path-traced (Blender/Cycles) and brought to life in WebGL. */
+:root{--ink:#17211f;--acc:#d2387a;--dock:0px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:'Jost',system-ui,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.veil{position:fixed;inset:0;background:#fff;pointer-events:none;transition:opacity 1.6s ease;z-index:6}
+.veil.off{opacity:0}
+.name{position:fixed;left:0;right:0;top:calc(18px + env(safe-area-inset-top,0px));z-index:3;text-align:center;pointer-events:none;transition:opacity 1s}
+.name h1{margin:0;font-weight:200;font-size:clamp(30px,6.4vw,84px);letter-spacing:.32em;padding-left:.32em;line-height:1.05;text-transform:uppercase;text-shadow:0 2px 30px rgba(255,255,255,.9)}
+.name p{margin:8px 0 0;font-size:clamp(10px,1.1vw,13px);font-weight:400;letter-spacing:.42em;padding-left:.42em;text-transform:uppercase;opacity:.75;text-shadow:0 1px 14px rgba(255,255,255,.9)}
+.name.off{opacity:0}
+.mark{position:fixed;left:max(5vw,16px);top:calc(16px + env(safe-area-inset-top,0px));z-index:3;font-size:12px;font-weight:500;letter-spacing:.32em;text-transform:uppercase;line-height:1.75;text-shadow:0 1px 10px rgba(255,255,255,.8);pointer-events:none;opacity:0;transition:opacity 1s}
+.mark span{display:block;font-weight:300;letter-spacing:.2em;opacity:.8}
+.mark.on{opacity:1}
+.out{position:fixed;right:max(5vw,16px);top:calc(14px + env(safe-area-inset-top,0px));z-index:3;min-height:44px;padding:0 16px;border-radius:3px;border:1px solid rgba(23,33,31,.28);background:rgba(255,255,255,.75);font:500 11px 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);cursor:pointer;display:none}
+.out.on{display:block}
+/* the doorways and the front door */
+.spot{position:fixed;z-index:2;border:0;padding:0;background:none;cursor:pointer;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px}
+.spot i{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--c,#fff) 45%,transparent),0 0 22px 6px rgba(255,255,255,.9);opacity:.75}
+.spot.next i{opacity:1;animation:pulse 2.2s ease-in-out infinite}
+.spot b{display:block;padding:7px 12px;border-radius:3px;background:rgba(255,255,255,.92);font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;box-shadow:0 4px 18px rgba(30,40,40,.12);white-space:nowrap}
+.spot b small{display:block;font-size:9.5px;font-weight:400;letter-spacing:.16em;opacity:.65;margin-top:2px}
+.spot.seen i{opacity:.45}
+.spot{min-width:64px;min-height:64px;justify-content:center}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+.path{position:fixed;left:50%;bottom:calc(22px + var(--dock) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .6s}
+.path.off{opacity:0;pointer-events:none}
+.go{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 24px 0 18px;border:0;border-radius:26px;background:rgba(255,255,255,.94);box-shadow:0 6px 26px rgba(30,40,40,.18);font:500 12px 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);cursor:pointer;white-space:nowrap}
+.go i{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 45%,transparent),0 0 14px 4px rgba(255,255,255,.9);animation:pulse 2.2s ease-in-out infinite}
+.go span{opacity:.55;font-weight:400}
+.hint{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(23,33,31,.7);text-shadow:0 1px 10px rgba(255,255,255,.85);transition:opacity 1s}
+.load{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:rgba(23,33,31,.6);z-index:7;transition:opacity .8s}
+@media (prefers-reduced-motion:reduce){.spot.next i,.go i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas><canvas id="dust"></canvas>
+<div class="name" id="name"><h1>Marco Palos</h1><p>Singer · Songwriter · Bandleader</p></div>
+<div class="mark" id="mark">Marco Palos<span>Casa Palos · the hall</span></div>
+<button class="out" id="out">Step back outside</button>
+<div id="spots"></div>
+<div class="path" id="path"><div class="hint" id="hint">Drag to look around</div><button class="go" id="go"><i></i><span id="gok">Next</span><em id="gol" style="font-style:normal"></em></button></div>
+<div class="veil" id="veil"></div><div class="load" id="load">Casa Palos</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const INSIDE_KEY='mp-inside';
+
+/* ---------- WebGL ---------- */
+const cv=$('gl');const gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false});
+const VS='attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0,1);}';
+const FS=`precision mediump float;varying vec2 v;
+uniform sampler2D base,mask;uniform vec2 scale,off,foc;uniform float t,zoom,hall,hi,hiAmt,glow;uniform vec4 dr;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+void main(){
+ vec2 uv=(v*scale+off-foc)/zoom+foc;
+ vec4 m=texture2D(mask,uv);
+ // the breeze: palm fronds outside, sheer curtains inside
+ float g=m.g;
+ vec2 w=vec2(sin(t*1.1+uv.y*16.+uv.x*11.)*.0028+sin(t*.47+uv.x*7.)*.004,sin(t*.8+uv.x*19.)*.0016)*g*(.6+.4*sin(t*.3));
+ vec4 mm=texture2D(mask,uv+w);
+ vec3 col=texture2D(base,uv+w*mm.g).rgb;
+ // outside: a slow drift of light through the sky
+ float sky=m.b*(1.-hall);
+ col=mix(col,col*(1.+.06*(n2(uv*vec2(2.,4.)+vec2(t*.02,0.))-.5)),sky);
+ // the open door breathes light
+ vec2 dc=(uv-dr.xy)/dr.zw;float inD=step(0.,dc.x)*step(dc.x,1.)*step(0.,dc.y)*step(dc.y,1.);
+ col+=vec3(1.,.97,.92)*inD*(1.-hall)*(.06+.06*sin(t*1.3))*glow;
+ // inside: the doorway you're choosing lights up
+ float pick=(1.-smoothstep(.06,.1,abs(m.r-hi)))*step(.1,m.r)*hall;
+ col=mix(col,col*1.35+.05,pick*hiAmt);
+ // dream light: bloom, haze, white edges
+ vec3 hl=max(col-.6,0.);col+=hl*hl*1.5+hl*.3;
+ float mist=n2(uv*vec2(3.,2.)+vec2(t*.025,t*.01))*.6+n2(uv*vec2(7.,5.)-vec2(t*.04,0.))*.4;
+ col=mix(col,vec3(1.,.995,.985),mist*(.08+.08*hall)+.03);
+ vec2 e=v-.5;float edge=smoothstep(.2,.64,length(e*vec2(1.,1.12)));
+ col=mix(col,vec3(1.),edge*.55);
+ col=mix(col,vec3(1.),smoothstep(1.6,3.2,zoom));
+ gl_FragColor=vec4(col,1.);}`;
+function sh(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);gl.useProgram(pr);
+const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+const pl=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(pl);gl.vertexAttribPointer(pl,2,gl.FLOAT,false,0,0);
+const U={};['base','mask','scale','off','foc','t','zoom','hall','hi','hiAmt','glow','dr'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+function mkTex(unit){const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
+ [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(p=>gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE));
+ [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(p=>gl.texParameteri(gl.TEXTURE_2D,p,gl.LINEAR));
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));return t}
+const T={base:mkTex(0),mask:mkTex(1)};gl.uniform1i(U.base,0);gl.uniform1i(U.mask,1);
+function up(unit,tex,src){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,src)}
+
+/* ---------- scenes ---------- */
+const DOORS=[
+ {id:'music',l:'Music',s:'The sitting room',c:'#e0a060'},
+ {id:'watch',l:'Watch',s:'The screening room',c:'#c0303c'},
+ {id:'shows',l:'Shows',s:'The map room',c:'#5f86c4'},
+ {id:'story',l:'Story',s:'The desk and the journals',c:'#7f9a6a'}];
+let scene=null,IW=1,IH=1,spots={},loading=false;
+function pickFront(){return innerHeight>innerWidth*1.05?'HP':'HL'}
+function load(name){return new Promise(res=>{loading=true;let n=0;const done=()=>{if(++n===3){loading=false;res()}};
+ const b=new Image();b.onload=()=>{IW=b.naturalWidth;IH=b.naturalHeight;up(0,T.base,b);done()};b.src=name+'.jpg';
+ const m=new Image();m.onload=()=>{up(1,T.mask,m);done()};m.src=name+'_mask.png';
+ fetch(name+'_spots.json').then(r=>r.json()).then(j=>{spots=j.spots;done()})})}
+
+/* ---------- framing and looking around ---------- */
+const view={x:0,y:0,tx:0,ty:0};let sc=[1,1],maxX=0,maxY=0;
+function dockInset(){try{if(window.top===window)return 0;const d=window.top.document.querySelector('.dockwrap');if(!d)return 0;
+ let y=0,w=window;while(w!==window.top){y+=w.frameElement.getBoundingClientRect().top;w=w.parent}
+ return Math.max(0,Math.round(y+innerHeight-d.getBoundingClientRect().top))}catch(e){return 0}}
+function layout(){document.documentElement.style.setProperty('--dock',dockInset()+'px');
+ const dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;gl.viewport(0,0,cv.width,cv.height);
+ const ar=innerWidth/innerHeight,ir=IW/IH,z=1.05;
+ if(ar>ir){sc=[1/z,ir/ar/z]}else{sc=[ar/ir/z,1/z]}
+ maxX=(1-sc[0])/2;maxY=(1-sc[1])/2;dust.width=innerWidth;dust.height=innerHeight;place()}
+addEventListener('resize',()=>{if(scene==='front'){const f=pickFront();if(f!==frontSet){frontSet=f;load(f).then(()=>{layout();setDoorRect()})}}layout()});
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,tx:view.tx,ty:view.ty,moved:0};cv.setPointerCapture(e.pointerId)});
+cv.addEventListener('pointermove',e=>{if(!drag)return;drag.moved=Math.max(drag.moved,Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y));
+ view.tx=Math.max(-1,Math.min(1,drag.tx-(e.clientX-drag.x)/innerWidth*2.4));view.ty=Math.max(-1,Math.min(1,drag.ty-(e.clientY-drag.y)/innerHeight*2.4));if(drag.moved>12)$('hint').style.opacity=0});
+cv.addEventListener('pointerup',e=>{const d=drag;drag=null;if(!d||d.moved>10||busy)return;
+ // a tap on the picture: the door outside, or whichever doorway was tapped inside
+ const u=toUV(),px=u[0]+e.clientX/innerWidth*sc[0],py=u[1]+e.clientY/innerHeight*sc[1];
+ if(scene==='front'){const a=spots.doorTL,b=spots.doorBR;if(a&&px>a[0]-.03&&px<b[0]+.03&&py>a[1]-.03&&py<b[1]+.02)knock()}
+ else{let best=null,bd=.07;DOORS.forEach(d=>{const p=spots[d.id];if(!p)return;const dd=Math.abs(px-p[0]);if(dd<bd&&py>spots[d.id+'Top'][1]-.05&&py<p[1]+.25){bd=dd;best=d}});if(best)enter(best)}});
+function toUV(){return[.5-sc[0]/2+view.x*maxX,.5-sc[1]/2+view.y*maxY]}
+function scr(p){const o=toUV();return{x:(p[0]-o[0])/sc[0]*innerWidth,y:(p[1]-o[1])/sc[1]*innerHeight}}
+function lookAt(p){view.tx=Math.max(-1,Math.min(1,(p[0]-.5)/(maxX||1)));view.ty=0}
+
+/* ---------- hotspots ---------- */
+const spotsEl=$('spots');let spotEls=[];
+function buildSpots(){spotsEl.innerHTML='';
+ if(scene==='front'){spotsEl.innerHTML='<button class="spot next" data-id="door" aria-label="Knock on the door" style="--c:#fff"><i></i></button>'}
+ else spotsEl.innerHTML=DOORS.map(d=>`<button class="spot" data-id="${d.id}" style="--c:${d.c}"><b>${d.l}<small>${d.s}</small></b><i></i></button>`).join('');
+ spotEls=[...spotsEl.querySelectorAll('.spot')];lead()}
+function place(){spotEls.forEach(b=>{const id=b.dataset.id;let p=id==='door'?spots.door:spots[id+'Top'];if(!p){b.style.display='none';return}
+ if(id!=='door')p=[p[0],p[1]+.02];const s=scr(p);b.style.display='';b.style.left=s.x+'px';b.style.top=s.y+'px';
+ b.style.visibility=(s.x<30||s.x>innerWidth-30||s.y<50)?'hidden':'visible'})}
+spotsEl.onclick=e=>{const b=e.target.closest('.spot');if(!b||busy)return;if(b.dataset.id==='door')knock();else enter(DOORS.find(d=>d.id===b.dataset.id))};
+let seen=[];try{seen=JSON.parse(sessionStorage.getItem('mp-seen')||'[]')}catch(e){}
+function nextDoor(){return DOORS.find(d=>seen.indexOf(d.id)<0)||DOORS[0]}
+let hiT=0,hi=0,hiAmt=0;
+function lead(){
+ if(scene==='front'){$('gok').textContent='';$('gol').textContent='Knock on the door';$('hint').textContent='';return}
+ const n=nextDoor();$('gok').textContent='Next';$('gol').textContent=n.l+' · '+n.s;
+ spotEls.forEach(b=>{b.classList.toggle('next',b.dataset.id===n.id);b.classList.toggle('seen',seen.indexOf(b.dataset.id)>-1)});
+ hi=(DOORS.indexOf(n)+1)*.25;$('hint').textContent=innerWidth<innerHeight?'Drag to look around':''}
+$('go').onclick=()=>{if(busy)return;if(scene==='front'){knock();return}const n=nextDoor();const p=spots[n.id];if(p)lookAt(p);setTimeout(()=>enter(n),p?650:0)};
+spotsEl.addEventListener('pointerover',e=>{const b=e.target.closest('.spot');if(b&&scene==='hall'){hi=(DOORS.findIndex(d=>d.id===b.dataset.id)+1)*.25}});
+spotsEl.addEventListener('pointerout',()=>{if(scene==='hall'){const n=nextDoor();hi=(DOORS.indexOf(n)+1)*.25}});
+
+/* ---------- a knock, the door, the light ---------- */
+let AC=null;function ac(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();return AC}catch(e){return null}}
+function thud(t0){const a=AC;if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.setValueAtTime(140,t0);o.frequency.exponentialRampToValueAtTime(60,t0+.12);
+ g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(.55,t0+.005);g.gain.exponentialRampToValueAtTime(.0001,t0+.22);o.connect(g);g.connect(a.destination);o.start(t0);o.stop(t0+.25);
+ const n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*.06,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+ const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=900;const g2=a.createGain();g2.gain.value=.35;n.buffer=b;n.connect(f);f.connect(g2);g2.connect(a.destination);n.start(t0)}
+let busy=false,zoom=1,zoomTo=1,foc=[.5,.5],focTo=[.5,.5],glow=1;
+function knock(){if(busy)return;busy=true;$('path').classList.add('off');
+ if(ac()){const t0=AC.currentTime+.05;thud(t0);thud(t0+.28);thud(t0+.5)}
+ const d=spots.door;lookAt(d);
+ setTimeout(()=>{glow=3.5;$('name').classList.add('off')},reduce?0:700);
+ setTimeout(()=>{focTo=[d[0],d[1]];zoomTo=3.4},reduce?0:1200);
+ setTimeout(()=>{$('veil').style.transition='opacity .9s ease';$('veil').classList.remove('off')},reduce?200:2300);
+ setTimeout(()=>{toHall()},reduce?500:3300)}
+function toHall(){try{sessionStorage.setItem(INSIDE_KEY,'1')}catch(e){}
+ scene='hall';load('HA').then(()=>{zoom=zoomTo=1;foc=focTo=[.5,.5];view.x=view.tx=0;layout();buildSpots();
+  gl.uniform1f(U.hall,1);$('mark').classList.add('on');$('out').classList.add('on');$('name').classList.add('off');
+  $('veil').style.transition='opacity 1.8s ease';$('veil').classList.add('off');$('load').style.opacity=0;
+  setTimeout(()=>{busy=false;$('path').classList.remove('off')},reduce?0:900)})}
+function enter(d){if(busy)return;busy=true;$('path').classList.add('off');
+ if(seen.indexOf(d.id)<0){seen.push(d.id);try{sessionStorage.setItem('mp-seen',JSON.stringify(seen))}catch(e){}}
+ hi=(DOORS.indexOf(d)+1)*.25;hiAmt=1;const p=spots[d.id];lookAt(p);
+ setTimeout(()=>{focTo=[p[0],p[1]-.04];zoomTo=3.4},reduce?0:500);
+ setTimeout(()=>{$('veil').style.transition='opacity .8s ease';$('veil').classList.remove('off')},reduce?100:1500);
+ setTimeout(()=>{
+   // into the room: the tape deck takes it from here when the house lives inside the site
+   let went=false;try{if(window.top!==window&&window.top.deck){window.top.location.hash='#'+d.id;went=true}}catch(e){}
+   if(!went)location.href='../../../'+(d.id==='music'?'lab/brand/music/':d.id+'/');
+   setTimeout(()=>{busy=false;zoom=zoomTo=1;foc=focTo=[.5,.5];hiAmt=0;$('veil').classList.add('off');lead();$('path').classList.remove('off')},1600)},reduce?300:2300)}
+$('out').onclick=()=>{if(busy)return;busy=true;try{sessionStorage.removeItem(INSIDE_KEY)}catch(e){}
+ $('veil').style.transition='opacity .8s ease';$('veil').classList.remove('off');
+ setTimeout(()=>{scene='front';frontSet=pickFront();load(frontSet).then(()=>{view.x=view.tx=0;layout();setDoorRect();buildSpots();gl.uniform1f(U.hall,0);glow=1;
+  $('mark').classList.remove('on');$('out').classList.remove('on');$('name').classList.remove('off');$('veil').classList.add('off');busy=false;$('path').classList.remove('off')})},900)};
+
+/* ---------- dust in the light ---------- */
+const dust=$('dust'),dx=dust.getContext('2d');const motes=[...Array(60)].map(()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.5,s:.2+Math.random()*.6,p:Math.random()*6}));
+
+/* ---------- run ---------- */
+let frontSet='HL';
+function setDoorRect(){const a=spots.doorTL,b=spots.doorBR;if(a&&b)gl.uniform4f(U.dr,a[0],a[1],b[0]-a[0],b[1]-a[1])}
+let inside=false;try{inside=sessionStorage.getItem(INSIDE_KEY)==='1'}catch(e){}
+if(inside){busy=true;toHall()}
+else{scene='front';frontSet=pickFront();load(frontSet).then(()=>{layout();setDoorRect();buildSpots();gl.uniform1f(U.hall,0);$('veil').classList.add('off');$('load').style.opacity=0})}
+let t0=performance.now(),last=t0;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;const t=(now-t0)/1000;
+ const k=1-Math.pow(.004,dt);view.x+=(view.tx-view.x)*k;view.y+=(view.ty-view.y)*k;
+ if(!drag){view.ty*=.985}
+ const kz=1-Math.pow(.05,dt);zoom+=(zoomTo-zoom)*kz*.9;foc[0]+=(focTo[0]-foc[0])*kz;foc[1]+=(focTo[1]-foc[1])*kz;
+ hiAmt+=((scene==='hall'?(.45+.25*Math.sin(t*1.6)):0)-hiAmt)*(busy?0:k);
+ const o=toUV();gl.uniform2f(U.scale,sc[0],sc[1]);gl.uniform2f(U.off,o[0],o[1]);gl.uniform2f(U.foc,foc[0],foc[1]);
+ gl.uniform1f(U.t,reduce?0:t);gl.uniform1f(U.zoom,zoom);gl.uniform1f(U.hi,hi);gl.uniform1f(U.hiAmt,busy&&scene==='hall'?1:hiAmt);gl.uniform1f(U.glow,glow);
+ gl.drawArrays(gl.TRIANGLE_STRIP,0,4);place();
+ dx.clearRect(0,0,dust.width,dust.height);if(!reduce){dx.fillStyle='rgba(255,244,220,.55)';motes.forEach(m=>{const x=(m.x+Math.sin(t*.1*m.s+m.p)*.02)*dust.width,y=((m.y-t*.006*m.s)%1+1)%1*dust.height;dx.beginPath();dx.arc(x,y,m.r,0,6.3);dx.fill()})}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+window.__house={knock,enter:id=>enter(DOORS.find(d=>d.id===id)),get scene(){return scene}};
+}
+</script>
+</body>
+</html>
