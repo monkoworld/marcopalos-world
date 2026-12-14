@@ -1,0 +1,338 @@
+{
+"dur": 186.68,
+"offset": 11.2,
+"credits": {
+"lyrics": "Marco Palos & Mary Carr",
+"music": "Marco Palos",
+"written": "08.31.25",
+"completed": "09.02.25"
+},
+"sections": {
+"intro": [
+0,
+23.1
+],
+"v1": [
+23.1,
+46.7
+],
+"pre1": [
+46.7,
+57.8
+],
+"ch1": [
+57.8,
+80.9
+],
+"count1": [
+80.9,
+81.8
+],
+"v2": [
+81.8,
+103.8
+],
+"pre2": [
+103.8,
+126.7
+],
+"ch2": [
+126.7,
+149.7
+],
+"br": [
+149.7,
+160.7
+],
+"ch3": [
+160.7,
+184.4
+],
+"count2": [
+184.4,
+186.7
+]
+},
+"lines": [
+{
+"t": 23.12,
+"w": "I hear that familiar sound",
+"s": "v1"
+},
+{
+"t": 26.94,
+"w": "My eyes light up and I hit the ground",
+"s": "v1"
+},
+{
+"t": 29.8,
+"w": "It's you",
+"s": "v1"
+},
+{
+"t": 32.04,
+"w": "you're too good to be true",
+"s": "v1"
+},
+{
+"t": 35.52,
+"w": "3 little words",
+"s": "v1"
+},
+{
+"t": 37.28,
+"w": "on my screen",
+"s": "v1"
+},
+{
+"t": 38.56,
+"w": "8 little letters",
+"s": "v1"
+},
+{
+"t": 39.96,
+"w": "is all I need from you",
+"s": "v1"
+},
+{
+"t": 43.04,
+"w": "You're too good to be true",
+"s": "v1"
+},
+{
+"t": 46.76,
+"w": "I turned a page in my heart",
+"s": "pre1"
+},
+{
+"t": 50.46,
+"w": "Thought my world was falling apart",
+"s": "pre1"
+},
+{
+"t": 53.8,
+"w": "And now our stars aligned",
+"s": "pre1"
+},
+{
+"t": 55.94,
+"w": "It feels so good that you're mine",
+"s": "pre1"
+},
+{
+"t": 57.84,
+"w": "And I'm risking it a-a-all this time",
+"s": "ch1"
+},
+{
+"t": 62.6,
+"w": "The adventure of a lifetime",
+"s": "ch1"
+},
+{
+"t": 65.34,
+"w": "(Dancing down these halls)",
+"s": "ch1"
+},
+{
+"t": 67.22,
+"w": "(Every day you're breaking down my walls)",
+"s": "ch1"
+},
+{
+"t": 69.36,
+"w": "And I'm giving my heart-a-art this time",
+"s": "ch1"
+},
+{
+"t": 74.84,
+"w": "The adventure of a lifetime",
+"s": "ch1"
+},
+{
+"t": 76.92,
+"w": "(Learning something new)",
+"s": "ch1"
+},
+{
+"t": 78.68,
+"w": "(Every day my heart beats for you)",
+"s": "ch1"
+},
+{
+"t": 80.9,
+"w": "4 \u00b7 3 \u00b7 2",
+"s": "count1"
+},
+{
+"t": 81.84,
+"w": "You're the one I'm running to",
+"s": "v2"
+},
+{
+"t": 84.48,
+"w": "Airport lines for an ocean view with you",
+"s": "v2"
+},
+{
+"t": 88.98,
+"w": "It's too good to be true",
+"s": "v2"
+},
+{
+"t": 92.56,
+"w": "Follow your footprints in the sand",
+"s": "v2"
+},
+{
+"t": 95.98,
+"w": "As we dance all night to an island band",
+"s": "v2"
+},
+{
+"t": 98.82,
+"w": "It's true",
+"s": "v2"
+},
+{
+"t": 99.9,
+"w": "you're still my favorite view",
+"s": "v2"
+},
+{
+"t": 103.86,
+"w": "I feel alive again",
+"s": "pre2"
+},
+{
+"t": 109.72,
+"w": "I realize this could be the end",
+"s": "pre2"
+},
+{
+"t": 115.74,
+"w": "It feels so good that I finally found",
+"s": "pre2"
+},
+{
+"t": 118.98,
+"w": "a reason to keep my feet on ground",
+"s": "pre2"
+},
+{
+"t": 121.82,
+"w": "Rocking chair with a front porch view",
+"s": "pre2"
+},
+{
+"t": 124.68,
+"w": "I wanna grow old with you",
+"s": "pre2"
+},
+{
+"t": 126.78,
+"w": "And I'm risking it a-a-all this time",
+"s": "ch2"
+},
+{
+"t": 132.32,
+"w": "The adventure of a lifetime",
+"s": "ch2"
+},
+{
+"t": 134.26,
+"w": "(Dancing down these halls)",
+"s": "ch2"
+},
+{
+"t": 136.14,
+"w": "(Every day you're breaking down my walls)",
+"s": "ch2"
+},
+{
+"t": 138.4,
+"w": "And I'm giving my heart-a-art this time",
+"s": "ch2"
+},
+{
+"t": 143.76,
+"w": "The adventure of a lifetime",
+"s": "ch2"
+},
+{
+"t": 145.94,
+"w": "(Learning something new)",
+"s": "ch2"
+},
+{
+"t": 147.56,
+"w": "(Every day my heart beats for you)",
+"s": "ch2"
+},
+{
+"t": 149.7,
+"w": "You make me feel so",
+"s": "br"
+},
+{
+"t": 151.0,
+"w": "Woah-oh-oh-oh-oh",
+"s": "br"
+},
+{
+"t": 153.0,
+"w": "Woah-oh-oh-oh-oh",
+"s": "br"
+},
+{
+"t": 154.94,
+"w": "So wonderful",
+"s": "br"
+},
+{
+"t": 160.76,
+"w": "And I'm risking it a-a-all this time",
+"s": "ch3"
+},
+{
+"t": 166.78,
+"w": "The adventure of a lifetime",
+"s": "ch3"
+},
+{
+"t": 168.82,
+"w": "(Dancing down these halls)",
+"s": "ch3"
+},
+{
+"t": 170.64,
+"w": "(Every day you're breaking down my walls)",
+"s": "ch3"
+},
+{
+"t": 172.86,
+"w": "And I'm giving my heart-a-art this time",
+"s": "ch3"
+},
+{
+"t": 177.7,
+"w": "The adventure of a lifetime",
+"s": "ch3"
+},
+{
+"t": 180.4,
+"w": "(Learning something new)",
+"s": "ch3"
+},
+{
+"t": 182.14,
+"w": "(Every day my heart beats for you)",
+"s": "ch3"
+},
+{
+"t": 184.4,
+"w": "4 \u00b7 3 \u00b7 2!",
+"s": "count2"
+}
+]
+}
