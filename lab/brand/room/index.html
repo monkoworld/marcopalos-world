@@ -32,6 +32,9 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:'Jost
 .spot.next b,.spot:hover b,.spot:focus-visible b{opacity:1}
 .spot.done i{opacity:.35}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+.edge{position:fixed;z-index:3;top:50%;transform:translateY(-50%);display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:rgba(255,255,255,.88);box-shadow:0 4px 18px rgba(30,40,40,.14);font:500 11px 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);cursor:pointer}
+.edge.on{display:flex}.edge.r{right:10px}.edge.l{left:10px}
+.edge i{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 35%,transparent),0 0 12px 4px rgba(255,255,255,.9);animation:pulse 2.2s ease-in-out infinite}
 .hint{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:rgba(29,42,44,.78);pointer-events:none;transition:opacity 1s;white-space:nowrap;text-shadow:0 1px 10px rgba(255,255,255,.8)}
 .now{position:fixed;left:max(5vw,16px);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:3;display:none;align-items:center;gap:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:rgba(255,255,255,.85);padding:10px 14px;border-radius:3px}
 .now.on{display:flex}
@@ -53,6 +56,7 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:'Jost
 <canvas id="gl"></canvas><canvas id="dust"></canvas>
 <div class="top"><div class="mark">Marco Palos<span id="sub">The writing room</span></div><button class="leave" id="leave">Back to the music</button></div>
 <div id="spots"></div>
+<button class="edge" id="edge"></button>
 <div class="hint" id="hint">Drag to look around</div>
 <div class="now" id="now"><i></i><span id="nowt"></span><button id="stop">Stop</button></div>
 <div class="panel" id="panel"><button class="x" id="px" aria-label="Close">&times;</button><h2 id="pt"></h2><p class="by" id="pb"></p><div class="ly" id="pl"></div></div>
@@ -163,6 +167,12 @@ const spotEls=[...document.querySelectorAll('.spot')];
 function placeSpots(){spotEls.forEach(b=>{const p=spots[b.dataset.id];if(!p){b.style.display='none';return}const s=scr(p);b.style.display='';b.style.left=s.x+'px';b.style.top=s.y+'px';
  b.style.visibility=(s.x<10||s.x>innerWidth-10||s.y<60||s.y>innerHeight-20)?'hidden':'visible'})}
 function lead(){spotEls.forEach(b=>b.classList.toggle('next',b.dataset.id===ORDER[step]))}
+// when the thing that leads is out of view, a small sign at the edge turns you toward it
+function edgeSign(){const e=$('edge'),id=ORDER[step],p=spots[id];if(!p||zoomTo){e.classList.remove('on');return}
+ const s=scr(p),off=s.x<20||s.x>innerWidth-20;e.classList.toggle('on',off);if(!off)return;
+ const right=s.x>innerWidth/2;e.classList.toggle('r',right);e.classList.toggle('l',!right);
+ const lab=DEF.find(d=>d.id===id).l;e.innerHTML=right?lab+' <i></i> &rsaquo;':'&lsaquo; <i></i> '+lab;
+ e.onclick=()=>{view.tx=Math.max(-1,Math.min(1,(p[0]-.5)/(maxX||1)));view.ty=0}}
 $('spots').onclick=e=>{const b=e.target.closest('.spot');if(b)act(b.dataset.id)};
 function advance(id){const i=ORDER.indexOf(id);if(i>=step){step=i+1;lead()}const b=spotEls.find(x=>x.dataset.id===id);b&&b.classList.add('done')}
 function hint(on,txt){if(txt)$('hint').textContent=txt;$('hint').style.opacity=on?1:0}
@@ -174,7 +184,7 @@ function startFilm(){if(!S.film)return;film.src=innerWidth>innerHeight?S.film:S.
 function stopFilm(){filmT=0;try{film.pause()}catch(e){}}
 
 /* ---------- actions ---------- */
-function act(id){hint(0);
+function act(id){hint(0);acted=true;
  if(id==='record'){playSong(ended);startFilm();$('nowt').textContent=S.t;$('now').classList.add('on');advance(id)}
  else if(id==='sheet'){$('pt').textContent=S.t;$('pb').textContent='Music & lyrics by Marco Palos';$('pl').textContent='...';$('panel').classList.add('on');advance(id);
    if(S.lyrics)fetch(S.lyrics).then(r=>r.json()).then(d=>{let o='',prev='';d.lines.forEach(l=>{if(l.s!==prev&&o)o+='\n';prev=l.s;o+=(/^[a-z]/.test(l.w)?' ':'\n')+l.w});$('pl').textContent=o.trim()});else $('pl').textContent='The words for this one are coming.'}
@@ -202,7 +212,7 @@ const dust=$('dust'),dx=dust.getContext('2d');const motes=[...Array(70)].map(()=
 function dress(){const a=hex(S.acc),f=hex(S.flower),k=hex(S.sky);gl.uniform3fv(U.acc,a);gl.uniform3fv(U.flower,f);gl.uniform3fv(U.sky,k);
  document.documentElement.style.setProperty('--acc',S.acc);$('sub').textContent=S.t?'The writing room · '+S.t:'The writing room'}
 dress();load();lead();
-setTimeout(()=>hint(1,'Tap what glows'),5000);
+let acted=false;setTimeout(()=>{if(!acted)hint(1,'Tap what glows')},5000);
 const t0=performance.now();
 function frame(now){requestAnimationFrame(frame);const t=(now-t0)/1000;
  const L=songOn()?lvl():0;
@@ -215,7 +225,7 @@ function frame(now){requestAnimationFrame(frame);const t=(now-t0)/1000;
  filmOn+=(filmT-filmOn)*.03;gl.uniform1f(U.filmOn,filmOn*.9);
  if(filmT&&film.readyState>1){up(2,T.film,film);if(songOn()&&Math.abs(film.currentTime-songTime())>.4)try{film.currentTime=songTime()}catch(e){}}
  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
- if(!zoomTo)placeSpots();
+ if(!zoomTo)placeSpots();edgeSign();
  dx.clearRect(0,0,dust.width,dust.height);dx.fillStyle='rgba(214,178,120,.55)';
  motes.forEach(m=>{m.y-=m.s*.0004;m.x+=Math.sin(t*.3+m.p)*.0003;if(m.y<0)m.y=1;const X=m.x*dust.width,Y=m.y*dust.height;dx.globalAlpha=.25+.35*Math.sin(t+m.p)**2;dx.beginPath();dx.arc(X,Y,m.r,0,7);dx.fill()})}
 requestAnimationFrame(frame);
