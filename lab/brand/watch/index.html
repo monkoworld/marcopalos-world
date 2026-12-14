@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<base href="../../../">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f6">
+<title>Watch · Marco Palos</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com">
+<style>
+@font-face{font-family:Jost;font-weight:300;font-display:swap;src:url(fonts/jost-300.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(fonts/jost-400.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:500;font-display:swap;src:url(fonts/jost-500.woff2) format('woff2')}
+</style>
+<link rel="stylesheet" href="lab/brand/wall.css">
+<style>
+/* WATCH: every film on one wall, in three reels. Tap the one in front to walk up to it and it plays right there. */
+.film .pic{background:#e7ebea}
+.film .spill{filter:blur(34px) saturate(1.25) brightness(1.15);opacity:.42}
+.film.on .spill{opacity:.65}
+.void.inside .film.on .spill{opacity:.22}
+.ticks.many{gap:3px}.ticks.many i{width:6px}.ticks.many i.on{width:16px}
+/* reels: plain words under the title, so they never look like the deck's keys */
+.reels{display:flex;justify-content:center;gap:clamp(14px,3vw,30px);margin-top:12px;pointer-events:auto;transition:opacity .35s}
+.reels button{border:0;background:none;padding:6px 0;cursor:pointer;font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);position:relative}
+.reels button:after{content:"";position:absolute;left:50%;right:50%;bottom:0;height:2px;background:var(--teal);transition:left .35s,right .35s}
+.reels button[aria-current=true]{color:var(--ink)}
+.reels button[aria-current=true]:after{left:0;right:0}
+.top.song .reels{opacity:0;pointer-events:none}
+/* the screen you walk up to: a flat player laid exactly over the film once you arrive */
+.screen{position:fixed;z-index:3;background:#0d0f10;border-radius:2px;box-shadow:0 30px 60px -30px rgba(20,40,42,.6);opacity:0;transition:opacity .5s;pointer-events:none}
+.screen.on{opacity:1;pointer-events:auto}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media(max-width:700px){.reels{gap:16px}.reels button{font-size:10px;letter-spacing:.2em}}
+</style>
+</head>
+<body>
+<div class="void" id="void">
+ <div class="beam"></div>
+ <div class="cam"><div class="rig"></div></div>
+ <div class="floor"></div><div class="horizon"><i></i></div>
+ <div class="dust"></div>
+ <button class="edge l" aria-label="Look left">&larr;</button><button class="edge r" aria-label="Look right">&rarr;</button>
+</div>
+<div class="screen" id="screen"></div>
+<div class="top" id="top"><h1 id="tt">Watch</h1><p id="tp">Swipe · tap a film to watch</p><nav class="reels" id="reels" aria-label="Reels"></nav></div>
+<div class="base"><button class="play" id="pb"><svg viewBox="0 0 24 24" id="pi"><path d="M7 4.5v15l12-7.5z"/></svg><span id="pt">Watch</span></button></div>
+<script src="lab/brand/wall.js"></script>
+<script>
+{
+/* v = YouTube id, s = vertical short */
+const LISTS=[
+ {n:'Music videos',items:[
+  {v:'wHAVo3HyZuI',t:'Forever Wild',k:'Music video · 2024'},
+  {v:'k_YV0uQB9KM',t:'Slow Down',k:'Lyric video · the Adirondacks'},
+  {v:'udkdHX3H47o',t:"A Place We Don't Know",k:'Animated lyric video'},
+  {v:'zb0M5O2Py-I',t:'A Million To One',k:'First look',s:1},
+  {v:'3hXJRQuM-Aw',t:'Coffee Hula',k:'Original'},
+  {v:'ecGb0yd_88Y',t:'Till There Was You',k:'Live · Paris at sunset'}
+ ]},
+ {n:'Sessions',items:[
+  {v:'nRFOXB3FTT8',t:'5am, Los Angeles and Brazil',k:'Recorded at the same time',s:1},
+  {v:'R2ltWGux-7Q',t:'Voice memo, day 1',k:'Unreleased idea',s:1},
+  {v:'HqvjZZ9NWdo',t:'Voice memo, day 3',k:'Unreleased idea',s:1},
+  {v:'6tm8yNTau7k',t:'Voice memo, day 4',k:'Unreleased idea',s:1},
+  {v:'yQSeUFu6U7U',t:'The band showed up',k:'Session',s:1},
+  {v:'ZscZ96eT2Jc',t:'Sessions around the world',k:'Session',s:1},
+  {v:'xd01qDkit4g',t:'Film it in nature',k:'Behind the scenes',s:1},
+  {v:'WttYpw2tQmY',t:'Her first song',k:'Songwriting',s:1},
+  {v:'blSwkifPKqc',t:'Supervisor Hera',k:'Songwriting'}
+ ]},
+ {n:'On the road',items:[
+  {v:'2NPSKhtZGcc',t:'High Rockabilly 2017',k:'Friends, cafés and rock n’ roll'},
+  {v:'lKwe6_3CJcE',t:"The Rip'em Ups · Prissy Missy",k:'Live · High Rockabilly'},
+  {v:'spF1v7WJgy8',t:"Bill Haley's bassist",k:'Live · a birthday on stage'},
+  {v:'70czaJk9ftE',t:"It's Pat Boone",k:'On the road'},
+  {v:'xU3usmoRwxM',t:'Four minutes with Christian McBride',k:'Wisdom'},
+  {v:'tG2N0eloAyg',t:'A greeting from Amsterdam',k:'Travel'},
+  {v:'jskypCo7v2k',t:'Detroit light tunnel',k:'Travel'},
+  {v:'SlQJt95Drnc',t:"It's a long shot",k:'On the road'},
+  {v:'2ov0VE6Rupc',t:'Happy Birthday, Pops',k:'For my dad'},
+  {v:'WfiLjo6FI-w',t:'Making the cold call',k:'For musicians'}
+ ]}
+];
+const ALL=[],FIRST=[];LISTS.forEach((l,li)=>{FIRST.push(ALL.length);l.items.forEach(x=>ALL.push(Object.assign({r:li},x)))});
+const $=id=>document.getElementById(id),V=$('void'),scr=$('screen');
+const img=v=>'https://i.ytimg.com/vi/'+v+'/hqdefault.jpg';
+let playing=-1,placeT=0;
+let W=null;W=MovieWall({void:V,start:0,items:ALL.map(x=>({a:x.s?9/16:16/9,html:`<img class="spill" src="${img(x.v)}" alt="" aria-hidden="true" loading="lazy"><img class="pic" src="${img(x.v)}" alt="" loading="lazy"><div class="cap">${x.t}<small>${x.k}</small></div>`})),
+ onFace(i){const r=ALL[i].r;[...$('reels').children].forEach((b,j)=>b.setAttribute('aria-current',j===r));label()},
+ onTap(i){playing===i?stop():start(i)},
+ onOut(i){if(playing===i)stop(true)}
+});
+document.querySelector('.ticks').classList.add('many');
+$('reels').innerHTML=LISTS.map((l,i)=>`<button type="button" data-r="${i}">${l.n}</button>`).join('');
+$('reels').onclick=e=>{const b=e.target.closest('button');if(b){if(playing>=0)stop();W.to(FIRST[+b.dataset.r])}};
+function title(t,p,song){const top=$('top');top.classList.add('swap');setTimeout(()=>{$('tt').textContent=t;$('tp').textContent=p;top.classList.toggle('song',!!song);top.classList.remove('swap')},260)}
+function label(){const c=W?W.cur():0;$('pt').textContent=playing===c?'Step back':'Watch';$('pi').innerHTML=playing===c?'<path d="M15 5l-7 7 7 7"/>':'<path d="M7 4.5v15l12-7.5z"/>';$('pi').style.fill=playing===c?'none':'';$('pi').style.stroke=playing===c?'currentColor':'';$('pi').style.strokeWidth=2.4}
+/* once you've walked up, lay the real player flat over the film */
+function place(){if(playing<0)return;const r=W.film(playing).getBoundingClientRect();Object.assign(scr.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'})}
+function follow(){if(playing<0)return;place();requestAnimationFrame(follow)}
+function start(i){if(playing>=0)stop(true);playing=i;const x=ALL[i];W.into(i);
+ try{parent.deck&&parent.deck.stop(true)}catch(e){}
+ scr.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${x.v}?autoplay=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3" title="${x.t}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+ clearTimeout(placeT);placeT=setTimeout(()=>{scr.classList.add('on')},900);follow();
+ title(x.t,x.k+' · swipe to step back',true);label()}
+function stop(fromWall){if(playing<0)return;const i=playing;playing=-1;clearTimeout(placeT);scr.classList.remove('on');setTimeout(()=>{if(playing<0)scr.innerHTML=''},450);
+ if(!fromWall&&W.inside()===i)W.out(true);title('Watch','Swipe · tap a film to watch');label()}
+$('pb').onclick=()=>{const c=W.cur();playing===c?stop():start(c)};
+addEventListener('resize',()=>setTimeout(place,350));
+/* leaving the room: the shell pauses media; a YouTube frame has to be taken down */
+window.__shellWake=()=>W.size();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+window.__shellSleep=()=>stop();
+}
+</script>
+</body>
+</html>

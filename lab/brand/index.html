@@ -91,7 +91,7 @@ body.songing .spin{animation-duration:1.3s}
       </button>
     </div>
     <div class="keys">
-      <a class="key" data-k="music" href="#music"><span class="lamp"></span><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Music</span></a>
+      <a class="key" data-k="music" href="#music"><span class="lamp"></span><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>Listen</span></a>
       <a class="key" data-k="watch" href="#watch"><span class="lamp"></span><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></svg><span>Watch</span></a>
       <a class="key" data-k="home" href="#home"><span class="lamp"></span><svg viewBox="0 0 24 24"><path d="M4 11.5 12 4.5l8 7"/><path d="M6.5 10v10h11V10"/></svg><span>Home</span></a>
       <a class="key" data-k="shows" href="#shows"><span class="lamp"></span><svg viewBox="0 0 24 24"><path d="M12 21s-7-7.5-7-12a7 7 0 0 1 14 0c0 4.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Shows</span></a>
@@ -107,8 +107,8 @@ body.songing .spin{animation-duration:1.3s}
 var BASE=new URL('../../',location.href);
 var ROOMS={
   home:{path:'lab/brand/home/',alt:'',n:0,label:'Home'},
-  music:{path:'lab/brand/music/',alt:'music/',n:112,label:'Music'},
-  watch:{path:'watch/',n:236,label:'Watch'},
+  music:{path:'lab/brand/listen/',alt:'music/',n:112,label:'Listen'},
+  watch:{path:'lab/brand/watch/',alt:'watch/',n:236,label:'Watch'},
   shows:{path:'shows/',n:358,label:'Shows'},
   story:{path:'story/',n:471,label:'Story'}
 };
@@ -158,6 +158,7 @@ function frameFor(r){
 function syncTitle(){try{document.title=frames[cur].contentDocument.title||'Marco Palos'}catch(e){}}
 function sleep(r){ /* a room going dark: stop anything with sound */
   var f=frames[r];if(!f)return;
+  try{f.contentWindow.__shellSleep&&f.contentWindow.__shellSleep()}catch(e){}
   try{var w=f.contentWindow;[].forEach.call(w.document.querySelectorAll('audio,video'),function(a){if(!a.paused){a.pause();a.__parked=1}});
     w.eval('try{typeof player!=="undefined"&&player&&player.pauseVideo&&player.pauseVideo()}catch(e){}')}catch(e){}
 }
@@ -314,7 +315,10 @@ function songPlay(o){audio();try{if(navigator.audioSession)navigator.audioSessio
     document.getElementById('pl').style.setProperty('--p',(1-t/d).toFixed(3));document.getElementById('pr').style.setProperty('--p',(t/d).toFixed(3))},1000)}
 song.addEventListener('ended',function(){var f=songEnd;songEnd=null;songStop(true);songPace(0);if(f)try{f()}catch(e){}});
 function songPace(sec){var r=sec?1.3/sec:1;[].forEach.call(document.querySelectorAll('.spin'),function(el){try{el.getAnimations().forEach(function(a){a.updatePlaybackRate?a.updatePlaybackRate(r):(a.playbackRate=r)})}catch(e){}})}
-window.deck={play:songPlay,stop:function(q){songEnd=null;songPace(0);songStop(q)},level:songLevel,on:function(){return songOn},time:function(){return song.currentTime||0},pace:songPace};
+window.deck={play:songPlay,stop:function(q){songEnd=null;songPace(0);songStop(q)},
+  pause:function(){if(!songOn)return;song.pause();document.body.classList.remove('songing');S.latch()},
+  resume:function(){if(!songOn)return;var p=song.play();if(p&&p.catch)p.catch(function(){});document.body.classList.add('songing');S.latch()},
+  paused:function(){return songOn&&song.paused},dur:function(){return song.duration||0},level:songLevel,on:function(){return songOn},time:function(){return song.currentTime||0},pace:songPace};
 
 /* first room: the deck is already sitting there with its key down */
 var start=(location.hash||'#home').slice(1);if(!ROOMS[start])start='home';

@@ -1,0 +1,60 @@
+/* THE MOVIE WALL, shared by Listen and Watch (Home keeps its own copy of the same look).
+   An endless white room, films standing in a wide arc on one floor line, light spilling around each one. */
+:root{color-scheme:light;--bg:#f6f7f6;--ink:#141617;--mute:#5f6869;--teal:#12a5ae;--deep:#0c7f87;--warm:#ffb46a;--deck:0px}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Jost,'Century Gothic',Futura,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit}
+.void{position:fixed;inset:0;overflow:hidden;background:radial-gradient(80% 55% at 50% 55%,#fff,rgba(255,255,255,0) 75%),linear-gradient(180deg,#f8f9f8,#f5f6f5);touch-action:none;cursor:grab}
+.void.drag{cursor:grabbing}
+.beam{position:absolute;left:50%;top:-30%;width:200vmax;height:150%;margin-left:-100vmax;pointer-events:none;background:conic-gradient(from 180deg at 50% 0%,rgba(255,244,225,0) 155deg,rgba(255,244,225,.45) 174deg,rgba(255,248,236,.6) 180deg,rgba(255,244,225,.45) 186deg,rgba(255,244,225,0) 205deg);opacity:0;animation:fadein 2s ease .8s forwards;transition:opacity 1.2s}
+@keyframes fadein{to{opacity:1}}
+.dust{position:absolute;inset:0;pointer-events:none;opacity:0;animation:fadein 3s ease 1.4s forwards}
+.du{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,rgba(255,252,244,.95),rgba(255,240,215,0) 70%);animation:drift var(--d) ease-in-out var(--dl) infinite alternate}
+@keyframes drift{0%{transform:translate3d(0,0,0);opacity:0}30%,70%{opacity:var(--o)}100%{transform:translate3d(var(--dx),var(--dy),0);opacity:0}}
+.cam{position:absolute;inset:0;perspective:900px;perspective-origin:50% var(--cy);will-change:transform}
+.rig{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.film{position:absolute;left:50%;cursor:pointer;opacity:0;transition:opacity 1.3s ease,filter .9s;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.film.lit{opacity:1}
+.spill{position:absolute;left:-30%;top:-18%;width:160%;height:136%;object-fit:fill;opacity:.32;filter:saturate(.55) blur(2px);pointer-events:none;-webkit-mask-image:radial-gradient(closest-side,#000 50%,transparent);mask-image:radial-gradient(closest-side,#000 50%,transparent);transition:opacity 1s}
+.pic{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 3%,#000 97%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 3%,#000 97%,transparent);mask-composite:intersect}
+.film.cover .spill{filter:blur(40px) saturate(1.2);opacity:.38}
+.film.cover .pic{-webkit-mask-image:none;mask-image:none;border-radius:3px;box-shadow:0 40px 70px -40px rgba(40,30,10,.45)}
+.cap{position:absolute;left:-40%;right:-40%;top:calc(100% + 16px);text-align:center;font-size:12.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);opacity:0;transition:opacity .5s;line-height:1.55;pointer-events:none}
+.cap small{display:block;font-size:10px;letter-spacing:.3em;color:var(--deep)}
+.film .cap{display:none}
+.nowcap{position:absolute;left:0;right:0;top:calc(var(--hy) - 48px);text-align:center;transition:opacity .5s,top .4s;font-size:12.5px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);line-height:1.55;pointer-events:none;padding:0 16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .5s}
+.nowcap small{display:block;font-size:10px;letter-spacing:.3em;color:var(--deep)}
+.void.inside .nowcap{opacity:0}
+.void.inside .cap{opacity:0!important}
+.void.inside .film:not(.on){filter:saturate(.3) brightness(1.1);opacity:.35}
+.void.inside .beam{opacity:.25!important}
+.floor{position:absolute;left:0;right:0;bottom:0;top:var(--hy);pointer-events:none;background:linear-gradient(180deg,rgba(242,244,243,0),#f2f4f3 14px,#eef1f0 60%,#ecefee);transition:opacity .9s}
+.horizon{position:absolute;left:0;right:0;top:var(--hy);height:2px;pointer-events:none;background:linear-gradient(90deg,rgba(18,165,174,0),var(--teal) 18%,var(--teal) 82%,rgba(18,165,174,0));transition:opacity .9s}
+.horizon i{position:absolute;inset:-6px 0;background:radial-gradient(40% 50% at 50% 50%,rgba(255,180,106,.9),rgba(255,180,106,0) 70%);animation:breath 9s ease-in-out infinite}
+@keyframes breath{0%{transform:translateX(-60%) scaleX(.6);opacity:0}45%{opacity:1}100%{transform:translateX(60%) scaleX(1.2);opacity:0}}
+.void.inside .floor,.void.inside .horizon{opacity:.35}
+/* where you are on the wall: one tick per film, the one in front lit. tells a phone there is more both ways */
+.ticks{position:absolute;left:0;right:0;top:calc(var(--hy) + 14px);display:flex;justify-content:center;gap:6px;pointer-events:none;transition:opacity .6s}
+.ticks i{width:14px;height:2px;border-radius:2px;background:rgba(20,22,23,.16);transition:background .4s,width .4s}
+.ticks i.on{width:26px;background:var(--teal)}
+.void.inside .ticks{opacity:0}
+.edge{position:absolute;top:var(--cy);width:42px;height:42px;margin-top:-21px;border:0;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 0 0 1px rgba(20,22,23,.12),0 8px 18px -10px rgba(20,40,42,.4);font-size:17px;cursor:pointer;z-index:3;transition:opacity .4s}
+.edge.l{left:max(2.4vw,8px)}.edge.r{right:max(2.4vw,8px)}
+.edge[disabled]{opacity:0;pointer-events:none}
+.void.inside .edge{opacity:0;pointer-events:none}
+.top{position:fixed;z-index:5;left:0;right:0;top:0;padding:calc(18px + env(safe-area-inset-top,0px)) max(5vw,16px) 0;text-align:center;pointer-events:none}
+.top h1{font-weight:300;font-size:clamp(30px,4.6vw,60px);letter-spacing:.42em;text-indent:.42em;line-height:1.05;text-transform:uppercase;transition:opacity .35s}
+.top p{margin-top:10px;font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);transition:opacity .35s}
+.top.song h1{font-size:clamp(20px,2.6vw,32px);letter-spacing:.24em;text-indent:.24em}
+.top.swap h1,.top.swap p{opacity:0}
+.base{position:fixed;z-index:4;left:0;right:0;bottom:calc(var(--deck) + 14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 16px;pointer-events:none}
+.base>*{pointer-events:auto}
+.play{height:46px;padding:0 24px;border-radius:23px;border:0;background:var(--ink);color:#fff;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;box-shadow:inset 0 -2px 0 var(--warm);display:flex;align-items:center;gap:10px}
+.play svg{width:13px;height:13px;fill:currentColor}
+.play.ghost{background:rgba(255,255,255,.9);color:var(--ink);box-shadow:0 0 0 1px rgba(20,22,23,.18)}
+.bar{width:min(420px,78vw);height:2px;background:rgba(20,22,23,.1);border-radius:2px;overflow:hidden;opacity:0;transition:opacity .6s}
+.void.inside~.base .bar{opacity:1}
+.bar i{display:block;height:100%;width:0;background:var(--warm)}
+@media(max-width:700px){.nowcap{font-size:11.5px;letter-spacing:.2em}.top h1{font-size:32px;letter-spacing:.32em;text-indent:.32em}.top.song h1{font-size:19px;letter-spacing:.2em;text-indent:.2em}.cap{font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.film{opacity:1}}
