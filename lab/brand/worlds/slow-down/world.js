@@ -82,6 +82,15 @@ var css=`
  .sdw .note{bottom:calc(132px + env(safe-area-inset-bottom,0px))}
  .sdw .note p{font-size:14.5px}
 }
+/* Marco's original lyric video, played whole, framed like the films on the home wall */
+.sdw.orig{background:#f6f7f6;color:#1d2a2c}
+.sdw.orig .warm,.sdw.orig .tint,.sdw.orig .white,.sdw.orig .ly{display:none}
+.sdw.orig video.main{inset:auto;left:50%;top:46%;width:min(94vw,calc(70vh*16/9));height:auto;aspect-ratio:16/9;transform:translate(-50%,-50%);object-fit:contain;border-radius:6px;box-shadow:0 40px 80px -40px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.04);background:#000}
+.sdw.orig video.spill{inset:auto;left:50%;top:46%;width:min(130vw,calc(98vh*16/9));height:auto;aspect-ratio:16/9;transform:translate(-50%,-50%);object-fit:cover;filter:blur(46px) saturate(1.35);opacity:.6;pointer-events:none}
+.sdw.orig .ttl{color:#1d2a2c;text-shadow:none}
+.sdw.orig .bk{color:#1d2a2c;border-color:rgba(29,42,44,.35);background:rgba(255,255,255,.6)}
+.sdw.orig .route b{background:#1d2a2c}
+.sdw.orig .wait{color:#1d2a2c}
 @media(prefers-reduced-motion:reduce){.sdw .sl,.sdw .sl .k,.sdw .sg{transition:opacity .6s ease!important;filter:none!important;transform:none!important}}
 `;
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
@@ -100,10 +109,11 @@ function open(o){
  if(W)close(true);
  if(!document.getElementById('sdw-css')){var st=el('style');st.id='sdw-css';st.textContent=css;document.head.appendChild(st);
   var lk=el('link');lk.rel='stylesheet';lk.href='https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap';document.head.appendChild(lk)}
- var root=el('div','sdw'),portrait=matchMedia('(max-aspect-ratio: 1/1)').matches;
- var v=el('video');v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.playsInline=true;v.preload='auto';
- v.src=DIR+(portrait?'sd-P.mp4':'sd-L.mp4');
- root.appendChild(v);root.appendChild(el('div','warm'));root.appendChild(el('div','tint'));root.appendChild(el('div','white'));
+ var root=el('div','sdw orig');
+ function mkv(c,src){var x=el('video',c);x.muted=true;x.defaultMuted=true;x.setAttribute('muted','');x.setAttribute('playsinline','');x.playsInline=true;x.preload='auto';x.src=DIR+src;return x}
+ // the original lyric video, exactly as Marco made it, with its light spilling onto the white
+ var g=mkv('spill','sd-orig-g.mp4'),v=mkv('main','sd-orig.mp4');
+ root.appendChild(g);root.appendChild(v);root.appendChild(el('div','warm'));root.appendChild(el('div','tint'));root.appendChild(el('div','white'));
  var room=el('div','room');room.innerHTML='<div class="win" style="background-image:url(\''+DIR+'../../../../story/window.jpg\')"></div><div class="light"></div>';
  var sheet=el('div','sheet','<h3>Slow Down</h3><p class="by">Music &amp; Lyrics by Marco Palos · 2020</p>'+DRAFT.map(function(l){return l?'<p>'+l+'</p>':'<div class="gap"></div>'}).join(''));
  room.appendChild(sheet);
@@ -114,7 +124,7 @@ function open(o){
  var hud=el('div','hud','<div class="ttl">Slow Down<span>Marco Palos · Chapter One</span></div><button class="bk">Back to the room</button>');root.appendChild(hud);
  var wait=el('div','wait','Breathe in...');root.appendChild(wait);
  o.root.appendChild(root);
- W={root:root,v:v,ly:ly,o:o,G:[],gi:-1,li:-1,sec:'',raf:0,hudT:0,done:false,lines:null,sections:null,memo:null};
+ W={root:root,v:v,g:g,ly:ly,o:o,G:[],gi:-1,li:-1,sec:'',raf:0,hudT:0,done:false,lines:null,sections:null,memo:null};
  hud.querySelector('.bk').onclick=function(){o.onBack&&o.onBack()};
  note.querySelector('.again').onclick=function(){restart()};
  var lightBtn=note.querySelector('.lite');
@@ -149,7 +159,7 @@ function build(){ // group lines: a lowercase line continues the one before; in 
 }
 function T(){return W.o.time()}
 function start(){loop()}
-function restart(){if(!W)return;W.done=false;W.root.classList.remove('room');W.ly.innerHTML='';W.G.forEach(function(g){g.el=null});W.gi=-1;W.sec='';
+function restart(){if(!W)return;W.done=false;W.root.classList.remove('room');W.root.classList.add('orig');W.ly.innerHTML='';W.G.forEach(function(g){g.el=null});W.gi=-1;W.sec='';
  try{W.v.currentTime=0}catch(e){}W.v.style.opacity=1;W.o.play();start()}
 function words(line,acc){ // split into letters for the reveal, keep words whole for wrapping
  return line.w.split(' ').map(function(w){var a=acc&&ACC.test(w);var s=w.split('').map(function(ch){return '<span class="k">'+ch.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</span>'}).join('');return '<span style="white-space:nowrap">'+(a?'<span class="a">'+s+'</span>':s)+'</span>'}).join(' ')}
@@ -167,9 +177,12 @@ function secOf(t){var S=W.sections;for(var k in S)if(t>=S[k][0]&&t<S[k][1])retur
 function loop(){
  if(!W)return;var t=T(),v=W.v;
  if(W.o.playing()){W.root.querySelector('.wait').style.display='none';
-  if(v.readyState>1&&Math.abs(v.currentTime-t)>.35){try{v.currentTime=t}catch(e){}}
-  if(v.paused&&t<W.dur-.5)v.play().catch(function(){})}
- else if(!v.paused)v.pause();
+  var vt=t+.019; // the lyric video runs 19 ms ahead of the master
+  if(v.readyState>1&&Math.abs(v.currentTime-vt)>.3){try{v.currentTime=vt}catch(e){}}
+  if(v.paused)v.play().catch(function(){});
+  var g=W.g;if(g.readyState>1&&Math.abs(g.currentTime-vt)>.6){try{g.currentTime=vt}catch(e){}}if(g.paused)g.play().catch(function(){})}
+ else{if(!v.paused)v.pause();if(!W.g.paused)W.g.pause()}
+ if(W.root.classList.contains('orig')){var p0=Math.min(1,t/(W.dur||284.4)),rt0=W.root.querySelector('.route');rt0.firstChild.style.width=(p0*100)+'%';rt0.lastChild.style.left=(p0*100)+'%';W.raf=requestAnimationFrame(loop);return}
  var s=secOf(t);
  if(s!==W.sec){W.sec=s;var r=W.root;r.classList.toggle('ch',/^ch/.test(s));r.classList.toggle('v3',s==='v3');
   r.querySelector('.white').style.opacity=s==='v3'?.84:s==='tail'?1:0;
@@ -181,9 +194,9 @@ function loop(){
  var p=Math.min(1,t/(W.dur||284.4));var rt=W.root.querySelector('.route');rt.firstChild.style.width=(p*100)+'%';rt.lastChild.style.left=(p*100)+'%';
  var lv=W.o.level?W.o.level():0;rt.lastChild.style.transform='scale('+(1+lv*1.4).toFixed(2)+')';
  W.raf=requestAnimationFrame(loop)}
-function ended(){if(!W)return;W.done=true;W.root.classList.add('room');W.G.forEach(hide);W.root.querySelector('.hud').classList.remove('hide');W.v.pause();W.o.pace&&W.o.pace(0);
+function ended(){if(!W)return;W.done=true;W.root.classList.remove('orig');W.root.classList.add('room');try{W.g.pause()}catch(e){}W.G.forEach(hide);W.root.querySelector('.hud').classList.remove('hide');W.v.pause();W.o.pace&&W.o.pace(0);
  var rt=W.root.querySelector('.route');rt.firstChild.style.width='100%';rt.lastChild.style.left='100%'}
 function close(now){if(!W)return;var w=W;W=null;cancelAnimationFrame(w.raf);clearTimeout(w.hudT);if(w.memo)w.memo.pause();w.o.pace&&w.o.pace(0);
- try{w.v.pause()}catch(e){}w.root.classList.remove('on');setTimeout(function(){w.root.remove()},now?0:900)}
+ try{w.v.pause();w.g.pause()}catch(e){}w.root.classList.remove('on');setTimeout(function(){w.root.remove()},now?0:900)}
 window.SDW={open:open,close:close,ended:ended};
 })();
