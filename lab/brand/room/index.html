@@ -11,7 +11,7 @@
 /* The writing room: a path-traced room (Blender/Cycles) brought to life in WebGL.
    One render, re-dressed per song: the song's cover colors tint the rug, pillow, flowers and bougainvillea,
    the curtains move with the breeze, and the song's film plays through the open doors. */
-:root{--ink:#1d2a2c;--acc:#3ec9c9}
+:root{--ink:#1d2a2c;--acc:#3ec9c9;--dock:0px}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:'Jost',system-ui,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
@@ -35,19 +35,28 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:'Jost
 .edge{position:fixed;z-index:3;top:50%;transform:translateY(-50%);display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:rgba(255,255,255,.88);box-shadow:0 4px 18px rgba(30,40,40,.14);font:500 11px 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);cursor:pointer}
 .edge.on{display:flex}.edge.r{right:10px}.edge.l{left:10px}
 .edge i{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 35%,transparent),0 0 12px 4px rgba(255,255,255,.9);animation:pulse 2.2s ease-in-out infinite}
-.hint{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:rgba(29,42,44,.78);pointer-events:none;transition:opacity 1s;white-space:nowrap;text-shadow:0 1px 10px rgba(255,255,255,.8)}
-.now{position:fixed;left:max(5vw,16px);bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:3;display:none;align-items:center;gap:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:rgba(255,255,255,.85);padding:10px 14px;border-radius:3px}
+.hint{position:fixed;left:50%;bottom:calc(104px + var(--dock) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:rgba(29,42,44,.78);pointer-events:none;transition:opacity 1s;white-space:nowrap;text-shadow:0 1px 10px rgba(255,255,255,.8)}
+.now{position:fixed;left:max(5vw,16px);top:calc(78px + env(safe-area-inset-top,0px));z-index:3;display:none;align-items:center;gap:10px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;background:rgba(255,255,255,.85);padding:10px 14px;border-radius:3px}
 .now.on{display:flex}
 .now i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
 .now button{border:0;background:none;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;text-decoration:underline;cursor:pointer;min-height:32px;padding:0 0 0 6px}
-.panel{position:fixed;z-index:4;inset:auto 0 0 0;max-height:72%;overflow:auto;background:#fffdf8;box-shadow:0 -10px 40px rgba(30,30,20,.16);padding:26px max(6vw,20px) calc(30px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.panel{position:fixed;z-index:4;inset:auto 0 0 0;max-height:72%;overflow:auto;background:#fffdf8;box-shadow:0 -10px 40px rgba(30,30,20,.16);padding:26px max(6vw,20px) calc(30px + var(--dock) + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
 .panel.on{transform:none}
-@media(min-width:800px){.panel{inset:auto auto 28px 28px;width:440px;max-height:calc(100% - 120px);border-radius:3px;transform:translateY(calc(100% + 40px))}}
+@media(min-width:800px){.panel{inset:auto auto calc(28px + var(--dock)) 28px;padding-bottom:30px;width:440px;max-height:calc(100% - 120px);border-radius:3px;transform:translateY(calc(100% + 40px))}}
 .panel h2{margin:0 0 4px;font-weight:300;font-size:30px;letter-spacing:.05em}
 .panel .by{margin:0 0 18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.6}
 .panel .ly{font-family:'Courier Prime','Courier New',monospace;font-size:14px;line-height:1.7;white-space:pre-line}
 .panel .x{position:absolute;right:10px;top:8px;width:44px;height:44px;border:0;background:none;font-size:26px;color:var(--ink);cursor:pointer}
 .panel a{color:inherit}
+/* the path: one clear next step, always in reach of a thumb */
+.path{position:fixed;left:50%;bottom:calc(22px + var(--dock) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .6s}
+.path.off{opacity:0;pointer-events:none}
+.path .go{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 24px 0 18px;border:0;border-radius:26px;background:rgba(255,255,255,.94);box-shadow:0 6px 26px rgba(30,40,40,.18);font:500 12px 'Jost',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);cursor:pointer;white-space:nowrap}
+.path .go i{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 40%,transparent),0 0 14px 4px rgba(255,255,255,.9);animation:pulse 2.2s ease-in-out infinite}
+.path .go span{opacity:.55;font-weight:400}
+.path .dots{display:flex;gap:8px}
+.path .dots b{width:6px;height:6px;border-radius:50%;background:rgba(29,42,44,.22)}
+.path .dots b.d{background:var(--acc)}
 #world{position:fixed;inset:0;z-index:8;pointer-events:none}
 #world.on{pointer-events:auto}
 </style>
@@ -58,6 +67,7 @@ html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:'Jost
 <div id="spots"></div>
 <button class="edge" id="edge"></button>
 <div class="hint" id="hint">Drag to look around</div>
+<div class="path" id="path"><button class="go" id="go"><i></i><span>Next</span><em id="gol" style="font-style:normal"></em></button><div class="dots" id="dots"></div></div>
 <div class="now" id="now"><i></i><span id="nowt"></span><button id="stop">Stop</button></div>
 <div class="panel" id="panel"><button class="x" id="px" aria-label="Close">&times;</button><h2 id="pt"></h2><p class="by" id="pb"></p><div class="ly" id="pl"></div></div>
 <div id="world"></div>
@@ -146,7 +156,11 @@ function load(){const s=pickSet();if(s===set)return;set=s;let n=0;
 
 /* ---------- look around: drag pans across the room, the view settles back slowly ---------- */
 const view={x:0,y:0,tx:0,ty:0,z:1};let sc=[1,1],maxX=0,maxY=0;
-function layout(){const dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;gl.viewport(0,0,cv.width,cv.height);
+// inside the site, the tape deck sits over the bottom of the room: keep the path above it
+function dockInset(){try{if(window.top===window)return 0;const d=window.top.document.querySelector('.dockwrap');if(!d)return 0;
+ let y=0,w=window;while(w!==window.top){y+=w.frameElement.getBoundingClientRect().top;w=w.parent}
+ return Math.max(0,Math.round(y+innerHeight-d.getBoundingClientRect().top))}catch(e){return 0}}
+function layout(){document.documentElement.style.setProperty('--dock',dockInset()+'px');const dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;gl.viewport(0,0,cv.width,cv.height);
  const ar=innerWidth/innerHeight,ir=IW/IH,z=1.06;
  // cover, then a little extra so there is room to look around
  if(ar>ir){sc=[1/z,ir/ar/z]}else{sc=[ar/ir/z,1/z]}
@@ -161,14 +175,19 @@ function scr(p){const o=toUV();return{x:(p[0]-o[0])/sc[0]*innerWidth,y:(p[1]-o[1
 
 /* ---------- the glowing things, and the one that leads ---------- */
 const DEF=[{id:'record',l:'Play the record'},{id:'sheet',l:'Read the lyrics'},{id:'door',l:'Step outside, into the song'},{id:'tape',l:'Hear how it started'},{id:'photos',l:'The road'}];
-const ORDER=['record','sheet','door'];let step=0;
+const ORDER=S.world?['record','sheet','door']:['record','sheet'];let step=0;
+if(!S.world)DEF.find(d=>d.id==='door').l='The world outside (opening soon)';
 $('spots').innerHTML=DEF.map(d=>`<button class="spot" data-id="${d.id}" aria-label="${d.l}"><i></i><b>${d.l}</b></button>`).join('');
 const spotEls=[...document.querySelectorAll('.spot')];
 function placeSpots(){spotEls.forEach(b=>{const p=spots[b.dataset.id];if(!p){b.style.display='none';return}const s=scr(p);b.style.display='';b.style.left=s.x+'px';b.style.top=s.y+'px';
  b.style.visibility=(s.x<10||s.x>innerWidth-10||s.y<60||s.y>innerHeight-20)?'hidden':'visible'})}
-function lead(){spotEls.forEach(b=>b.classList.toggle('next',b.dataset.id===ORDER[step]))}
+function lead(){spotEls.forEach(b=>b.classList.toggle('next',b.dataset.id===ORDER[step]));
+ const id=ORDER[step];$('dots').innerHTML=ORDER.map((_,i)=>`<b class="${i<step?'d':''}"></b>`).join('');
+ if(id){$('gol').textContent=DEF.find(d=>d.id===id).l;$('path').classList.remove('off')}else $('path').classList.add('off')}
+// the next step button: turn toward the thing, then do it
+$('go').onclick=()=>{const id=ORDER[step],p=spots[id];if(!id)return;if(p){view.tx=Math.max(-1,Math.min(1,(p[0]-.5)/(maxX||1)));view.ty=0}setTimeout(()=>act(id),p?650:0)};
 // when the thing that leads is out of view, a small sign at the edge turns you toward it
-function edgeSign(){const e=$('edge'),id=ORDER[step],p=spots[id];if(!p||zoomTo){e.classList.remove('on');return}
+function edgeSign(){const e=$('edge'),id=ORDER[step],p=spots[id];if(!p||zoomTo||$('path')){e.classList.remove('on');return}
  const s=scr(p),off=s.x<20||s.x>innerWidth-20;e.classList.toggle('on',off);if(!off)return;
  const right=s.x>innerWidth/2;e.classList.toggle('r',right);e.classList.toggle('l',!right);
  const lab=DEF.find(d=>d.id===id).l;e.innerHTML=right?lab+' <i></i> &rsaquo;':'&lsaquo; <i></i> '+lab;
@@ -188,7 +207,7 @@ function act(id){hint(0);acted=true;
  if(id==='record'){playSong(ended);startFilm();$('nowt').textContent=S.t;$('now').classList.add('on');advance(id)}
  else if(id==='sheet'){$('pt').textContent=S.t;$('pb').textContent='Music & lyrics by Marco Palos';$('pl').textContent='...';$('panel').classList.add('on');advance(id);
    if(S.lyrics)fetch(S.lyrics).then(r=>r.json()).then(d=>{let o='',prev='';d.lines.forEach(l=>{if(l.s!==prev&&o)o+='\n';prev=l.s;o+=(/^[a-z]/.test(l.w)?' ':'\n')+l.w});$('pl').textContent=o.trim()});else $('pl').textContent='The words for this one are coming.'}
- else if(id==='door'){advance(id);stepOut()}
+ else if(id==='door'){if(!S.world){$('pt').textContent='The world outside';$('pb').textContent=S.t||'Coming soon';$('pl').textContent='This song\'s world is still being built. When it opens, this door walks you into it. Slow Down\'s door is open now.';$('panel').classList.add('on');return}advance(id);stepOut()}
  else if(id==='tape'){$('pt').textContent='How it started';$('pb').textContent='A voice memo from Marco';$('pl').textContent='Marco is recording this one. It will play right here, at the desk where the song was written.';$('panel').classList.add('on')}
  else if(id==='photos'){$('pt').textContent='The road';$('pb').textContent='Where the songs come from';$('pl').innerHTML='Every song started somewhere out there. <a href="../../../story/" target="_top">Walk the story</a>.';$('panel').classList.add('on')}}
 function ended(){$('now').classList.remove('on');stopFilm();window.SDW&&SDW.ended()}
@@ -197,13 +216,13 @@ $('leave').onclick=()=>{try{window.parent.postMessage({room:'leave'},'*')}catch(
 
 /* ---------- step outside: walk to the doors, through the light, into the song's world ---------- */
 let zoomT=0,zoomTo=null;
-function stepOut(){$('panel').classList.remove('on');const d=spots.door;if(!d)return;zoomTo=d;zoomT=performance.now();
+function stepOut(){$('panel').classList.remove('on');$('path').classList.add('off');const d=spots.door;if(!d)return;zoomTo=d;zoomT=performance.now();
  if(!songOn())playSong(ended);
  setTimeout(()=>{$('veil').style.transition='opacity 1.1s ease';$('veil').classList.remove('off')},900);
  setTimeout(()=>{if(S.world&&window.SDW){const w=$('world');w.classList.add('on');
     SDW.open({root:w,play:()=>playSong(ended),onBack:comeBack,time:songTime,playing:songOn,level:lvl,pace:s=>{const d=P();d&&d.pace&&d.pace(s)}})}
    else{comeBack()}},2000)}
-function comeBack(){window.SDW&&SDW.close();$('world').classList.remove('on');zoomTo=null;setTimeout(()=>$('veil').classList.add('off'),200)}
+function comeBack(){window.SDW&&SDW.close();lead();$('world').classList.remove('on');zoomTo=null;setTimeout(()=>$('veil').classList.add('off'),200)}
 
 /* ---------- dust in the sunlight ---------- */
 const dust=$('dust'),dx=dust.getContext('2d');const motes=[...Array(70)].map(()=>({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.6,s:.2+Math.random()*.6,p:Math.random()*6}));
@@ -212,7 +231,7 @@ const dust=$('dust'),dx=dust.getContext('2d');const motes=[...Array(70)].map(()=
 function dress(){const a=hex(S.acc),f=hex(S.flower),k=hex(S.sky);gl.uniform3fv(U.acc,a);gl.uniform3fv(U.flower,f);gl.uniform3fv(U.sky,k);
  document.documentElement.style.setProperty('--acc',S.acc);$('sub').textContent=S.t?'The writing room · '+S.t:'The writing room'}
 dress();load();lead();
-let acted=false;setTimeout(()=>{if(!acted)hint(1,'Tap what glows')},5000);
+let acted=false;
 const t0=performance.now();
 function frame(now){requestAnimationFrame(frame);const t=(now-t0)/1000;
  const L=songOn()?lvl():0;
