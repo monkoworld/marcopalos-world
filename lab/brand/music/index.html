@@ -179,6 +179,8 @@ header p{color:var(--mute);font-size:14px;letter-spacing:.06em}
 .roomf.on{opacity:1}
 .inside .big{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:0 0}
 .inside .iref{display:none}
+.inside .iwash{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease;pointer-events:none}
+.inside.world .iwash.on{opacity:1}
 .inside.world{background:#f7f8f7;color:var(--ink,#141617)}
 .inside.world{--S:min(100vw,60svh)}
 @media(min-width:900px){.inside.world,:root{--S:min(100vw,72svh)}}
@@ -238,7 +240,7 @@ header p{color:var(--mute);font-size:14px;letter-spacing:.06em}
 </section>
 
 <section class="inside" id="ins" hidden role="dialog" aria-modal="true" aria-labelledby="it">
- <img class="big" id="ibig" alt=""><img class="iref" id="iref" alt="" aria-hidden="true">
+ <div class="iwash" id="iwash"></div><img class="big" id="ibig" alt=""><img class="iref" id="iref" alt="" aria-hidden="true">
  <div class="glow"></div>
  <div class="iv"></div>
  <div class="it"><div class="mk" id="imk"></div><h2 id="it"></h2><i class="iln"></i><p id="ip"></p>
@@ -471,12 +473,12 @@ function inside(i){const r=R[i];inI=i;
  const loop=()=>{if(inI==null)return;const d=D(),lv=d?d.level():0;ln.style.transform='scaleY('+(1+lv*2.4).toFixed(2)+')';ln.style.opacity=(.55+lv*1.2).toFixed(2);
   glow.style.opacity=Math.min(1,lv*1.6).toFixed(2);breathe=requestAnimationFrame(loop)};
  if(!reduce)breathe=requestAnimationFrame(loop)}
-function outside(){if(inI==null)return;inI=null;if(window.SDW)SDW.close();{const f=ins.querySelector('.roomf');if(f){f.classList.remove('on');setTimeout(()=>f.remove(),700)}}cancelAnimationFrame(breathe);ins.querySelector('.glow').style.opacity=0;{const d=D();if(d)d.stop();if(lone)lone.pause()}ins.classList.remove('in');
+function outside(){if(inI==null)return;inI=null;$('iwash').classList.remove('on');if(window.SDW)SDW.close();{const f=ins.querySelector('.roomf');if(f){f.classList.remove('on');setTimeout(()=>f.remove(),700)}}cancelAnimationFrame(breathe);ins.querySelector('.glow').style.opacity=0;{const d=D();if(d)d.stop();if(lone)lone.pause()}ins.classList.remove('in');
  const end=()=>{ins.hidden=true;const b=det.querySelector('[data-in]');b&&b.focus({preventScroll:true})};
  det.scrollTop=0;if(reduce){ins.classList.remove('world');end();return}const a=artRect(),b=ibig.getBoundingClientRect(),bo=getComputedStyle(ibig).opacity;
  ibig.animate([{transform:'none',opacity:bo},{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`,opacity:1}],{duration:820,easing:'cubic-bezier(.6,0,.25,1)',fill:'forwards'}).onfinish=()=>{ibig.getAnimations().forEach(x=>x.cancel());ins.classList.remove('world');end()};
  ins.animate([{backgroundColor:getComputedStyle(ins).backgroundColor},{backgroundColor:'rgba(247,248,248,0)'}],{duration:760,easing:'ease',fill:'forwards'}).onfinish=function(){this.cancel()}}
-$('iback').onclick=outside;addEventListener('message',e=>{if(e.data&&e.data.room==='leave')outside()});window.__mpOpen=k=>{const i=R.findIndex(r=>r.k===k);if(i>-1)open(i)};
+$('iback').onclick=outside;addEventListener('message',e=>{if(!e.data)return;if(e.data.room==='leave')outside();if(e.data.room==='tint'&&inI!=null){const w=$('iwash');w.style.background=e.data.bg;w.classList.add('on')}});window.__mpOpen=k=>{const i=R.findIndex(r=>r.k===k);if(i>-1)open(i)};
 document.addEventListener('keydown',e=>{if(inI!=null){if(e.key==='Escape'){outside()}e.stopImmediatePropagation()}},true);
 $('close').onclick=close;$('dprev').onclick=()=>step(-1);$('dnext').onclick=()=>step(1);
 document.addEventListener('keydown',e=>{if(openI==null)return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')step(-1);else if(e.key==='ArrowRight')step(1)});

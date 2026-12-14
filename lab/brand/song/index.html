@@ -47,7 +47,7 @@ body.playing .spin{animation-play-state:running}
 .prog{width:min(420px,80%);height:2px;margin:14px auto 0;background:rgba(20,22,23,.1);border-radius:2px;overflow:hidden}
 .prog i{display:block;height:100%;width:0;background:var(--acc)}
 /* the words, in his hand: the line he's singing is ink, the ones behind fade like pencil */
-.words{position:relative;margin-top:10px;height:min(40svh,360px);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 70%,transparent)}
+.words{position:relative;margin-top:8px;height:min(30svh,250px);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 70%,transparent)}
 .track{position:absolute;left:0;right:0;top:0;transition:transform .9s cubic-bezier(.2,.7,.2,1);text-align:center}
 .ln{font-family:var(--hand);font-size:clamp(26px,6.4vw,40px);line-height:1.25;padding:4px 8px;color:rgba(31,35,36,.22);transition:color .6s,transform .6s;transform-origin:50% 50%}
 .ln.gap{height:.7em}
@@ -55,7 +55,7 @@ body.playing .spin{animation-play-state:running}
 .ln.past{color:rgba(31,35,36,.4)}
 .words .wait{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hand);font-size:28px;color:rgba(31,35,36,.4);text-align:center;padding:0 20px}
 /* his notes on the song */
-.notes{margin-top:34px;display:grid;gap:22px}
+.notes{margin-top:14px;display:grid;gap:22px}
 .card{position:relative;padding:26px 24px 22px;background:linear-gradient(178deg,#fffdf8,#fbf6ec);border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 26px 44px -30px rgba(60,40,10,.45)}
 .card:nth-child(odd){transform:rotate(-.8deg)}.card:nth-child(even){transform:rotate(.7deg)}
 .card .k{font:500 10.5px/1 Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:color-mix(in srgb,var(--acc) 70%,#6a5a40)}
@@ -63,16 +63,31 @@ body.playing .spin{animation-play-state:running}
 .draft p{font-family:'Courier Prime','Courier New',monospace;font-size:14px;line-height:1.6;margin:0}
 .draft .gap{height:.8em}
 .draft s{text-decoration:none;background:linear-gradient(transparent 52%,rgba(60,60,60,.7) 52%,rgba(60,60,60,.7) 60%,transparent 60%)}
+.walls{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity 1.8s ease;z-index:-2}
+.walls.on{opacity:1}
+.breath{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:0;will-change:opacity;
+  background:radial-gradient(46% 38% at 50% 30%,rgba(255,190,120,.55),rgba(255,190,120,0) 72%),radial-gradient(120% 80% at 50% 100%,rgba(255,170,90,.14),rgba(255,170,90,0) 70%)}
+/* folded paper: tap to open it out, tap again to fold it back */
+.card.fold{cursor:pointer}
+.card.fold .body{overflow:hidden;max-height:var(--fh,8.6em);transition:max-height 1.1s cubic-bezier(.4,0,.2,1)}
+.card.fold:not(.open) .body{-webkit-mask-image:linear-gradient(#000 45%,rgba(0,0,0,.25));mask-image:linear-gradient(#000 45%,rgba(0,0,0,.25))}
+.card.fold.open .body{max-height:var(--full,200em)}
+.card.fold:before{content:"";position:absolute;left:0;right:0;bottom:2.6em;height:10px;background:linear-gradient(rgba(120,90,50,0),rgba(120,90,50,.16),rgba(255,255,255,.7),rgba(120,90,50,0));transition:opacity .6s;pointer-events:none}
+.card.fold.open:before{opacity:0}
+.card .tap{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;font:500 10px/1 Jost,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--mute)}
+.card .tap i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent);animation:tapp 2.2s ease-in-out infinite}
+.card.open .tap i{animation:none;opacity:.4}
+@keyframes tapp{50%{transform:scale(1.5)}}
 .chart pre{margin:12px 0 0;font-family:'Courier Prime','Courier New',monospace;font-size:13px;line-height:1.55;white-space:pre-wrap}
 .chart .ch{color:color-mix(in srgb,var(--acc) 75%,#6a5a40);font-weight:700}
 .chart .pub{margin-top:16px;font:500 9.5px/1.5 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
 .draft em{font-family:var(--hand);font-style:normal;font-size:1.35em;color:#8a4b3d;margin-left:.3em}
-.down{margin-top:22px;text-align:center;font:500 10px/1 Jost,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.down{margin-top:6px;text-align:center;font:500 10px/1 Jost,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}.track,.ln{transition:none}}
 </style>
 </head>
 <body>
-<img class="bd" id="bd" alt="" aria-hidden="true"><img class="bdr" id="bdr" alt="" aria-hidden="true"><div class="light"></div>
+<img class="bd" id="bd" alt="" aria-hidden="true"><img class="bdr" id="bdr" alt="" aria-hidden="true"><div class="walls" id="walls"></div><div class="breath" id="breath"></div><div class="light"></div>
 <div class="col">
  <div class="bar"><button class="back" id="back">&larr; Back to the records</button><span class="tm" id="tm"></span></div>
  <div class="rec"><div class="spin" style="position:absolute;inset:0"><div class="vin"></div><div class="lab" id="lab"></div></div><div class="vsh"></div></div>
@@ -104,7 +119,7 @@ if(window.parent!==window)document.documentElement.classList.add('inroom');else{
 const notes=[];
 if(NOTE)notes.push(`<div class="card"><div class="k">In a line</div><p>${NOTE}</p></div>`);
 if(STORY)notes.push(`<div class="card"><div class="k">About the song</div><p>${STORY}</p></div>`);
-if(DRAFT[K])notes.push(`<div class="card draft"><div class="k">The first draft · 2020</div><div style="margin-top:12px">${DRAFT[K].map(l=>l?'<p>'+l+'</p>':'<div class="gap"></div>').join('')}</div><p style="font-family:var(--hand);font-size:20px;margin-top:14px;color:var(--mute)">The pencil is what changed by the time it was recorded.</p></div>`);
+if(DRAFT[K])notes.push(`<div class="card draft fold" data-fold><div class="k">The first draft · 2020</div><div class="body"><div style="margin-top:12px">${DRAFT[K].map(l=>l?'<p>'+l+'</p>':'<div class="gap"></div>').join('')}</div><p style="font-family:var(--hand);font-size:20px;margin-top:14px;color:var(--mute)">The pencil is what changed by the time it was recorded.</p></div><div class="tap"><i></i><span>Unfold the draft</span></div></div>`);
 $('notes').innerHTML=notes.join('');if(!notes.length)$('down').hidden=true;
 /* inside the site the tape deck sits at the bottom: keep clear of it */
 try{const d=top.document.getElementById('deck');if(d)document.documentElement.style.setProperty('--deck',(top.innerHeight-d.getBoundingClientRect().top)+'px')}catch(e){}
@@ -131,7 +146,7 @@ if(LYR[K])fetch(LYR[K]).then(r=>r.json()).then(d=>{lines=d.lines||[];let prev=''
  /* his chart, as he wrote it: chord lines picked out in the song's color */
  if(d.chart){const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');const isCh=l=>/^[\s(]*([A-G][b#]?(m|maj|sus|dim|aug|add)?[0-9]*(\/[A-G][b#]?)?\s*(sus\s*\d)?[\s\-()]*)+$/.test(l.trim())&&l.trim().length>0;
   const body=d.chart.text.replace(/[ \t]{2,}\|/g,' |').split('\n').map(l=>isCh(l)?'<span class="ch">'+esc(l)+'</span>':esc(l)).join('\n');
-  $('notes').insertAdjacentHTML('beforeend',`<div class="card chart"><div class="k">${d.chart.k||'The chart'}</div><pre>${d.chart.title?esc(d.chart.title)+'\n'+esc(d.credits&&d.credits.by||'')+'\n\n':''}${body}</pre>${d.credits&&d.credits.pub?'<div class="pub">'+esc(d.credits.pub)+'</div>':''}</div>`);$('down').hidden=false}
+  $('notes').insertAdjacentHTML('beforeend',`<div class="card chart fold" data-fold><div class="k">${d.chart.k||'The chart'}</div><div class="body"><pre>${d.chart.title?esc(d.chart.title)+'\n'+esc(d.credits&&d.credits.by||'')+'\n\n':''}${body}</pre>${d.credits&&d.credits.pub?'<div class="pub">'+esc(d.credits.pub)+'</div>':''}</div><div class="tap"><i></i><span>Unfold the chart</span></div></div>`);$('down').hidden=false}
  lines.forEach((l,i)=>{if(prev&&l.s!==prev)h+='<div class="ln gap"></div>';prev=l.s;h+=`<div class="ln" data-i="${i}">${l.w}</div>`});
  track.innerHTML=h;els=[...track.querySelectorAll('.ln[data-i]')];place(0)}).catch(()=>noWords());
 else noWords();
@@ -147,6 +162,33 @@ let wasOn=false,lastKey='';
  if(lines.length&&on){let i=-1;for(let j=0;j<lines.length;j++){if(lines[j].t<=t+.15)i=j;else break}
   if(i!==cur){cur=i;els.forEach((e,j)=>{e.classList.toggle('on',j===i);e.classList.toggle('past',j<i)});if(i>=0)place(i)}}
  requestAnimationFrame(loop)})();
+
+/* ---------- paper that unfolds ---------- */
+document.addEventListener('click',e=>{const c=e.target.closest('[data-fold]');if(!c)return;const b=c.querySelector('.body');
+ c.style.setProperty('--full',(b.scrollHeight+40)+'px');const o=c.classList.toggle('open');c.querySelector('.tap span').textContent=o?'Fold it back':(c.classList.contains('chart')?'Unfold the chart':'Unfold the draft');
+ if(o)try{const u=JSON.parse(localStorage.getItem('mp-unfolded')||'[]');const id=K+':'+(c.classList.contains('chart')?'chart':'draft');if(!u.includes(id)){u.push(id);localStorage.setItem('mp-unfolded',JSON.stringify(u))}}catch(_){}});
+/* ---------- the room takes the song's colours, and breathes with it ---------- */
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v*(1-t)+b[i]*t));
+const css=c=>`rgb(${c.join(',')})`;
+const chroma=c=>Math.max(...c)-Math.min(...c);
+let PERIOD=6,breathOn=false;
+fetch('songs.json').then(r=>r.json()).then(M=>{const m=M[K];if(!m)return;
+ const pal=m.pal.map(hex),paper=[246,244,239];
+ const vivid=pal.slice(0,4).sort((a,b)=>chroma(b)-chroma(a))[0],deep=pal.slice().sort((a,b)=>(a[0]+a[1]+a[2])-(b[0]+b[1]+b[2]))[0],main=pal[0];
+ /* walls: the cover's colours, softened enough that words still read */
+ const A=mix(vivid,paper,.5),B=mix(deep,paper,.64),C=mix(main,paper,.72);
+ const bg=`radial-gradient(70% 60% at 12% 18%,${css(A)},transparent 70%),radial-gradient(70% 70% at 90% 80%,${css(B)},transparent 72%),linear-gradient(180deg,${css(C)},${css(mix(C,B,.4))})`;
+ if(window.parent!==window){try{parent.postMessage({room:'tint',bg},'*')}catch(e){}}
+ else{const w=$('walls');w.style.background=bg;w.classList.add('on')}
+ /* one breath per bar; when the tempo runs fast, one breath every two bars, so it stays calm */
+ const beat=60/m.bpm;let beats=4;while(beats*beat<3.4)beats*=2;while(beats*beat>8)beats/=2;PERIOD=beats*beat;
+ document.documentElement.style.setProperty('--breath',PERIOD.toFixed(2)+'s')}).catch(()=>{});
+const br=$('breath');let idle0=performance.now();
+(function breathe(){const on=started&&rec.on()&&!rec.paused();let v;
+ if(on){const ph=(rec.time()%PERIOD)/PERIOD;v=.25+.75*(.5-.5*Math.cos(ph*2*Math.PI))}
+ else{const ph=((performance.now()-idle0)/1000%9)/9;v=.12+.2*(.5-.5*Math.cos(ph*2*Math.PI))}
+ br.style.opacity=v.toFixed(3);requestAnimationFrame(breathe)})();
 $('back').onclick=()=>{rec.stop();try{window.parent.postMessage({room:'leave'},'*')}catch(e){}};
 }
 </script>
