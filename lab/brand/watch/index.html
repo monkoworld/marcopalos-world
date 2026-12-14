@@ -28,7 +28,7 @@
 .reels button:after{content:"";position:absolute;left:50%;right:50%;bottom:0;height:2px;background:var(--teal);transition:left .35s,right .35s}
 .reels button[aria-current=true]{color:var(--ink)}
 .reels button[aria-current=true]:after{left:0;right:0}
-.top.song .reels{opacity:0;pointer-events:none}
+.top.song .reels{display:none}
 /* the screen you walk up to: a flat player laid exactly over the film once you arrive */
 .screen{position:fixed;z-index:3;background:#0d0f10;border-radius:2px;box-shadow:0 30px 60px -30px rgba(20,40,42,.6);opacity:0;transition:opacity .5s;pointer-events:none}
 .screen.on{opacity:1;pointer-events:auto}
@@ -88,7 +88,7 @@ const ALL=[],FIRST=[];LISTS.forEach((l,li)=>{FIRST.push(ALL.length);l.items.forE
 const $=id=>document.getElementById(id),V=$('void'),scr=$('screen');
 const img=v=>'https://i.ytimg.com/vi/'+v+'/hqdefault.jpg';
 let playing=-1,placeT=0;
-let W=null;W=MovieWall({void:V,start:0,items:ALL.map(x=>({a:x.s?9/16:16/9,html:`<img class="spill" src="${img(x.v)}" alt="" aria-hidden="true" loading="lazy"><img class="pic" src="${img(x.v)}" alt="" loading="lazy"><div class="cap">${x.t}<small>${x.k}</small></div>`})),
+let W=null;W=MovieWall({void:V,start:0,aimTop:'#tp',items:ALL.map(x=>({a:x.s?9/16:16/9,html:`<img class="spill" src="${img(x.v)}" alt="" aria-hidden="true" loading="lazy"><img class="pic" src="${img(x.v)}" alt="" loading="lazy"><div class="cap">${x.t}<small>${x.k}</small></div>`})),
  onFace(i){const r=ALL[i].r;[...$('reels').children].forEach((b,j)=>b.setAttribute('aria-current',j===r));label()},
  onTap(i){playing===i?stop():start(i)},
  onOut(i){if(playing===i)stop(true)}

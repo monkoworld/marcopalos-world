@@ -37,13 +37,13 @@ function MovieWall(o){
     root.style.setProperty('--cy',cy+'px');root.style.setProperty('--hy',(cy+H/2+(ph?60:68))+'px');
     /* every film keeps its own shape; on a phone the one in front leaves room for its neighbours to peek in */
     dims=items.map(function(it){var a=it.a||1,fw,fh;
-      if(a>1.05){fw=Math.min(H*a,ph?w*.8:H*1.35);fh=fw/a}
+      if(a>1.05){fw=Math.min(H*a,ph?w*.8:w*.44);fh=fw/a}
       else if(a<.95){fh=H;fw=H*a;if(ph&&fw>w*.66){fw=w*.66;fh=fw/a}}
       else{fw=Math.min(H*.84,ph?w*.68:H*.84);fh=fw}
       return [fw,fh]});
     /* the slot is only as tall as the tallest film, so a wall of wide films sits up in the light instead of low on the floor */
     var need=Math.max.apply(null,dims.map(function(d){return d[1]}));if(need<H-2){H=need;cy=top+(ph?22:30)+H/2;root.style.setProperty('--cy',cy+'px');root.style.setProperty('--hy',(cy+H/2+(ph?60:68))+'px')}
-    var gap=ph?w*.07:H*.16;R=ph?w*1.15:Math.max(w*.6,H*1.7);
+    var maxW=Math.max.apply(null,dims.map(function(d){return d[0]}));var gap=ph?w*.07:Math.max(H*.16,maxW*.12);R=ph?w*1.15:Math.max(w*.6,H*1.7,maxW*1.9);
     var x=0;ang=dims.map(function(d){var c=x+d[0]/2;x+=d[0]+gap;return c});
     var c0=ang[START];ang=ang.map(function(a){return -(a-c0)/R*180/Math.PI});
     P=ph?R*1.25:R*2.05;cam.style.perspective=P+'px';
@@ -55,7 +55,7 @@ function MovieWall(o){
   /* walk up to a film: as close as fits between the title and the deck, and lift it to the middle of that space */
   function aim(i){
     var w=V.clientWidth,h=V.clientHeight,ph=w<700,fw=dims[i][0],fh=dims[i][1];
-    var top=topH()+(ph?10:16),bottom=h-baseH()-(ph?12:18);
+    var tEl=o.aimTop?document.querySelector(o.aimTop):null,top=(tEl?tEl.getBoundingClientRect().bottom:topH())+(ph?10:16),bottom=h-baseH()-(ph?12:18);
     var s=Math.min((ph?.92:.7)*w/fw,(bottom-top)/fh,2.4);s=Math.max(1,s);
     td=P*(1-1/s);
     tl=(top+bottom)/2-cy; /* films hang centred on the camera line, so walking up keeps them centred */
@@ -73,7 +73,10 @@ function MovieWall(o){
   function tick(){var k=.09;yaw+=(ty-yaw)*k;pitch+=(tp-pitch)*k;dist+=(td-dist)*k;lift+=(tl-lift)*k;draw();
     if(Math.abs(ty-yaw)+Math.abs(tp-pitch)+Math.abs(td-dist)/20+Math.abs(tl-lift)/20>.03)raf=requestAnimationFrame(tick);else{yaw=ty;pitch=tp;dist=td;lift=tl;draw();raf=0}}
   function go(){if(calm){yaw=ty;pitch=tp;dist=td;lift=tl;draw();return}if(!raf)raf=requestAnimationFrame(tick)}
-  function to(i){i=Math.max(0,Math.min(N-1,i));if(inside>=0&&i!==inside)out();ty=-ang[i];go()}
+  function to(i){i=Math.max(0,Math.min(N-1,i));touched=true;if(inside>=0&&i!==inside)out();
+    /* a long jump (a reel) cuts like a splice instead of whipping past every film */
+    if(Math.abs(i-near())>2&&!calm){rig.animate([{opacity:1},{opacity:0,filter:'brightness(1.5) sepia(.3)'}],{duration:160,fill:'forwards'}).onfinish=function(){ty=yaw=-ang[i];draw();rig.animate([{opacity:0,filter:'brightness(1.5) sepia(.3)'},{opacity:1,filter:'none'}],{duration:420,easing:'ease-out',fill:'forwards'}).onfinish=function(){rig.getAnimations().forEach(function(a){a.cancel()})}};return}
+    ty=-ang[i];go()}
   function into(i){if(inside>=0&&inside!==i)out(true);inside=i;films[i].classList.add('on');V.classList.add('inside');ty=-ang[i];aim(i);go();o.onIn&&o.onIn(i)}
   function out(quiet){if(inside<0)return;var i=inside;films[i].classList.remove('on');inside=-1;V.classList.remove('inside');td=0;tl=0;go();if(!quiet&&o.onOut)o.onOut(i);else if(o.onOut)o.onOut(i,true)}
 
@@ -87,7 +90,12 @@ function MovieWall(o){
   addEventListener('pointerup',function(e){if(!down)return;V.classList.remove('drag');var t=e.target.closest&&e.target.closest('.film');down=null;tp=0;
     if(moved<6&&t){var i=+t.dataset.s;if(near()===i){o.onTap?o.onTap(i):(inside===i?out():into(i))}else to(i)}else to(near())});
   addEventListener('pointercancel',function(){if(down){down=null;V.classList.remove('drag');tp=0;to(near())}});
-  V.addEventListener('wheel',function(e){e.preventDefault();touched=true;if(inside>=0)return;ty-=(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*.06;ty=Math.max(-ang[N-1]-6,Math.min(-ang[0]+6,ty));clearTimeout(V._w);V._w=setTimeout(function(){to(near())},180);go()},{passive:false});
+  /* trackpad and mouse wheel: one film per flick. momentum after a step is ignored, so a scroll never flings the wall to the end */
+  var wAcc=0,wLock=0;
+  V.addEventListener('wheel',function(e){e.preventDefault();touched=true;if(inside>=0)return;var now=performance.now();
+    var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(now<wLock){wLock=now+140;return}
+    wAcc+=d;if(Math.abs(wAcc)>40){var dir=wAcc>0?1:-1;wAcc=0;wLock=now+420;var i=Math.max(0,Math.min(N-1,near()+dir));ty=-ang[i];go()}
+    clearTimeout(V._w);V._w=setTimeout(function(){wAcc=0},200)},{passive:false});
   addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){touched=true;to(near()-1)}if(e.key==='ArrowRight'){touched=true;to(near()+1)}if(e.key==='Escape')out()});
   new ResizeObserver(size).observe(V);addEventListener('resize',size);size();
   setTimeout(function(){ready=true;o.onFace&&o.onFace(cur)},0);
