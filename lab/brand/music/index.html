@@ -130,17 +130,39 @@ header p{color:var(--mute);font-size:14px;letter-spacing:.06em}
 .cta a.ghost{background:none;color:var(--ink);border:1px solid rgba(18,21,22,.22);box-shadow:none}
 .cta a:hover{background:var(--teald);color:#fff}
 .note{font-size:12px;color:var(--mute);margin-top:20px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.acts button{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 22px;border-radius:26px;font:500 13px/1 inherit;font-family:inherit;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.acts .si{background:var(--ink);color:#fff;border:0;box-shadow:0 8px 24px -10px rgba(0,0,0,.45),inset 0 -2px 0 var(--teal)}
+.acts .si i{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--teal) 55%,transparent),0 0 14px 4px rgba(255,255,255,.7);animation:pulse 2.2s ease-in-out infinite}
+.acts .pl{background:rgba(255,255,255,.85);color:var(--ink);border:1px solid rgba(18,21,22,.2)}
+.acts .pl em{font-style:normal}
+.acts .eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+.acts .eq b{width:3px;height:4px;background:var(--teal);border-radius:1px}
+.acts .pl.on .eq b{animation:eq .9s ease-in-out infinite}.acts .pl.on .eq b:nth-child(2){animation-delay:-.3s}.acts .pl.on .eq b:nth-child(3){animation-delay:-.6s}
+.acts .pl:not(.on) .eq b:nth-child(1){height:6px}.acts .pl:not(.on) .eq b:nth-child(2){height:12px}.acts .pl:not(.on) .eq b:nth-child(3){height:8px}
+@keyframes eq{0%,100%{height:3px}50%{height:12px}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
+.art{cursor:pointer}
+.more{white-space:nowrap;position:fixed;left:50%;bottom:calc(18px + var(--dock,0px) + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);z-index:26;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:20px;background:rgba(255,255,255,.92);box-shadow:0 6px 20px rgba(0,0,0,.12);font:500 11px/1 inherit;font-family:inherit;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .4s,transform .4s}
+.more.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.more span{display:inline-block;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-1px)}50%{transform:translateY(3px)}}
 .fade{animation:fd .5s ease both}
 @keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:760px) and (max-height:720px){.art{width:min(52vw,28vh)!important}.head{padding-top:10px!important}.head h1{font-size:26px!important}.acts{margin-top:12px!important}.acts button{min-height:46px!important}}
+@media(max-width:760px) and (max-height:600px){.art{width:min(46vw,21vh)!important}}
 @media(max-width:760px){
  header{flex-direction:column;align-items:stretch;gap:10px}header .mark{text-align:center;font-size:13px}
  .doors{display:none}
  .bar .count{display:none}
  .arrows{flex:0}
  .dg{grid-template-columns:minmax(0,1fr);grid-template-areas:"art" "line" "ref" "head" "body";align-content:start;min-height:0}
- .art{width:min(62vw,38vh)}
- .dref{width:min(62vw,38vh);aspect-ratio:3/1}
- .head{padding:0 0 4px;margin-top:-6px}
+ .art{width:min(56vw,31vh)}
+ .refc{display:none}
+ .head{padding:18px 0 4px;margin-top:0}
+ .head h1{font-size:clamp(26px,8.4vw,40px);margin-top:6px}
+ .acts button{flex:1 1 auto;justify-content:center}
+ .det{padding-top:calc(74px + env(safe-area-inset-top,0px));padding-bottom:calc(90px + var(--dock,0px) + env(safe-area-inset-bottom,0px))}
 }
 @media(prefers-reduced-motion:reduce){.breath,.floor,.bob,#wordsL{animation:none}.beam,.motes{display:none}.vinyl,#thread{transition:none}.det.out .vinyl.spin,.w i,.ln:after{animation:none}.fade{animation:none}}
 
@@ -199,6 +221,7 @@ header p{color:var(--mute);font-size:14px;letter-spacing:.06em}
     <div class="refc"><div class="dref"></div></div>
     <div class="body" id="body"></div>
   </div>
+  <button class="more" id="more" aria-label="More about this song">More <span>↓</span></button>
 </section>
 
 <section class="inside" id="ins" hidden role="dialog" aria-modal="true" aria-labelledby="it">
@@ -360,17 +383,37 @@ $('next').onclick=()=>{if(z<.5)view(1,Math.round(pos));to(Math.round(tpos)+1)};
 stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){$('prev').click();e.preventDefault()}else if(e.key==='ArrowRight'){$('next').click();e.preventDefault()}else if(e.key==='Enter'){z>.5?open(Math.round(pos)):view(1)}else if(e.key==='Escape'||e.key==='-')view(0);else if(e.key==='+'||e.key==='=')view(1)});
 // ---- one record, opened ----
 const det=$('det');let tab='rel';
+// the tape deck covers the bottom of this page inside the site: keep everything above it
+function dockInset(){try{if(window.top===window)return 0;const d=window.top.document.querySelector('.dockwrap');if(!d)return 0;
+ let y=0,w=window;while(w!==window.top){y+=w.frameElement.getBoundingClientRect().top;w=w.parent}
+ return Math.max(0,Math.round(y+innerHeight-d.getBoundingClientRect().top))}catch(e){return 0}}
+function setDock(){document.documentElement.style.setProperty('--dock',dockInset()+'px')}
+setDock();addEventListener('resize',setDock);
+det.addEventListener('scroll',()=>{const m=$('more');if(m&&det.scrollTop>40)m.classList.remove('on')},{passive:true});
+$('more').onclick=()=>{const b=$('body');det.scrollTo({top:b.offsetTop-90,behavior:'smooth'})};
 function fill(i){const r=R[i],tabs=[['rel','Release']].concat(r.s?[['story','Story']]:[]).concat(r.v?[['watch','Watch']]:[]);if(!tabs.some(t=>t[0]===tab))tab='rel';
  const pane={
-  rel:`<div class="rows"><div><span>Released</span><b>${r.y}</b></div><div><span>Format</span><b>Single</b></div><div><span>Chapter</span><b>${r.ch}</b></div><div><span>Artist</span><b>Marco Palos</b></div></div><div class="cta"><a href="${spot(r)}">Listen ↗</a>${r.v?`<a class="ghost" href="https://youtu.be/${r.v}">Watch the video ↗</a>`:''}<button data-in>Step inside</button></div>`,
+  rel:`<div class="rows"><div><span>Released</span><b>${r.y}</b></div><div><span>Format</span><b>Single</b></div><div><span>Chapter</span><b>${r.ch}</b></div><div><span>Artist</span><b>Marco Palos</b></div></div><div class="cta"><a href="${spot(r)}">Listen everywhere ↗</a>${r.v?`<a class="ghost" href="https://youtu.be/${r.v}">Watch the video ↗</a>`:''}</div>`,
   story:`${r.s?`<p>${esc(r.s)}</p>`:''}`,
   cred:`<div class="rows"><div><span>Written by</span><b>Marco Palos</b></div><div><span>Performed by</span><b>Marco Palos</b></div></div>`,
   watch:r.v?`<p>${esc(r.vt)}.</p><div class="cta"><a href="https://youtu.be/${r.v}">Watch on YouTube ↗</a></div>`:''
  }[tab];
- $('head').innerHTML=`<div class="fade"><div class="k">${r.y} · ${r.ch}</div><h1 class="d${r.t.length>26?' long':''}" id="dt">${esc(r.t)}</h1></div>`;
+ const on=playingK===r.k&&D()&&D().on();
+ $('head').innerHTML=`<div class="fade"><div class="k">${r.y} · ${r.ch}</div><h1 class="d${r.t.length>26?' long':''}" id="dt">${esc(r.t)}</h1>
+  <div class="acts"><button class="si" data-in><i></i>Step inside</button>${AUD.has(r.k)?`<button class="pl${on?' on':''}" data-play aria-pressed="${on}"><span class="eq"><b></b><b></b><b></b></span><em>${on?'Stop':'Play'}</em></button>`:''}</div></div>`;
+ $('head').querySelector('[data-in]').onclick=()=>inside(i);const pb=$('head').querySelector('[data-play]');if(pb)pb.onclick=()=>togglePlay(i);
  $('body').innerHTML=`<div class="tabs" role="tablist">${tabs.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${t[0]===tab}">${t[1]}</button>`).join('')}</div><div class="pane fade" role="tabpanel">${pane}</div>`;
- $('body').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;fill(i)});const si=$('body').querySelector('[data-in]');if(si)si.onclick=()=>inside(i)}
+ $('body').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;fill(i)});moreCue()}
+// play right here, on the tape deck
+let playingK=null,soloA=null;
+function togglePlay(i){const r=R[i],d=D();
+ if(d){if(playingK===r.k&&d.on()){d.stop();playingK=null}else{d.play({title:r.sh||r.t,src:'music/audio/'+r.k+'.m4a',onend:()=>{playingK=null;if(openI!=null)fill(openI)}});playingK=r.k}}
+ else{if(!soloA)soloA=new Audio();if(playingK===r.k&&!soloA.paused){soloA.pause();playingK=null}else{soloA.src='../music/audio/'+r.k+'.m4a';soloA.play().catch(()=>{});playingK=r.k}}
+ fill(i)}
+// there is more below: say so, and take you there
+function moreCue(){const m=$('more');if(!m)return;requestAnimationFrame(()=>{const dk=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dock'))||0;const hidden=$('body').getBoundingClientRect().top>innerHeight-dk-8;m.classList.toggle('on',hidden&&det.scrollTop<40)})}
 function paint(i){det.style.setProperty('--img',`url(${R[i].k}.jpg)`);fill(i)}
+document.getElementById('art').addEventListener('click',()=>{if(openI!=null&&AUD.has(R[openI].k))togglePlay(openI)});
 function spinUp(){const v=$('vin');det.classList.remove('out');v.classList.remove('spin');setTimeout(()=>{det.classList.add('out');setTimeout(()=>v.classList.add('spin'),1000)},reduce?0:360)}
 function open(i){openI=i;tab='rel';paint(i);lineTo(LC[R[i].k]);
  const fr=recs[i].querySelector('.face').getBoundingClientRect(),fl=$('floor').getBoundingClientRect().top,t=$('thread');
