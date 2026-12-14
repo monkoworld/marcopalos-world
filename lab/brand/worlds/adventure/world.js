@@ -46,6 +46,7 @@ var css=`
 .avw button.main{background:#1f2321;color:#fff;border-color:#1f2321}
 .avw .hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:calc(16px + env(safe-area-inset-top,0px)) max(5vw,16px) 0;transition:opacity .8s;z-index:3}
 .avw .hud.hide{opacity:0;pointer-events:none}
+.avw.tall .ttl{font-size:10.5px;letter-spacing:.18em}.avw.tall .bk{min-height:40px;padding:0 14px;font-size:11px}
 .avw .ttl{font-size:12px;font-weight:500;letter-spacing:.24em;text-transform:uppercase;line-height:1.7}
 .avw .ttl span{display:block;font-weight:300;opacity:.75}
 .avw .bar{position:absolute;left:max(5vw,16px);right:max(5vw,16px);bottom:calc(16px + var(--dock,0px) + env(safe-area-inset-bottom,0px));height:2px;background:rgba(31,35,33,.1);pointer-events:none}
@@ -58,15 +59,15 @@ function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 var W=null;
 function layout(){if(!W)return;var r=W.root,w=r.clientWidth,h=r.clientHeight,dock=parseFloat(getComputedStyle(r).getPropertyValue('--dock'))||0,S=r.style;
- var usableH=h-dock-70;
+ var top=(W.hud?W.hud.offsetHeight:60)+14,usableH=h-dock-top;
  r.classList.toggle('tall',!(w>h*1.05));
  if(w>h*1.05){ // wide: the film on the left third, the words to its right
   var fh=Math.min(usableH*.86,(w*.42)*16/9),fw=fh*9/16,fx=Math.max(fw/2+w*.06,w*.32);
-  S.setProperty('--fw',fw+'px');S.setProperty('--fh',fh+'px');S.setProperty('--fx',fx+'px');S.setProperty('--fy',(70+usableH/2)+'px');
+  S.setProperty('--fw',fw+'px');S.setProperty('--fh',fh+'px');S.setProperty('--fx',fx+'px');S.setProperty('--fy',(top+usableH/2)+'px');
   S.setProperty('--lx',(fx+fw/2+w*.05)+'px');S.setProperty('--lr',(w*.06)+'px');S.setProperty('--ly','80px');S.setProperty('--lb',(dock+60)+'px');
   S.setProperty('--fs',Math.max(22,Math.min(46,w*.028))+'px');S.setProperty('--py','50%');S.setProperty('--pt','-50%')}
  else{ // tall: the film in the middle, the words in the white beneath it
-  var fh2=Math.min(usableH*.6,(w*.62)*16/9),fw2=fh2*9/16,fy=70+fh2/2+4;
+  var fh2=Math.min(usableH*.58,(w*.62)*16/9),fw2=fh2*9/16,fy=top+fh2/2;
   S.setProperty('--fw',fw2+'px');S.setProperty('--fh',fh2+'px');S.setProperty('--fx',(w/2)+'px');S.setProperty('--fy',fy+'px');
   S.setProperty('--lx','22px');S.setProperty('--lr','22px');S.setProperty('--ly',(fy+fh2/2+10)+'px');S.setProperty('--lb',(dock+30)+'px');
   S.setProperty('--fs',Math.max(18,Math.min(28,w*.058))+'px');S.setProperty('--py',(fy+fh2/2+12)+'px');S.setProperty('--pt','0px')}}
@@ -90,7 +91,7 @@ function open(o){
  end.querySelector('.again').onclick=function(){restart()};
  function wake(){hud.classList.remove('hide');clearTimeout(W.hudT);W.hudT=setTimeout(function(){if(W&&!W.done)hud.classList.add('hide')},3200)}
  root.addEventListener('pointerdown',wake);root.addEventListener('pointermove',wake);wake();
- W.onR=function(){layout()};addEventListener('resize',W.onR);layout();
+ W.onR=function(){layout()};addEventListener('resize',W.onR);layout();layout();
  fetch(DIR+'lyrics.json').then(function(r){return r.json()}).then(function(d){if(!W)return;W.L=d.lines;W.S=d.sections;W.dur=d.dur;
   if(!o.playing())o.play();loop()});
  requestAnimationFrame(function(){root.classList.add('on')});

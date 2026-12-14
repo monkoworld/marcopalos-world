@@ -1,0 +1,17 @@
+const {chromium,devices}=require('playwright');
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--autoplay-policy=no-user-gesture-required']});
+const mode=process.argv[2]||'d';
+const ctx=await b.newContext(mode==='p'?{...devices['iPhone 13']}:{viewport:{width:1280,height:800}});const p=await ctx.newPage();const errs=[];
+p.on('pageerror',e=>errs.push('top '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto('http://localhost:8766/lab/brand/#home');await p.waitForTimeout(6000);
+const S='/tmp/claude-0/s/282901471489/scratchpad/shots/hs-'+mode;
+await p.screenshot({path:S+'-1.png'});
+const hf=p.frames().find(f=>f.url().includes('lab/brand/house'));console.log('house frame',!!hf);
+await hf.evaluate(()=>window.__house.knock());await p.waitForTimeout(1800);await p.screenshot({path:S+'-2.png'});
+await p.waitForTimeout(4500);await p.screenshot({path:S+'-3.png'});
+console.log('scene',await hf.evaluate(()=>window.__house.scene));
+await hf.evaluate(()=>document.getElementById('go').click());await p.waitForTimeout(1200);await p.screenshot({path:S+'-4.png'});
+await p.waitForTimeout(4500);await p.screenshot({path:S+'-5.png'});
+console.log('hash',await p.evaluate(()=>location.hash));
+await p.evaluate(()=>{location.hash='#home'});await p.waitForTimeout(5000);await p.screenshot({path:S+'-6.png'});
+console.log(errs.slice(0,8));await b.close()})();
