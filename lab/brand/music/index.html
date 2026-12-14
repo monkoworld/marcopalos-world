@@ -450,8 +450,8 @@ function inside(i){const r=R[i];inI=i;
  $('iback').focus({preventScroll:true});
  // step through the cover into the writing room
  ins.classList.add('world');const old=ins.querySelector('.roomf');old&&old.remove();
- const fr=document.createElement('iframe');fr.className='roomf';fr.title='The writing room';fr.allow='autoplay';
- fr.src='../lab/brand/room/?embed=1&song='+encodeURIComponent(r.k)+'&acc='+encodeURIComponent(LC[r.k]||'#3ec9c9')+'&t='+encodeURIComponent(r.sh||r.t);
+ const fr=document.createElement('iframe');fr.className='roomf';fr.title='Inside the song';fr.allow='autoplay';
+ fr.src='../lab/brand/song/?song='+encodeURIComponent(r.k)+'&acc='+encodeURIComponent(LC[r.k]||'#3ec9c9')+'&w='+encodeURIComponent(W2[r.k]||'#fff')+'&t='+encodeURIComponent(r.sh||r.t)+'&n='+encodeURIComponent(WORLD[r.k]||'')+'&s='+encodeURIComponent(r.s||'');
  ins.appendChild(fr);setTimeout(()=>{if(inI===i)fr.classList.add('on')},reduce?0:850);
  const ln=ins.querySelector('.iln'),glow=ins.querySelector('.glow');cancelAnimationFrame(breathe);
  const loop=()=>{if(inI==null)return;const d=D(),lv=d?d.level():0;ln.style.transform='scaleY('+(1+lv*2.4).toFixed(2)+')';ln.style.opacity=(.55+lv*1.2).toFixed(2);

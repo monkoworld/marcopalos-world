@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Inside the song · Marco Palos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600&family=Courier+Prime&display=swap">
+<style>
+@font-face{font-family:Jost;font-weight:300;font-display:swap;src:url(../../../fonts/jost-300.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(../../../fonts/jost-400.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:500;font-display:swap;src:url(../../../fonts/jost-500.woff2) format('woff2')}
+/* INSIDE A SONG: listening only. The white room takes on the song's light, the record turns,
+   and the words arrive in Marco's hand as he sings them. Below, his notes on the song. */
+:root{--acc:#3ec9c9;--wash:#fff;--ink:#1f2324;--mute:#5f6869;--deck:0px;--hand:Caveat,'Bradley Hand','Segoe Print',cursive}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:#f7f8f7;color:var(--ink);font:400 16px/1.5 Jost,'Century Gothic',Futura,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.light{position:fixed;inset:0;pointer-events:none;background:radial-gradient(60% 45% at 50% 28%,color-mix(in srgb,var(--wash) 70%,#fff),rgba(255,255,255,0) 70%),radial-gradient(90% 60% at 50% 110%,color-mix(in srgb,var(--acc) 14%,transparent),rgba(255,255,255,0) 70%);opacity:0;transition:opacity 1.6s ease}
+body.on .light{opacity:1}
+.col{position:relative;max-width:680px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(var(--deck) + 60px)}
+.bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:8px 0;background:linear-gradient(#f7f8f7 70%,rgba(247,248,247,0))}
+.back{height:38px;padding:0 16px;border:0;border-radius:19px;background:rgba(255,255,255,.92);box-shadow:0 0 0 1px rgba(20,22,23,.14);font:500 11px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+.tm{font:500 11px/1 Jost,sans-serif;letter-spacing:.2em;color:var(--mute);font-variant-numeric:tabular-nums}
+/* the record */
+.rec{position:relative;margin:6px auto 0;width:min(34vw,190px);aspect-ratio:1;border-radius:50%;
+  background:repeating-radial-gradient(circle,#141617 0 1.2px,#1d2021 1.2px 2.6px);box-shadow:0 26px 40px -24px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.05)}
+.rec:after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,.12) 40deg,rgba(255,255,255,0) 80deg,rgba(255,255,255,0) 200deg,rgba(255,255,255,.08) 230deg,rgba(255,255,255,0) 260deg)}
+.lab{position:absolute;inset:33%;border-radius:50%;background:var(--acc) center/cover;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.lab:after{content:"";position:absolute;left:50%;top:50%;width:7%;height:7%;margin:-3.5%;border-radius:50%;background:#f7f8f7}
+.spin{animation:turn 1.8s linear infinite;animation-play-state:paused}
+body.playing .spin{animation-play-state:running}
+@keyframes turn{to{transform:rotate(360deg)}}
+.title{margin-top:14px;text-align:center;font-weight:300;font-size:clamp(24px,5.4vw,40px);letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;line-height:1.15}
+.by{margin-top:8px;text-align:center;font-size:10.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+.needle{display:flex;justify-content:center;margin-top:18px}
+.needle button{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 26px;border:0;border-radius:24px;background:var(--ink);color:#fff;font:500 12px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;box-shadow:inset 0 -2px 0 var(--acc)}
+.needle svg{width:13px;height:13px;fill:currentColor}
+.prog{width:min(420px,80%);height:2px;margin:14px auto 0;background:rgba(20,22,23,.1);border-radius:2px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--acc)}
+/* the words, in his hand: the line he's singing is ink, the ones behind fade like pencil */
+.words{position:relative;margin-top:10px;height:min(40svh,360px);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 70%,transparent)}
+.track{position:absolute;left:0;right:0;top:0;transition:transform .9s cubic-bezier(.2,.7,.2,1);text-align:center}
+.ln{font-family:var(--hand);font-size:clamp(26px,6.4vw,40px);line-height:1.25;padding:4px 8px;color:rgba(31,35,36,.22);transition:color .6s,transform .6s;transform-origin:50% 50%}
+.ln.gap{height:.7em}
+.ln.on{color:var(--ink);transform:scale(1.04)}
+.ln.past{color:rgba(31,35,36,.4)}
+.words .wait{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hand);font-size:28px;color:rgba(31,35,36,.4);text-align:center;padding:0 20px}
+/* his notes on the song */
+.notes{margin-top:34px;display:grid;gap:22px}
+.card{position:relative;padding:26px 24px 22px;background:linear-gradient(178deg,#fffdf8,#fbf6ec);border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 26px 44px -30px rgba(60,40,10,.45)}
+.card:nth-child(odd){transform:rotate(-.8deg)}.card:nth-child(even){transform:rotate(.7deg)}
+.card .k{font:500 10.5px/1 Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:color-mix(in srgb,var(--acc) 70%,#6a5a40)}
+.card p{margin-top:10px;font-family:var(--hand);font-size:24px;line-height:1.35}
+.draft p{font-family:'Courier Prime','Courier New',monospace;font-size:14px;line-height:1.6;margin:0}
+.draft .gap{height:.8em}
+.draft s{text-decoration:none;background:linear-gradient(transparent 52%,rgba(60,60,60,.7) 52%,rgba(60,60,60,.7) 60%,transparent 60%)}
+.draft em{font-family:var(--hand);font-style:normal;font-size:1.35em;color:#8a4b3d;margin-left:.3em}
+.down{margin-top:22px;text-align:center;font:500 10px/1 Jost,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.track,.ln{transition:none}}
+</style>
+</head>
+<body>
+<div class="light"></div>
+<div class="col">
+ <div class="bar"><button class="back" id="back">&larr; Back to the records</button><span class="tm" id="tm"></span></div>
+ <div class="rec"><div class="spin" style="position:absolute;inset:0"><div class="lab" id="lab"></div></div></div>
+ <h1 class="title" id="title"></h1>
+ <div class="by" id="by"></div>
+ <div class="needle"><button id="pb"><svg viewBox="0 0 24 24" id="pi"><path d="M7 4.5v15l12-7.5z"/></svg><span id="pt">Drop the needle</span></button></div>
+ <div class="prog"><i id="pg"></i></div>
+ <div class="words" id="words"><div class="track" id="track"></div></div>
+ <div class="down" id="down">Notes on the song &darr;</div>
+ <div class="notes" id="notes"></div>
+</div>
+<script>
+{
+const Q=new URLSearchParams(location.search),K=Q.get('song')||'slow-down',$=id=>document.getElementById(id);
+const T=Q.get('t')||K,ACC=Q.get('acc')||'#3ec9c9',WASH=Q.get('w')||'#fff',NOTE=Q.get('n')||'',STORY=Q.get('s')||'';
+const ROOT='../../../';
+const LYR={'slow-down':'../worlds/slow-down/lyrics.json','adventure':'../worlds/adventure/lyrics.json'};
+const BY={'adventure':'Lyrics by Marco Palos & Mary Carr · Music by Marco Palos'};
+/* the 2020 draft of Slow Down, with the pencil marks the recording made */
+const DRAFT={'slow-down':['Slow down, what\'s your hurry?','You\'ve been running for so long','<s>Take a second,</s> breathe it in <s>now</s>','Let it go...','You\'ve got more than you\'ve been seeing','Just slow down, look around you','The sun\'s breaking through','Feel its glow','',
+ '<s>And</s> my heart <s>starts</s><em>’s been</em> racing','The world spins faster','I feel it deep in my soul','<s>It\'s</s> a river <s>rushing</s><em>rushes</em>','<s>It\'s pushing</s><em>It pushes</em> me','Further into the storm','Life keeps passing by','Every minute now','Where it\'s going, I don\'t know','<s>So</s> take a look inside','Take it for a ride','Or we <s>can just</s><em>just can</em> go and...','Slow down','',
+ 'Stand still, watch <em>all</em> the seasons','How they change before you','Take a minute','Breathe it in <s>now</s>','And you\'ll know','Once full of life, leaves fa-all','A circle of life that we all live','And time\'s pushing you...','We must go','',
+ 'There\'ll always be another mountain','Life\'s not always \'bout conquering','Every minute, every second, every day','Just plant your feet and sta-a-ay','<em>The world will find its way</em>','<em>to keep on spinning without you</em>','<em>So just breathe...</em>']};
+document.documentElement.style.setProperty('--acc',ACC);document.documentElement.style.setProperty('--wash',WASH);
+$('title').textContent=T;$('by').textContent=BY[K]||'Music & lyrics by Marco Palos';
+$('lab').style.backgroundImage=`url(${ROOT}music/${K}.jpg)`;
+/* notes: his lines on the song, and for Slow Down the 2020 draft */
+const notes=[];
+if(NOTE)notes.push(`<div class="card"><div class="k">In a line</div><p>${NOTE}</p></div>`);
+if(STORY)notes.push(`<div class="card"><div class="k">About the song</div><p>${STORY}</p></div>`);
+if(DRAFT[K])notes.push(`<div class="card draft"><div class="k">The first draft · 2020</div><div style="margin-top:12px">${DRAFT[K].map(l=>l?'<p>'+l+'</p>':'<div class="gap"></div>').join('')}</div><p style="font-family:var(--hand);font-size:20px;margin-top:14px;color:var(--mute)">The pencil is what changed by the time it was recorded.</p></div>`);
+$('notes').innerHTML=notes.join('');if(!notes.length)$('down').hidden=true;
+/* inside the site the tape deck sits at the bottom: keep clear of it */
+try{const d=top.document.getElementById('deck');if(d)document.documentElement.style.setProperty('--deck',(top.innerHeight-d.getBoundingClientRect().top)+'px')}catch(e){}
+/* the record plays on the site's deck when there is one, so the sound carries; alone, on its own */
+const P=()=>{try{return window.top!==window&&window.top.deck||null}catch(e){return null}};
+const lone=new Audio();lone.preload='none';
+const src=ROOT+'music/audio/'+K+'.m4a';
+let started=false;
+const rec={
+ play(){const d=P();started=true;if(d){d.play({src:'music/audio/'+K+'.m4a',title:T,onend:ended});return}lone.src=src;lone.currentTime=0;lone.play().catch(()=>{});lone.onended=ended},
+ on(){const d=P();return d?d.on():started&&!lone.ended},
+ paused(){const d=P();return d?(d.paused?d.paused():false):lone.paused},
+ toggle(){const d=P();if(d){d.paused()?d.resume():d.pause()}else lone.paused?lone.play():lone.pause()},
+ time(){const d=P();return d?d.time():lone.currentTime},dur(){const d=P();return d?d.dur():lone.duration||0},
+ stop(){const d=P();if(d)d.stop(true);else lone.pause()}
+};
+function ended(){started=false;document.body.classList.remove('playing');$('pt').textContent='Play it again';$('pi').innerHTML='<path d="M7 4.5v15l12-7.5z"/>'}
+$('pb').onclick=()=>{if(!started||!rec.on()){rec.play();document.body.classList.add('on')}else rec.toggle()};
+/* the words */
+let lines=[],els=[],cur=-1;
+const track=$('track');
+if(LYR[K])fetch(LYR[K]).then(r=>r.json()).then(d=>{lines=d.lines||[];let prev='',h='';
+ lines.forEach((l,i)=>{if(prev&&l.s!==prev)h+='<div class="ln gap"></div>';prev=l.s;h+=`<div class="ln" data-i="${i}">${l.w}</div>`});
+ track.innerHTML=h;els=[...track.querySelectorAll('.ln[data-i]')];place(0)}).catch(()=>noWords());
+else noWords();
+function noWords(){$('words').innerHTML='<div class="wait">The words for this one are on their way.<br>For now, just listen.</div>';$('words').style.height='120px'}
+function place(i){const el=els[i];if(!el)return;const h=$('words').clientHeight;track.style.transform=`translateY(${h*.42-el.offsetTop-el.offsetHeight/2}px)`}
+const fmt=s=>{s=Math.max(0,s|0);return (s/60|0)+':'+String(s%60).padStart(2,'0')};
+let wasOn=false,lastKey='';
+(function loop(){const on=rec.on(),t=rec.time(),d=rec.dur();
+ if(wasOn&&!on&&started){ended()}wasOn=on;
+ const pl=on&&!rec.paused();document.body.classList.toggle('playing',pl);
+ const key=(started?1:0)+'|'+pl;if(key!==lastKey){lastKey=key;if(started&&on){$('pt').textContent=pl?'Pause':'Play';$('pi').innerHTML=pl?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4.5v15l12-7.5z"/>'}}
+ if(on&&d){$('pg').style.width=(t/d*100)+'%';$('tm').textContent=fmt(t)+' / '+fmt(d)}
+ if(lines.length&&on){let i=-1;for(let j=0;j<lines.length;j++){if(lines[j].t<=t+.15)i=j;else break}
+  if(i!==cur){cur=i;els.forEach((e,j)=>{e.classList.toggle('on',j===i);e.classList.toggle('past',j<i)});if(i>=0)place(i)}}
+ requestAnimationFrame(loop)})();
+$('back').onclick=()=>{rec.stop();try{window.parent.postMessage({room:'leave'},'*')}catch(e){}};
+}
+</script>
+</body>
+</html>
