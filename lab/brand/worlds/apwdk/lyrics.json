@@ -2,7 +2,7 @@
  "song": "apwdk",
  "src": "music/audio/apwdk.m4a",
  "dur": 320.16,
- "note": "Timed from the master with word timestamps (faster-whisper medium.en); wording from Marco's 2021 sheet, pending his check of flagged lines.",
+ "note": "Timed from the master with word timestamps (faster-whisper medium.en); wording confirmed by Marco Dec 14 2026.",
  "credits": {
   "by": "Music & Lyrics by Marco Palos · 2021",
   "pub": "BensonDeluxePublishingCo & MarcoPalosMusic (ASCAP) · 2021 ©MarcoPalosMusic"
@@ -11,7 +11,7 @@
   "title": "“A Place We Don’t Know”",
   "k": "The lyric sheet · 2021",
   "tap": "Unfold the lyric sheet",
-  "text": "Hello Stranger,\nHow you doin’?\nIs this another dream?\n\nI feel you,\nshining so,\nLike a thousand stars above.\n\n3 in the morning,\nThe birds are calling,\nAnd soon we both must go.\n\nI can feel the sunrise,\nYour lips and your eyes,\nBut your face I still don’t know.\n\nCHORUS 1\n\nAnd we may never know,\nWhere our spirits go.\n\nI close my eyes, I begin to fall,\nMy heart, it pulls me closer to...\n\nTo a place that we don’t know,\nA place, we just don’t know...\n\nVERSE 2\n\nHello Darkness,\nIt’s been a long time,\nI’ve been a thousand miles away.\n\nI cannot blame you,\nMy life’s up in flames now,\nI just stopped to rest my eyes.\n\n3 in the morning,\nI hear her crying,\nAgain she’s in my dreams.\n\nI feel her,\nSlow glow,\nBut her name I still don’t know.\n\nCHORUS 2\n\nAnd we may never know,\nWhere our spirits go.\n\nI close my eyes, I begin to fall,\nMy heart, it pulls me closer to...\n\nTo a place that we don’t know,\nA place, we just don’t know...\n\nINSTRUMENTAL\n\nCHORUS 3\n\nAnd we may never know,\nWhere our spirits go.\n\nSo, if you’re sitting in darkness,\nAnd can’t see the light,\nI’ll sit with you ’till it’s all right...\n\nIn this place that we both know\nThis place that we both know...\n\nOUTRO & VIOLA SOLO\n\nYeah-ah-ah… Yeah-ah-ah…\nYeah-ah-ah… Yeah-ah-ah…\nYeah-ah-ah… Yeah-ah-ah…\n\nHello Stranger,\nHow you doin’?\nIs this another dream?"
+  "text": "Hello Stranger,\nHow you doin’?\nIs this another dream?\n\nI feel your\nshining soul,\nLike a thousand stars above.\n\n3 in the morning,\nThe birds are calling,\nAnd soon we both must go.\n\nI can feel the sunrise,\nYour lips and your eyes,\nBut your face I still don’t know.\n\nCHORUS 1\n\nAnd we may never know,\nWhere our spirits go.\n\nI close my eyes, I begin to fall,\nMy heart, it pulls me closer to...\n\nTo a place that we don’t know,\nA place, we just don’t know...\n\nVERSE 2\n\nHello Darkness,\nIt’s been a long time,\nI’ve been a thousand miles away.\n\nI cannot blame you,\nMy life’s up in flames now,\nI just stopped to rest my eyes.\n\n3 in the morning,\nI hear her crying,\nAgain she’s in my dreams.\n\nI feel her,\nSlow glow,\nBut her name I still don’t know.\n\nCHORUS 2\n\nAnd we may never know,\nWhere our spirits go.\n\nI close my eyes, I begin to fall,\nMy heart, it pulls me closer to...\n\nTo a place that we don’t know,\nA place, we just don’t know...\n\nINSTRUMENTAL\n\nCHORUS 3\n\nAnd we may never know,\nWhere our spirits go.\n\nSo, if you’re sitting in darkness,\nAnd can’t see the light,\nI’ll sit with you ’till it’s all right...\n\nIn this place that we both know\nThis place that we both know...\n\nOUTRO & VIOLA SOLO\n\nYeah-ah-ah… Yeah-ah-ah…\nYeah-ah-ah… Yeah-ah-ah…\nYeah-ah-ah… Yeah-ah-ah…\n\nHello Stranger,\nHow you doin’?\nIs this another dream?"
  },
  "lines": [
   {
@@ -31,12 +31,12 @@
   },
   {
    "t": 12.0,
-   "w": "I feel you,",
+   "w": "I feel your",
    "s": "v1"
   },
   {
    "t": 14.6,
-   "w": "shining so,",
+   "w": "shining soul,",
    "s": "v1"
   },
   {
