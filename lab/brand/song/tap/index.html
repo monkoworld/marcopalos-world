@@ -110,7 +110,7 @@ $('tap').addEventListener('pointerdown',e=>{e.preventDefault();$('tap').setPoint
 $('tap').addEventListener('pointerup',e=>{e.preventDefault();up()});$('tap').addEventListener('pointercancel',up);
 /* Space belongs to the hold, wherever focus happens to be */
 const unfocus=()=>{const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur()};
-document.addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(unfocus,0)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id!=='send')setTimeout(unfocus,0)});
 document.querySelectorAll('select').forEach(x=>x.addEventListener('change',()=>setTimeout(unfocus,0)));
 addEventListener('keydown',e=>{
  if(e.code==='Space'){e.preventDefault();e.stopPropagation();unfocus();if(!e.repeat&&!hold)down()}else if(e.code==='Backspace'){e.preventDefault();undo()}else if(e.code==='ArrowLeft'){au.currentTime=Math.max(0,au.currentTime-3)}},true);
@@ -119,7 +119,11 @@ addEventListener('blur',up);document.addEventListener('visibilitychange',up);
 $('reset').onclick=()=>{taps={};hist=[];save();next=0;paint();toast('Taps cleared')};
 $('send').onclick=()=>{const ks=Object.keys(taps).sort((a,b)=>a-b);if(!ks.length){toast('No taps yet');return}
  const code='TAP '+K+' '+ks.map(i=>i+'='+(Array.isArray(taps[i])?taps[i].join('-'):taps[i])).join(',');const o=$('out');o.textContent=code;o.classList.add('on');
- (navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(()=>toast('Copied. Paste it to Claude')).catch(()=>toast('Select the text and copy it'))};
+ /* copy right inside the click, the old reliable way first, then the modern one */
+ let ok=false;try{const ta=document.createElement('textarea');ta.value=code;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,code.length);ok=document.execCommand('copy');ta.remove()}catch(e){}
+ if(ok){toast('Copied. Paste it to Claude');return}
+ if(navigator.clipboard)navigator.clipboard.writeText(code).then(()=>toast('Copied. Paste it to Claude')).catch(()=>{selOut();toast('Press Cmd+C to copy')});else{selOut();toast('Press Cmd+C to copy')}};
+function selOut(){const r=document.createRange();r.selectNodeContents($('out'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}
 (function tick(){$('tm').textContent=fmt(au.currentTime)+(au.duration?' / '+fmt(au.duration):'');requestAnimationFrame(tick)})();
 au.onended=()=>$('play').textContent='Play';
 }
