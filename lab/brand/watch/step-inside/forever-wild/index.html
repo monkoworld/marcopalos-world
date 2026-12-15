@@ -7,17 +7,17 @@
 <title>Forever Wild · Step inside</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../engine/step-inside.css">
+<link rel="stylesheet" href="v2/engine.css">
 </head>
 <body>
 <script>
 /* Forever Wild (music video, 2024). One property: the cabin, its rooms, the desert around it.
    The world follows the edit: every shot is tagged with its room (54 cuts). Times are video seconds. */
-const party={night:.5,tint:[150,80,45],tintA:.4,ember:.5,flash:.8,bulbs:1,stars:0};  // the cabin party: flashing lights and a string of bulbs, still the same room
+const party={night:.6,tint:[150,80,45],tintA:.4,ember:.5,sweep:.55,stars:0};
 window.SPHERE={
  video:'forever-wild.mp4', poster:'forever-wild.jpg', back:'../../',
- title:'Forever Wild', sub:'Step inside · draft 4',
- ground:'desert', walls:'stretch', firefly:[255,214,100],
+ title:'Forever Wild', sub:'Step inside',
+ ground:'desert', firefly:[255,214,100],
  base:{stars:.05},
  rooms:{
   bed:      {curtain:1,dawn:.55,tint:[240,228,212],tintA:.3,dust:.15},            // morning bedroom, linen light
@@ -35,21 +35,21 @@ window.SPHERE={
   moonsky:  {night:1,stars:1,moon:1,land:.8},                                     // drone: the moon over the mountains
   close:    {hush:.7,ember:.2,tint:[90,50,30],tintA:.3},                         // "I know we've both been here before"
   party,
-  partyfly: Object.assign({},party,{fly:1}),
-  rings:    Object.assign({},party,{rings:1,flash:1}),
-  ringsfly: Object.assign({},party,{rings:1,flash:1,fly:1}),
+  partyfly: Object.assign({},party,{fly:1,sweep:.7}),
+  rings:    Object.assign({},party,{rings:1,sweep:1}),
+  ringsfly: Object.assign({},party,{rings:1,sweep:1,fly:1}),
   extparty: {night:1,stars:.9,hush:.55,land:.8,pulse:1,moon:.7,fire:.15},         // outside while the party plays: only the windows pulse
   title:    {night:1,stars:1,fire:.8,moon:.6,hush:.3}
  },
  shots:[[0,'bed'],[5.33,'bed'],[7.87,'bed'],[10.53,'bed'],[13.07,'bed'],[15.63,'sun'],[17.87,'extnight'],[20.87,'bed'],[23.5,'outside'],[26.17,'studio'],[29.93,'living'],[31.3,'truck'],[33.97,'living'],[36.7,'sun'],[38.37,'sunrise'],[41.93,'living'],[44.47,'sun'],[46.53,'sun'],[48.43,'kitchen'],[52.33,'living'],[57.43,'outside'],[59.8,'outside'],[62.53,'sun'],[65.3,'living'],[67.83,'kitchen'],[70.23,'outside'],[72.63,'outside'],[78.07,'bath'],[83.43,'outside'],[86.1,'party'],[88.83,'close'],[94.07,'party'],[96.6,'studio'],[99.13,'party'],[104.33,'rings'],[109.67,'sun'],[112.23,'truck'],[114.43,'moonsky'],[117.53,'truck'],[120.03,'partyfly'],[123.37,'partyfly'],[125.37,'extparty'],[129.17,'partyfly'],[130.6,'extparty'],[135.53,'partyfly'],[141.13,'extparty'],[143.6,'partyfly'],[146.33,'studiofly'],[148.93,'extparty'],[151.47,'ringsfly'],[154.13,'partyfly'],[156.7,'ringsfly'],[159.27,'kitchennight'],[161.9,'extnight'],[166.4,'title']],
  cues:[
   {at:[17.9,20.8],set:{moon:[0,.45]}},                       // howling at the moon (setup)
-  {at:[129.2,132.5],set:{moon:[1.9,.8],bloom:[.5,0],flash:1}}  // Ah-oooh! the howl
+  {at:[129.2,132.5],set:{moon:[1.9,.8],bloom:[.5,0],sweep:1}}  // Ah-oooh! the howl
  ],
  end:{night:1,stars:1,fire:.7,moon:.6},
  buzz:[129.3]
 };
 </script>
-<script src="../engine/step-inside.js"></script>
+<script src="v2/engine.js"></script>
 </body>
 </html>

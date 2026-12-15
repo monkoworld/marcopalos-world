@@ -110,7 +110,7 @@ function spawn(kind){const cX=scr.x+scr.w/2,cY=scr.y+scr.h/2;
  if(kind==='dust')P.push({k:kind,x:-20,y:h*(.2+R()*.7),vx:1.5+R()*3,vy:(R()-.5)*.4,life:0,max:900,r:1+R()*2.2,ph:R()*6});
  if(kind==='fly'){ // the video's own butterflies leave the shot, from where they are in the picture
   if(!neon.length)return;const b=neon[Math.floor(R()*neon.length)],x=scr.x+b.u*scr.w,y=scr.y+b.v*scr.h;const c=b.c.map(q=>Math.min(255,Math.round(q*1.15)));
-  const hd=Math.atan2(y-cY,x-cX)+(R()-.5)*1.2;P.push({k:kind,x,y,hd,sp:.45+R()*.3,life:0,max:620+R()*380,r:6+R()*5,ph:R()*6,c,flap:1,mt:40+R()*40})}
+  const dx=x-cX,dy=y-cY,d=Math.hypot(dx,dy)||1,sp=.35+R()*.5;P.push({k:kind,x,y,vx:dx/d*sp,vy:dy/d*sp-.15,life:0,max:520+R()*360,r:6+R()*5,ph:R()*6,c})}
  if(kind==='ember')P.push({k:kind,x:w*(.15+R()*.7),y:h+5,vx:(R()-.5)*.5,vy:-(.6+R()*1.2),life:0,max:260+R()*200,r:1+R()*1.6,ph:R()*6});
  if(kind==='ring')P.push({k:kind,life:0,max:110,r0:Math.hypot(scr.w,scr.h)*.5});
  if(kind==='spirit')P.push({k:kind,x:scr.x+scr.w*(.2+R()*.6),y:scr.y+scr.h,vy:-(1+R()*1.5),life:0,max:160,r:30+R()*40})}
@@ -133,15 +133,7 @@ addEventListener('pointerdown',e=>{if(e.target.closest('button,a,.bar,video'))re
  crowd.forEach(c=>{const d=Math.hypot(c.x-e.clientX,c.y-e.clientY);if(d<w*.35)setTimeout(()=>c.glow=1,d*2.2)})});
 
 /* ---- drawing the world ---- */
-const nbuf=document.createElement('canvas'),nbx=nbuf.getContext('2d');
-function drawStretch(k,c){ // the outer edge of the picture, stretched out to the walls: its real colors and lines, nobody repeated
- const iw=v.videoWidth,ih=v.videoHeight;if(!iw)return;const s=c.width/w,X=scr.x*s,Y=scr.y*s,W=scr.w*s,H=scr.h*s,Wc=c.width,Hc=c.height,e=.045,ox=-mx*c.width*.012,oy=-my*c.height*.012;
- const d=(a,b,cw,ch,x,y,ww,hh)=>{if(ww>0&&hh>0)k.drawImage(v,a,b,cw,ch,x+ox,y+oy,ww,hh)};
- d(0,0,iw*e,ih,-20,Y,X+20,H);d(iw*(1-e),0,iw*e,ih,X+W,Y,Wc-X-W+20,H);d(0,0,iw,ih*e,X,-20,W,Y+20);d(0,ih*(1-e),iw,ih*e,X,Y+H,W,Hc-Y-H+20);
- d(0,0,iw*e,ih*e,-20,-20,X+20,Y+20);d(iw*(1-e),0,iw*e,ih*e,X+W,-20,Wc-X-W+20,Y+20);d(0,ih*(1-e),iw*e,ih*e,-20,Y+H,X+20,Hc-Y-H+20);d(iw*(1-e),ih*(1-e),iw*e,ih*e,X+W,Y+H,Wc-X-W+20,Hc-Y-H+20);
- k.drawImage(v,X+ox,Y+oy,W,H)}
-const STRETCH=C.walls==='stretch';if(STRETCH)document.body.classList.add('walls-stretch');
-function drawMirror(k,c){if(STRETCH)return drawStretch(k,c); // the picture, plus mirrored copies on every side so it keeps going past the frame
+function drawMirror(k,c){ // the picture, plus mirrored copies on every side so it keeps going past the frame
  const s=c.width/w,X=scr.x*s,Y=scr.y*s,W=scr.w*s,H=scr.h*s,ox=-mx*c.width*.03,oy=-my*c.height*.03;
  k.save();k.translate(ox,oy);const ni=Math.ceil(X/W)+1,nj=Math.ceil(Y/H)+1;
  for(let i=-ni;i<=ni;i++)for(let j=-nj;j<=nj;j++){k.save();k.translate(X+i*W+W/2,Y+j*H+H/2);k.scale(i%2?-1:1,j%2?-1:1);k.drawImage(v,-W/2,-H/2,W,H);k.restore()}
@@ -149,30 +141,7 @@ function drawMirror(k,c){if(STRETCH)return drawStretch(k,c); // the picture, plu
 function nearMask(k,c){const s=c.width/w,cX=(scr.x+scr.w/2)*s,cY=(scr.y+scr.h/2)*s,r=Math.max(scr.w,scr.h)*s*.95;
  k.save();k.globalCompositeOperation='destination-in';k.translate(cX,cY);k.scale(1,scr.h/scr.w*1.25);const g=k.createRadialGradient(0,0,r*.45,0,0,r);g.addColorStop(0,'#000');g.addColorStop(1,'rgba(0,0,0,0)');k.fillStyle=g;k.fillRect(-r*2,-r*2,r*4,r*4);k.restore()}
 const mix=(a,b,t)=>a.map((x,i)=>Math.round(x+(b[i]-x)*t));
-let paper=null,paperKey='';
-// Cut-paper desert, like Marco's high desert: lavender peaks, striped mesas, dunes, Joshua trees, scrub and rocks. Painted once (day and night) and reused.
-function makePaper(){const key=w+'x'+h;if(paperKey===key)return;paperKey=key;paper=[0,1].map(n=>{const c=document.createElement('canvas');c.width=Math.round(w*1.06);c.height=h;paintDesert(c.getContext('2d'),c.width,h,n);return c})}
-function paintDesert(k,W,H,night){let sd=5;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
- const base={far:[203,178,212],mesa:[214,120,86],band:[236,160,112],dune:[232,176,102],dune2:[214,150,82],scrub:[96,110,70],scrub2:[70,84,52],jt:[60,62,46],rock:[150,110,90]},P={};
- for(const q in base)P[q]=night?base[q].map((v,i)=>Math.round(v*.38+[20,24,60][i]*.62)):base[q];const rgb=a=>`rgb(${a})`;
- const sh=(fn,col)=>{k.save();k.shadowColor='rgba(40,20,10,.35)';k.shadowBlur=14;k.shadowOffsetY=-3;k.fillStyle=rgb(col);k.beginPath();fn();k.fill();k.restore()};
- sh(()=>{k.moveTo(0,H);let x=0;k.lineTo(0,H*.6);while(x<W){const ww=120+rn()*160,hh=H*(.07+rn()*.07);k.quadraticCurveTo(x+ww*.5,H*.6-hh,x+ww,H*.6);x+=ww}k.lineTo(W,H)},P.far);
- [[-.03,.66,.22,.12],[.18,.68,.15,.08],[.65,.665,.25,.13],[.875,.69,.18,.09]].forEach(([fx,b,fw,hh])=>{const x0=fx*W,ww=fw*W,y=H*b,top=y-H*hh,r=26;
-  const path=()=>{k.moveTo(x0,H);k.lineTo(x0+20,top+r);k.quadraticCurveTo(x0+24,top,x0+24+r,top);k.lineTo(x0+ww-24-r,top);k.quadraticCurveTo(x0+ww-24,top,x0+ww-20,top+r);k.lineTo(x0+ww,H)};
-  sh(path,P.mesa);k.save();k.beginPath();path();k.clip();k.fillStyle=rgb(P.band);k.globalAlpha=.55;
-  for(let st=0;st<3;st++){const yy=top+(y-top)*(.22+st*.24);k.beginPath();k.moveTo(x0,yy);for(let xx=x0;xx<=x0+ww;xx+=20)k.lineTo(xx,yy+Math.sin(xx/37+st)*3);k.lineTo(x0+ww,yy+9);for(let xx=x0+ww;xx>=x0;xx-=20)k.lineTo(xx,yy+9+Math.sin(xx/29+st)*2);k.closePath();k.fill()}k.restore()});
- sh(()=>{k.moveTo(0,H);k.lineTo(0,H*.76);k.bezierCurveTo(W*.2,H*.70,W*.35,H*.80,W*.55,H*.75);k.bezierCurveTo(W*.75,H*.70,W*.9,H*.78,W,H*.74);k.lineTo(W,H)},P.dune);
- const jt=(x,y,s)=>{k.save();k.translate(x,y);k.scale(s,s);k.strokeStyle=rgb(P.jt);k.fillStyle=rgb(P.jt);k.lineCap='round';k.shadowColor='rgba(40,20,10,.3)';k.shadowBlur=8;
-  const br=(x0,y0,a,len,d)=>{const x1=x0+Math.cos(a)*len,y1=y0+Math.sin(a)*len;k.beginPath();k.moveTo(x0,y0);k.quadraticCurveTo(x0+Math.cos(a+.3)*len*.5,y0+Math.sin(a+.3)*len*.5,x1,y1);k.lineWidth=9-d*2;k.stroke();
-   if(d<2){br(x1,y1,a-.55,len*.7,d+1);br(x1,y1,a+.5,len*.65,d+1)}else for(let i=0;i<9;i++){const aa=-Math.PI/2+(i-4)*.32;k.beginPath();k.ellipse(x1+Math.cos(aa)*7,y1+Math.sin(aa)*7,2.4,8,aa+Math.PI/2,0,7);k.fill()}};
-  br(0,0,-Math.PI/2,70,0);k.restore()};
- const sc=Math.min(1.2,H/860);[[.083,.775,1],[.285,.79,.8],[.757,.765,1.1],[.924,.78,.85]].forEach(([fx,b,s])=>jt(fx*W,H*b,s*sc));
- sh(()=>{k.moveTo(0,H);k.lineTo(0,H*.86);k.bezierCurveTo(W*.25,H*.82,W*.45,H*.9,W*.7,H*.85);k.bezierCurveTo(W*.85,H*.82,W*.95,H*.87,W,H*.86);k.lineTo(W,H)},P.dune2);
- for(let i=0;i<14;i++){const x=rn()*W,y=H*(.88+rn()*.1),r=(14+rn()*22)*sc;sh(()=>{k.arc(x,y,r,Math.PI,0);k.arc(x+r*.9,y,r*.7,Math.PI,0);k.arc(x-r*.8,y,r*.6,Math.PI,0)},i%2?P.scrub:P.scrub2)}
- for(let i=0;i<6;i++){const x=rn()*W,y=H*(.93+rn()*.05),r=(10+rn()*14)*sc;sh(()=>{k.ellipse(x,y,r*1.4,r,0,Math.PI,0)},P.rock)}}
-function drawLand(t,ts){const k=cx.land;k.clearRect(0,0,w,h);if(cur.land<.01)return;
- if(C.ground==='desert'){makePaper();const ox=-w*.03-mx*14;k.globalAlpha=cur.land*(1-cur.night);if(k.globalAlpha>.01)k.drawImage(paper[0],ox,0);k.globalAlpha=cur.land*cur.night;if(k.globalAlpha>.01)k.drawImage(paper[1],ox,0);k.globalAlpha=1;return}
- if(!layers.length)return;
+function drawLand(t,ts){const k=cx.land;k.clearRect(0,0,w,h);if(cur.land<.01||!layers.length)return;
  if(ts-layerT>250){layerT=ts;paintLand()}k.globalAlpha=cur.land;
  layers.forEach((L,i)=>{const par=-mx*(8+i*16),sway=i===4?Math.sin(ts/1100)*cur.wind*.04:0;
   if(sway){k.save();k.transform(1,0,sway,1,-sway*h,0);k.drawImage(L.cv,-w*.1+par,0);k.restore()}else k.drawImage(L.cv,-w*.1+par,0)});
@@ -226,8 +195,8 @@ function frame(ts){const raw=ts-last;const dt=Math.min(50,raw||16)/16.7;last=ts;
  // walls
  if(v.readyState>=2){
   const W0=cv.world,N=cv.near,S=cv.spill;
-  fc++;if(!LOW||fc%2===0){cx.world.globalAlpha=STRETCH?.25:.5;drawMirror(cx.world,W0);cx.world.globalAlpha=1}
-  if(!LOW||fc%2===1){if(STRETCH){if(nbuf.width!==N.width){nbuf.width=N.width;nbuf.height=N.height}nbx.globalAlpha=.35;drawMirror(nbx,nbuf);nbx.globalAlpha=1;cx.near.clearRect(0,0,N.width,N.height);cx.near.drawImage(nbuf,0,0);nearMask(cx.near,N)}else{cx.near.clearRect(0,0,N.width,N.height);drawMirror(cx.near,N);nearMask(cx.near,N)}}
+  fc++;if(!LOW||fc%2===0){cx.world.globalAlpha=.5;drawMirror(cx.world,W0);cx.world.globalAlpha=1}
+  if(!LOW||fc%2===1){cx.near.clearRect(0,0,N.width,N.height);drawMirror(cx.near,N);nearMask(cx.near,N)}
   cx.spill.clearRect(0,0,S.width,S.height);const s=S.width/w,k2=1.6+lvl*.5,sw=scr.w*s*k2,sh=scr.h*s*k2;cx.spill.drawImage(v,(S.width-sw)/2,(S.height-sh)/2,sw,sh)}
  drawLand(t,ts);
  // particles
@@ -257,12 +226,9 @@ function frame(ts){const raw=ts-last;const dt=Math.min(50,raw||16)/16.7;last=ts;
    ov.moveTo(cX+Math.cos(p.a)*R0,cY+Math.sin(p.a)*R0);p.seg.forEach(s=>ov.lineTo(s.x,s.y));ov.stroke();ov.shadowBlur=0}
   else if(p.k==='snow'||p.k==='dust'){const wind=1+lvl*2+cur.wind*2.5;p.x+=(p.vx*wind+Math.sin(p.life/50+p.ph)*.4)*dt;p.y+=(p.vy+Math.cos(p.life/70+p.ph)*.15)*dt;const r=p.r*(p.k==='snow'?3:4),al=p.k==='snow'?.85:.5*a;
    ov.globalAlpha=Math.min(1,al);ov.drawImage(p.k==='snow'?SPR.flake:SPR.mote,p.x-r,p.y-r,r*2,r*2);ov.globalAlpha=1;if(p.y>h+20)p.life=p.max+1}
-  else if(p.k==='fly'){ // flutter in short bursts, then coast; drift in slow curves and rise a little with the air
-   p.mt-=dt;if(p.mt<=0){p.flap=p.flap?0:1;p.mt=p.flap?35+R()*45:25+R()*40}
-   p.hd+=Math.sin(p.life/70+p.ph)*.011*dt;p.hd+=(-Math.PI/2-p.hd)*.0015*dt;
-   const spd=p.sp*(p.flap?1.15:.75);p.x+=Math.cos(p.hd)*spd*dt;p.y+=Math.sin(p.hd)*spd*dt+(p.flap?Math.sin(p.life/2.4)*.35:.05)*dt;
-   const flap=p.flap?.2+.8*Math.abs(Math.sin(p.life/2.4+p.ph)):.85+.1*Math.sin(p.life/20),al=Math.min(1,a*(.8+beat*.4)),[r,g,b]=p.c;
-   ov.save();ov.translate(p.x,p.y);ov.rotate(p.hd+Math.PI/2);ov.globalAlpha=al*.45;const gr=ov.createRadialGradient(0,0,0,0,0,p.r*2.2);gr.addColorStop(0,`rgba(${r},${g},${b},.8)`);gr.addColorStop(1,`rgba(${r},${g},${b},0)`);ov.fillStyle=gr;ov.fillRect(-p.r*2.2,-p.r*2.2,p.r*4.4,p.r*4.4);ov.globalAlpha=al;ov.fillStyle=`rgba(${r},${g},${b},.9)`;
+  else if(p.k==='fly'){p.x+=(p.vx+Math.sin(p.life/22+p.ph)*.9)*dt;p.y+=(p.vy+Math.cos(p.life/17+p.ph)*.7)*dt;
+   const flap=.25+.75*Math.abs(Math.sin(p.life/2.6+p.ph)),al=Math.min(1,a*(.75+beat*.5)),[r,g,b]=p.c,ang=Math.atan2(p.vy,p.vx)+Math.PI/2;
+   ov.save();ov.translate(p.x,p.y);ov.rotate(ang*.3);ov.globalAlpha=al*.5;const gr=ov.createRadialGradient(0,0,0,0,0,p.r*2.2);gr.addColorStop(0,`rgba(${r},${g},${b},.8)`);gr.addColorStop(1,`rgba(${r},${g},${b},0)`);ov.fillStyle=gr;ov.fillRect(-p.r*2.2,-p.r*2.2,p.r*4.4,p.r*4.4);ov.globalAlpha=al;ov.fillStyle=`rgba(${r},${g},${b},.9)`;
    [-1,1].forEach(sd=>{ov.beginPath();ov.ellipse(sd*p.r*.55*flap,-p.r*.2,p.r*.6*flap,p.r*.75,sd*.5,0,7);ov.fill();ov.beginPath();ov.ellipse(sd*p.r*.4*flap,p.r*.45,p.r*.38*flap,p.r*.45,-sd*.4,0,7);ov.fill()});
    ov.fillStyle='rgba(255,255,255,.9)';ov.fillRect(-.8,-p.r*.6,1.6,p.r*1.2);ov.restore()}
   else if(p.k==='ember'){p.x+=(p.vx+Math.sin(p.life/20+p.ph)*.3)*dt;p.y+=p.vy*dt;const r=p.r*5;ov.globalAlpha=Math.min(1,a*.9);ov.drawImage(SPR.ember,p.x-r,p.y-r,r*2,r*2);ov.globalAlpha=1}

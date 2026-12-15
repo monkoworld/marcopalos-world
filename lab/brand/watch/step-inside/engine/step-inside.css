@@ -48,7 +48,3 @@ body.pre .lights{opacity:.8}
 @media (max-width:560px){.top a,.top button,.who{padding:0 11px;letter-spacing:.14em;font-size:10px}}
 
 #tint{position:fixed;inset:0;pointer-events:none;opacity:0;mix-blend-mode:soft-light;transition:background .35s}
-
-/* stretched-edge walls: more detail than the mirrored walls, still soft */
-body.walls-stretch #world{filter:blur(22px) saturate(1.15)}
-body.walls-stretch #near{filter:blur(2.5px) saturate(1.05) brightness(.85)}
