@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Slow Down · Step inside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../engine/step-inside.css">
+</head>
+<body>
+<script>
+/* Slow Down (kinetic typography over Adirondack drone footage, final edit Sep 24 2022).
+   One place: the edge of an Adirondack lake, standing still while the seasons change around you.
+   The walls are real stills from the film (lyrics painted out): summer range, fall foliage, Whiteface in snow, dusk lake, sunrise, fog valley, forest path.
+   Every shot is tagged with its season (79 shots). The 4/4 "slow down" sections make everything floating in the room hang in the air.
+   Times are video seconds (the video runs 1:1 with the song; vocals start at 20.8). */
+window.SPHERE={
+ video:'../../films/slow-down.mp4', poster:'../../films/slow-down.jpg', back:'../../',
+ title:'Slow Down', sub:'Step inside',
+ firefly:[255,224,170],
+ plates:{
+  summer: {base:'summer-base.jpg', lights:'summer-lights.jpg', sky:'summer-sky.png', u:.5,at:.5,y:.62,zoom:1.25},
+  fall:   {base:'fall-base.jpg',   lights:'fall-lights.jpg',   u:.5,at:.5,y:.45,zoom:1.25},
+  winter: {base:'winter-base.jpg', lights:'winter-lights.jpg', u:.5,at:.5,y:.4, zoom:1.25},
+  dusk:   {base:'dusk-base.jpg',   lights:'dusk-lights.jpg',   u:.5,at:.5,y:.45,zoom:1.25},
+  sunrise:{base:'sunrise-base.jpg',lights:'sunrise-lights.jpg',u:.5,at:.5,y:.45,zoom:1.25},
+  fog:    {base:'fog-base.jpg',    lights:'fog-lights.jpg',    u:.5,at:.5,y:.45,zoom:1.25},
+  forest: {base:'forest-base.jpg', lights:'forest-lights.jpg', u:.5,at:.5,y:.5, zoom:1.25}
+ },
+ base:{stars:0,city:1,lit:0},
+ rooms:{
+  summer: {plate:'summer',dust:.22,tint:[170,205,225],tintA:.08},
+  fall:   {plate:'fall',dust:.15,tint:[230,150,90],tintA:.12},
+  winter: {plate:'winter',snow:.55,tint:[200,220,245],tintA:.12},
+  dusk:   {plate:'dusk',lit:.7,tint:[255,170,110],tintA:.12},
+  sunrise:{plate:'sunrise',lit:1,tint:[255,170,100],tintA:.16},
+  fog:    {plate:'fog',fog:.85,hush:.2,tint:[200,210,220],tintA:.12},
+  forest: {plate:'forest',dust:.12,tint:[120,170,110],tintA:.12},
+  marco:  {plate:'forest',tint:[120,170,110],tintA:.1},             // he walks into frame: nothing floats over the picture
+  dark:   {plate:'dusk',hush:.6},                                    // "MARCO PALOS" over black water
+  title:  {plate:'summer',dust:.1,tint:[150,200,150],tintA:.08},     // the waterfall title card
+  fade:   {plate:'summer',hush:.7},
+  snowcred:{plate:'winter',snow:.35,hush:.2},                         // written by: Marco lying in the snow
+  white:  {plate:'winter',city:.35,tint:[246,243,237],tintA:.8}       // credits on white: the room fades into the white world
+ },
+ shots:[[0,'summer'],[1.7,'summer'],[3.3,'summer'],[4.9,'summer'],[6.5,'summer'],[8.07,'winter'],[9.67,'winter'],[11.23,'fog'],[12.83,'dark'],[14.4,'dark'],
+  [17.63,'summer'],[20.83,'summer'],[27.17,'dusk'],[30.3,'fog'],[33.53,'fall'],[36.63,'forest'],[39.83,'sunrise'],[43.1,'sunrise'],[46.27,'summer'],[51.73,'summer'],
+  [55.8,'dusk'],[59,'summer'],[62.2,'forest'],[65.4,'summer'],[71.37,'summer'],[78.17,'summer'],
+  [84.53,'winter'],[87.7,'fall'],[90.9,'summer'],[97.17,'fall'],[100.37,'winter'],[103.6,'dusk'],[106.1,'fall'],   // stand still, watch all the seasons
+  [110.03,'winter'],[116.4,'winter'],[117.9,'winter'],[119.6,'winter'],[122.73,'winter'],[129.03,'winter'],[130.5,'winter'],[132.3,'winter'],
+  [141.5,'summer'],[145.1,'dusk'],[148,'summer'],[149.77,'winter'],[153.07,'summer'],[155.93,'fall'],[162.53,'winter'],
+  [168.17,'fog'],[172.13,'fog'],[175.03,'forest'],[181.67,'forest'],[191.17,'marco'],[194.47,'sunrise'],
+  [200.83,'summer'],[204,'winter'],[206.47,'winter'],[208.8,'summer'],[213.5,'summer'],[216.73,'winter'],[219.63,'summer'],
+  [223.1,'dusk'],[226.27,'summer'],[227.9,'forest'],[229.5,'fog'],[231.1,'fall'],[232.7,'summer'],[234.3,'summer'],[235.87,'sunrise'],[239,'summer'],
+  [245.4,'fall'],[248.6,'winter'],[251.8,'title'],[277,'snowcred'],[290.7,'white']],
+ cues:[
+  {at:[20.8,46.2],set:{slow:1}},        // Slooow down... what's your hurry... breathe it in... let it go / you've got more than you've been seeing (4/4)
+  {at:[71.3,84.5],set:{pulse:.45}},      // first big chorus
+  {at:[120,168],set:{pulse:.45}},        // 6/8
+  {at:[168,194.4],set:{slow:.85}},       // so just breathe / back on the path, slowed all the way down
+  {at:[200.8,251.8],set:{pulse:.45}},    // final choruses, 6/8
+  {at:[251.8,277],set:{slow:.6}}         // SLOW DOWN / MARCO PALOS
+ ],
+ end:{plate:'winter',city:.35,tint:[246,243,237],tintA:.8},
+ buzz:[71.4,196,252]                    // first chorus, feel its glow, the title
+};
+</script>
+<script src="../engine/step-inside.js"></script>
+</body>
+</html>

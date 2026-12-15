@@ -3,6 +3,7 @@
    Film keys: ground ('hills' or 'desert'); city {base,lights,sky, u,at,y,zoom}: a real city photo on the walls (base = dark city, lights = its lights only, sky = alpha mask above the skyline); rooms {name:{effect values}}; shots [[startSeconds,'room'],...] so the world follows the edit cut by cut.
    Room keys: tint [r,g,b] + tintA, curtain shafts ember pendant monitor wave glint rings pulse.
    Effect keys: fire stars streak orb flood bloom dark spirit land melt snow dust fly moon sun dawn hush night wind sweep label.
+   Plates: film key plates {name:{base,lights,sky,u,at,y,zoom}} for several real photos (seasons); room key plate:'name' crossfades the walls. fog (banks drifting low on the walls), slow (floating things hang in the air, for slow-down moments).
    City keys (need film key city): city (how much of the wall is the city), dusk (sunset sky behind the towers), lit (how many of its lights are on). Also panes (window light thrown on the wall), bokeh (soft city lights drifting on the walls).
    Cue values: number, or [from,to] ramped over the cue window, or [from,to,rampStart,rampEnd,curve] (curve: power or "s" for smooth). */
 {
@@ -55,24 +56,44 @@ function paintLand(){const sky=edge.t,low=edge.b,desert=C.ground==='desert',nigh
   k.lineTo(L.W+20,P[P.length-1][1]);k.lineTo(L.W+20,h);k.closePath();
   const g=k.createLinearGradient(0,L.base-h*.15,0,h);g.addColorStop(0,`rgb(${top})`);g.addColorStop(1,`rgb(${bot})`);
   k.shadowColor='rgba(0,0,0,.35)';k.shadowBlur=22;k.shadowOffsetY=-6;k.fillStyle=g;k.fill()})}
-/* ---- the city: a real photo of the place on the walls, its lights coming on one by one ---- */
-const CY=C.city?{base:new Image(),lights:new Image(),sky:new Image(),u:C.city.u??.5,at:C.city.at??.5,y:C.city.y??.3,zoom:C.city.zoom||1.3,key:''}:null;
+/* ---- the city / the place: real photos of the place on the walls ----
+   Film key city {base,lights,sky,u,at,y,zoom} is one plate. Film key plates {name:{same keys}} holds several (seasons, times of day);
+   room or cue key plate:'name' crossfades the walls to that plate. The first plate listed is where the film starts. */
+const PLS=C.plates||(C.city?{_:C.city}:null),PL={};let cityKey='';
+if(PLS)for(const n in PLS){const q=PLS[n],o={base:new Image(),lights:new Image(),sky:new Image(),u:q.u??.5,at:q.at??.5,y:q.y??.3,zoom:q.zoom||1.3};
+ o.base.src=q.base;if(q.lights)o.lights.src=q.lights;if(q.sky)o.sky.src=q.sky;[o.base,o.lights,o.sky].forEach(im=>im.onload=()=>cityKey='');PL[n]=o}
+const CY=PLS?1:null;let plNow=PLS?Object.keys(PL)[0]:null,plFrom=null,xf=1,xfT=0;
 const cityCv=document.getElementById('city'),cityK=cityCv.getContext('2d'),skyTmp=document.createElement('canvas'),skyK=skyTmp.getContext('2d');
-if(CY){CY.base.src=C.city.base;CY.lights.src=C.city.lights;if(C.city.sky)CY.sky.src=C.city.sky;[CY.base,CY.lights,CY.sky].forEach(im=>im.onload=()=>CY.key='')}
-function sizeCity(){if(!CY)return;cityCv.width=skyTmp.width=Math.round(w/2);cityCv.height=skyTmp.height=Math.round(h/2);CY.key=''}
-function drawCity(){if(!CY||!CY.base.complete||!CY.base.naturalWidth){cityCv.style.opacity=0;return}
+function sizeCity(){if(!CY)return;cityCv.width=skyTmp.width=Math.round(w/2);cityCv.height=skyTmp.height=Math.round(h/2);cityKey=''}
+const ok=im=>im.complete&&im.naturalWidth;
+function paintPlate(o,alpha){const W=cityCv.width,H=cityCv.height,iw=o.base.naturalWidth,ih=o.base.naturalHeight,sc=Math.max(W*o.zoom/iw,H*1.08/ih),pw=iw*sc,ph=ih*sc;
+ const ox=Math.min(0,Math.max(W-pw,W*o.at-o.u*pw)),oy=Math.min(0,Math.max(H-ph,H*o.y-o.y*ph)),k=cityK;
+ k.globalCompositeOperation='source-over';k.globalAlpha=alpha;k.drawImage(o.base,ox,oy,pw,ph);
+ if(cur.dusk>.01&&ok(o.sky)){ // sunset behind the real skyline: only where the photo is sky
+  skyK.globalCompositeOperation='source-over';skyK.clearRect(0,0,W,H);const g=skyK.createLinearGradient(0,oy,0,oy+ph*.34);
+  g.addColorStop(0,'rgb(84,92,150)');g.addColorStop(.55,'rgb(205,128,124)');g.addColorStop(1,'rgb(248,170,112)');skyK.fillStyle=g;skyK.fillRect(0,0,W,H);
+  skyK.globalCompositeOperation='destination-in';skyK.drawImage(o.sky,ox,oy,pw,ph);k.globalAlpha=cur.dusk*alpha;k.drawImage(skyTmp,0,0)}
+ if(ok(o.lights)){k.globalCompositeOperation='lighter';k.globalAlpha=Math.min(1,cur.lit*1.15)*alpha;k.drawImage(o.lights,ox,oy,pw,ph)}
+ k.globalCompositeOperation='source-over';k.globalAlpha=1}
+function drawCity(){if(!CY){cityCv.style.opacity=0;return}
+ const nowT=performance.now();
+ if(cur.plate&&PL[cur.plate]&&cur.plate!==plNow){plFrom=xf<.5?plFrom:plNow;plNow=cur.plate;xf=0;xfT=nowT}
+ if(xf<1)xf=Math.min(1,(nowT-xfT)/1100); // about a second between seasons, in real time even on a slow phone
+ const A=PL[plNow];if(!ok(A.base)){cityCv.style.opacity=0;return}
  cityCv.style.opacity=(cur.city*(1-.45*cur.hush)).toFixed(3);
  cityCv.style.transform=`scale(1.06) translate(${(-mx*14).toFixed(1)}px,${(-my*10).toFixed(1)}px)`;
  if(cur.city<.01)return;
- const key=[Math.round(cur.dusk*40),Math.round(cur.lit*50),cityCv.width,cityCv.height].join();if(key===CY.key)return;CY.key=key;
- const W=cityCv.width,H=cityCv.height,iw=CY.base.naturalWidth,ih=CY.base.naturalHeight,sc=Math.max(W*CY.zoom/iw,H*1.08/ih),pw=iw*sc,ph=ih*sc;
- const ox=Math.min(0,Math.max(W-pw,W*CY.at-CY.u*pw)),oy=Math.min(0,Math.max(H-ph,H*CY.y-CY.y*ph)),k=cityK;
- k.globalCompositeOperation='source-over';k.globalAlpha=1;k.clearRect(0,0,W,H);k.drawImage(CY.base,ox,oy,pw,ph);
- if(cur.dusk>.01&&CY.sky.naturalWidth){ // sunset behind the real towers: only where the photo is sky
-  skyK.globalCompositeOperation='source-over';skyK.clearRect(0,0,W,H);const g=skyK.createLinearGradient(0,oy,0,oy+ph*.34);
-  g.addColorStop(0,'rgb(84,92,150)');g.addColorStop(.55,'rgb(205,128,124)');g.addColorStop(1,'rgb(248,170,112)');skyK.fillStyle=g;skyK.fillRect(0,0,W,H);
-  skyK.globalCompositeOperation='destination-in';skyK.drawImage(CY.sky,ox,oy,pw,ph);k.globalAlpha=cur.dusk;k.drawImage(skyTmp,0,0)}
- k.globalCompositeOperation='lighter';k.globalAlpha=Math.min(1,cur.lit*1.15);k.drawImage(CY.lights,ox,oy,pw,ph);k.globalCompositeOperation='source-over';k.globalAlpha=1}
+ const key=[Math.round(cur.dusk*40),Math.round(cur.lit*50),cityCv.width,cityCv.height,plNow,plFrom,Math.round(xf*40)].join();if(key===cityKey)return;cityKey=key;
+ cityK.clearRect(0,0,cityCv.width,cityCv.height);
+ const B=plFrom&&PL[plFrom];if(B&&xf<1&&ok(B.base)){paintPlate(B,1);paintPlate(A,ease(xf))}else paintPlate(A,1)}
+// fog: soft banks drifting low across the walls (cheap: one small canvas scaled up, never over the picture's middle)
+const fogCv=document.createElement('canvas');fogCv.width=256;fogCv.height=64;
+{const k=fogCv.getContext('2d');let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=0;i<26;i++){const x=r()*256,y=20+r()*34,rx=24+r()*46,ry=8+r()*12;
+  [x-256,x,x+256].forEach(xx=>{const g=k.createRadialGradient(xx,y,0,xx,y,rx);g.addColorStop(0,'rgba(238,242,246,.5)');g.addColorStop(1,'rgba(238,242,246,0)');k.save();k.translate(xx,y);k.scale(1,ry/rx);k.translate(-xx,-y);k.fillStyle=g;k.fillRect(xx-rx,y-rx,rx*2,rx*2);k.restore()})}}
+function drawFog(fx,ts){if(cur.fog<.01)return;
+ [[.42,.0000095,1.1,.75],[.6,.000016,1.5,1]].forEach(([y0,sp,sc,al])=>{const fw=w*sc,fh=h*.5*sc,off=((ts*sp*(1-.7*cur.slow))%1)*fw;
+  fx.globalAlpha=cur.fog*al;for(let x=-off;x<w;x+=fw)fx.drawImage(fogCv,x,h*y0,fw+1,fh)});fx.globalAlpha=1}
 // window light from tall factory windows, thrown across the wall
 const paneCv=document.createElement('canvas');let paneW=0;
 function paintPanes(){paneW=w;paneCv.width=w;paneCv.height=h;const k=paneCv.getContext('2d');k.translate(w*.02,h*.1);k.transform(1,.12,-.35,1,0,0);
@@ -90,7 +111,7 @@ function drawBokeh(fx,ts){if(cur.bokeh<.01)return;
 
 /* ---- the cue track (video seconds) ---- */
 const between=(t,a,b)=>t>=a&&t<b, ramp=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))), ease=x=>x*x*(3-2*x);
-const BASE=Object.assign({fire:0,stars:.15,streak:0,flood:0,orb:0,bloom:0,dark:0,spirit:0,land:0,melt:0,snow:0,dust:0,fly:0,moon:0,sun:0,dawn:0,hush:0,night:0,wind:0,sweep:0,city:0,dusk:0,lit:0,panes:0,bokeh:0,flash:0,bulbs:0,curtain:0,shafts:0,ember:0,pendant:0,monitor:0,wave:0,glint:0,rings:0,pulse:0,tintA:0,tint:[0,0,0],label:''},C.base||{});
+const BASE=Object.assign({fire:0,stars:.15,streak:0,flood:0,orb:0,bloom:0,dark:0,spirit:0,land:0,melt:0,snow:0,dust:0,fly:0,moon:0,sun:0,dawn:0,hush:0,night:0,wind:0,sweep:0,city:0,dusk:0,lit:0,fog:0,slow:0,plate:'',panes:0,bokeh:0,flash:0,bulbs:0,curtain:0,shafts:0,ember:0,pendant:0,monitor:0,wave:0,glint:0,rings:0,pulse:0,tintA:0,tint:[0,0,0],label:''},C.base||{});
 function val(x,t,a,b){if(!Array.isArray(x))return x;const[v0,v1,ra=a,rb=b,k=1]=x;let p=ramp(t,ra,rb);p=k==='s'?ease(p):Math.pow(p,k);return v0+(v1-v0)*p}
 const SHOTS=(C.shots||[]).slice().sort((a,b)=>a[0]-b[0]);
 function roomAt(t){let r=null;for(const sh of SHOTS){if(sh[0]<=t)r=sh[1];else break}return r}
@@ -249,7 +270,8 @@ function frame(ts){const raw=ts-last;const dt=Math.min(50,raw||16)/16.7;last=ts;
  const cX=scr.x+scr.w/2,cY=scr.y+scr.h/2;
  drawLights(ts,cX,cY);
  if(cur.panes>.01){if(paneW!==w)paintPanes();fx.globalAlpha=cur.panes;fx.drawImage(paneCv,0,0);fx.globalAlpha=1}
- drawBokeh(fx,ts);
+ drawBokeh(fx,ts);drawFog(fx,ts);
+ const dtS=dt*(1-.75*cur.slow);{const dt=dtS; // slow: everything floating in the room hangs in the air
  for(let i=P.length-1;i>=0;i--){const p=P[i];p.life+=dt;const a=Math.sin(Math.PI*Math.min(1,p.life/p.max));
   if(p.k==='fire'){p.x+=p.vx*dt+Math.sin((p.life+p.ph*60)/40)*.3;p.y+=p.vy*dt+Math.cos((p.life+p.ph*50)/55)*.2;const tw=(.55+.45*Math.sin(p.life/9+p.ph))*a,r=p.r*9;
    ov.globalAlpha=Math.min(1,tw);ov.drawImage(SPR.fire,p.x-r,p.y-r,r*2,r*2);ov.globalAlpha=1}
@@ -260,7 +282,9 @@ function frame(ts){const raw=ts-last;const dt=Math.min(50,raw||16)/16.7;last=ts;
     const ang=p.a+(R()-.5)*1.1;p.seg.push({x:prev.x+Math.cos(ang)*14*p.sp,y:prev.y+Math.sin(ang)*14*p.sp})}
    ov.strokeStyle=`rgba(170,225,255,${.8*a})`;ov.lineWidth=1.3;ov.shadowColor='rgba(120,200,255,.9)';ov.shadowBlur=12;ov.beginPath();
    ov.moveTo(cX+Math.cos(p.a)*R0,cY+Math.sin(p.a)*R0);p.seg.forEach(s=>ov.lineTo(s.x,s.y));ov.stroke();ov.shadowBlur=0}
-  else if(p.k==='snow'||p.k==='dust'){const wind=1+lvl*2+cur.wind*2.5;p.x+=(p.vx*wind+Math.sin(p.life/50+p.ph)*.4)*dt;p.y+=(p.vy+Math.cos(p.life/70+p.ph)*.15)*dt;const r=p.r*(p.k==='snow'?3:4),al=p.k==='snow'?.85:.5*a;
+  else if(p.k==='snow'||p.k==='dust'){const wind=1+lvl*2+cur.wind*2.5;p.x+=(p.vx*wind+Math.sin(p.life/50+p.ph)*.4)*dt;p.y+=(p.vy+Math.cos(p.life/70+p.ph)*.15)*dt;const r=p.r*(p.k==='snow'?3:4);let al=p.k==='snow'?.85:.5*a;
+   if(p.k==='snow'){if(cur.snow<.05)p.fade=(p.fade??1)-.03*dt;al*=Math.max(0,p.fade??1);if(p.fade<=0)p.life=p.max+1; // the snow stops with the winter shots
+    if(p.x>scr.x&&p.x<scr.x+scr.w&&p.y>scr.y&&p.y<scr.y+scr.h)al=0} // and falls behind the picture, never over it
    ov.globalAlpha=Math.min(1,al);ov.drawImage(p.k==='snow'?SPR.flake:SPR.mote,p.x-r,p.y-r,r*2,r*2);ov.globalAlpha=1;if(p.y>h+20)p.life=p.max+1}
   else if(p.k==='fly'){p.x+=(p.vx+Math.sin(p.life/22+p.ph)*.9)*dt;p.y+=(p.vy+Math.cos(p.life/17+p.ph)*.7)*dt;
    const flap=.25+.75*Math.abs(Math.sin(p.life/2.6+p.ph)),al=Math.min(1,a*(.75+beat*.5)),[r,g,b]=p.c,ang=Math.atan2(p.vy,p.vx)+Math.PI/2;
@@ -270,7 +294,7 @@ function frame(ts){const raw=ts-last;const dt=Math.min(50,raw||16)/16.7;last=ts;
   else if(p.k==='ember'){p.x+=(p.vx+Math.sin(p.life/20+p.ph)*.3)*dt;p.y+=p.vy*dt;const r=p.r*5;ov.globalAlpha=Math.min(1,a*.9);ov.drawImage(SPR.ember,p.x-r,p.y-r,r*2,r*2);ov.globalAlpha=1}
   else if(p.k==='ring'){const q=p.life/p.max,r=p.r0*(1+q*1.6);ov.strokeStyle=`rgba(255,220,140,${.5*(1-q)*cur.rings})`;ov.lineWidth=9*(1-q)+3;ov.globalAlpha=.3;ov.beginPath();ov.ellipse(cX,cY,r,r*.62,0,0,7);ov.stroke();ov.globalAlpha=1;ov.lineWidth=2*(1-q)+1;ov.stroke()}
   else if(p.k==='spirit'){p.y+=p.vy*dt;const g=ov.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);g.addColorStop(0,`rgba(255,255,255,${.3*a})`);g.addColorStop(1,'rgba(255,255,255,0)');ov.fillStyle=g;ov.beginPath();ov.ellipse(p.x,p.y,p.r*.6,p.r,0,0,7);ov.fill()}
-  if(p.life>p.max||p.x<-200||p.x>w+200||p.y<-200||p.y>h+200)P.splice(i,1)}
+  if(p.life>p.max||p.x<-200||p.x>w+200||p.y<-200||p.y>h+200)P.splice(i,1)}}
  // the orb: behind the screen, and a halo that crosses the frame edge
  if(cur.orb>.01){const pulse=1+.05*Math.sin(ts/180)+.08*beat,r=Math.max(scr.w,scr.h)*(.45+.25*cur.orb)*pulse;
   let g=fx.createRadialGradient(cX,cY,r*.2,cX,cY,r);g.addColorStop(0,`rgba(200,240,255,${.55*cur.orb})`);g.addColorStop(.5,`rgba(90,160,255,${.25*cur.orb})`);g.addColorStop(1,'rgba(60,80,200,0)');fx.fillStyle=g;fx.fillRect(0,0,w,h);
