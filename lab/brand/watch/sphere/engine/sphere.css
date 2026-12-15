@@ -4,11 +4,11 @@
 html,body{height:100%;background:var(--bg);color:var(--ink);font:400 15px/1.4 Jost,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased;touch-action:manipulation}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 /* far: the film's colors on the walls */
-#world{filter:blur(42px) saturate(1.3) brightness(.6)}
+#world{}
 /* near: the picture itself continued past the frame (mirrored), sharp at the edge, melting outward */
-#near{filter:blur(7px) saturate(1.15) brightness(.72)}
+#near{}
 #land{}
-#spill{filter:blur(22px) saturate(1.4);opacity:.8;mix-blend-mode:screen}
+#spill{opacity:.8;mix-blend-mode:screen}
 #fx,#over{mix-blend-mode:screen}
 #flood{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(70% 70% at 50% 50%,rgba(255,60,200,.55),rgba(150,40,220,.35) 55%,rgba(40,10,80,.2));mix-blend-mode:screen;transition:opacity .9s}
 #bloom{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(55% 55% at 50% 50%,#fff,rgba(190,250,255,.85) 40%,rgba(120,220,255,.25) 75%,rgba(120,220,255,0));mix-blend-mode:screen}
@@ -26,7 +26,7 @@ video{width:100%;height:100%;display:block;object-fit:cover;background:#000}
 .ui{position:fixed;inset:0;pointer-events:none;transition:opacity .6s}
 body.playing.idle .ui{opacity:0}
 .top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(14px + env(safe-area-inset-top,0px)) 16px 0}
-.top a,.top button,.who{height:36px;padding:0 15px;border:0;border-radius:18px;background:rgba(10,14,24,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);font:500 11px/36px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.12);pointer-events:auto;white-space:nowrap}
+.top a,.top button,.who{height:36px;padding:0 15px;border:0;border-radius:18px;background:rgba(10,14,24,.72);color:var(--ink);font:500 11px/36px Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 0 0 1px rgba(255,255,255,.12);pointer-events:auto;white-space:nowrap}
 .who{cursor:default;display:flex;align-items:center;gap:8px}
 .who i{width:7px;height:7px;border-radius:50%;background:#e9f7a8;box-shadow:0 0 10px 2px rgba(220,250,140,.8);animation:bl 2.4s ease-in-out infinite}
 @keyframes bl{50%{opacity:.35}}
