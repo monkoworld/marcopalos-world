@@ -85,6 +85,19 @@ const FLY=[[255,80,220],[120,255,150],[255,205,90],[170,120,255],[90,220,255]];
 
 /* ---- particles ---- */
 const R=Math.random,P=[];
+const ORB_COL=[[255,190,110],[255,214,150],[255,160,95],[255,200,130],[240,140,170],[130,205,215]],orbSpr={};
+function orbSprite(c){const k=c.join();if(orbSpr[k])return orbSpr[k];const S=128,cv=document.createElement('canvas');cv.width=cv.height=S;const g=cv.getContext('2d'),m=S/2;
+ let gr=g.createRadialGradient(m,m,0,m,m,m);gr.addColorStop(0,`rgba(${c},.55)`);gr.addColorStop(.25,`rgba(${c},.22)`);gr.addColorStop(1,`rgba(${c},0)`);g.fillStyle=gr;g.fillRect(0,0,S,S);
+ gr=g.createRadialGradient(m-5,m-6,1,m,m,S*.17);gr.addColorStop(0,'rgba(255,250,235,.98)');gr.addColorStop(.55,`rgba(${c.map(v=>Math.min(255,v+40))},.95)`);gr.addColorStop(1,`rgba(${c},.85)`);g.fillStyle=gr;g.beginPath();g.arc(m,m,S*.17,0,7);g.fill();return orbSpr[k]=cv}
+let ORBS=null;function makeOrbs(){let sd=11;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;ORBS=[];
+ for(let i=0;i<16;i++){const side=i%4,d=.35+rn()*.65;ORBS.push({side,u:rn(),v:.25+rn()*.7,d,ph:rn()*6,c:ORB_COL[i%5===4?4+(i%2):i%4]})}}
+function drawOrbs(k,ts){if(!ORBS)makeOrbs();const a0=cur.sweep;
+ ORBS.forEach(o=>{let x,y;const mL=scr.x,mR=w-scr.x-scr.w,mT=scr.y,mB=h-scr.y-scr.h;
+  if(o.side===0){x=mL*(.12+.76*o.u);y=h*o.v}else if(o.side===1){x=w-mR*(.12+.76*o.u);y=h*o.v}else if(o.side===2){x=w*o.u;y=h-mB*(.25+.6*o.v)}else{x=w*(.08+.84*o.u);y=scr.y+scr.h*(.15+.7*o.v)}
+  if(o.side===3&&x>scr.x-20&&x<scr.x+scr.w+20)return; // never over the film
+  x+=Math.sin(ts/3100+o.ph)*6*o.d;y+=Math.sin(ts/2300+o.ph*1.7)*5*o.d;
+  const r=(18+40*o.d)*Math.max(.7,Math.min(1.3,h/860)),br=(.55+.25*Math.sin(ts/1700+o.ph))*(1+beat*.5);
+  k.globalAlpha=Math.min(1,a0*br*(.5+.5*o.d));k.drawImage(orbSprite(o.c),x-r*1.5,y-r*1.5,r*3,r*3)});k.globalAlpha=1}
 function spawn(kind){const cX=scr.x+scr.w/2,cY=scr.y+scr.h/2;
  if(kind==='fire'){ // born on a bright spot inside the shot, then it leaves the frame
   let x,y;if(bright.length&&R()<.8){const b=bright[Math.floor(R()*bright.length)];x=scr.x+b.u*scr.w;y=scr.y+b.v*scr.h}else{x=scr.x+scr.w*(.1+R()*.8);y=scr.y+scr.h*(.5+R()*.45)}
@@ -98,7 +111,7 @@ function spawn(kind){const cX=scr.x+scr.w/2,cY=scr.y+scr.h/2;
   if(!neon.length)return;const b=neon[Math.floor(R()*neon.length)],x=scr.x+b.u*scr.w,y=scr.y+b.v*scr.h;const c=b.c.map(q=>Math.min(255,Math.round(q*1.15)));
   const dx=x-cX,dy=y-cY,d=Math.hypot(dx,dy)||1,sp=.35+R()*.5;P.push({k:kind,x,y,vx:dx/d*sp,vy:dy/d*sp-.15,life:0,max:520+R()*360,r:6+R()*5,ph:R()*6,c})}
  if(kind==='ember')P.push({k:kind,x:w*(.15+R()*.7),y:h+5,vx:(R()-.5)*.5,vy:-(.6+R()*1.2),life:0,max:260+R()*200,r:1+R()*1.6,ph:R()*6});
- if(kind==='ring')P.push({k:kind,life:0,max:110,r0:Math.hypot(scr.w,scr.h)*.5});
+ if(kind==='ring'){let x;do{x=R()*w}while(x>scr.x&&x<scr.x+scr.w&&R()<.85);P.push({k:kind,x,y:h+30,life:0,max:420+R()*200,r:10+R()*16,ph:R()*6,c:ORB_COL[(R()*4)|0]})}
  if(kind==='spirit')P.push({k:kind,x:scr.x+scr.w*(.2+R()*.6),y:scr.y+scr.h,vy:-(1+R()*1.5),life:0,max:160,r:30+R()*40})}
 
 /* ---- the crowd: everyone watching right now is a firefly ---- */
@@ -152,8 +165,7 @@ function drawLights(ts,cX,cY){const fx=cx.fx;
  if(cur.moon>.01){const right=w-(scr.x+scr.w),mx0=right>90?scr.x+scr.w+right*.5:w*.86,my0=Math.max(46,scr.y*.5),R0=Math.min(w,h)*.045*(1+Math.max(0,cur.moon-1)*.6),al=Math.min(1,cur.moon);
   let g=fx.createRadialGradient(mx0,my0,R0*.8,mx0,my0,R0*(5+beat*1.5+Math.max(0,cur.moon-1)*6));g.addColorStop(0,`rgba(220,230,255,${.35*al})`);g.addColorStop(1,'rgba(220,230,255,0)');fx.fillStyle=g;fx.fillRect(0,0,w,h);
   g=fx.createRadialGradient(mx0-R0*.3,my0-R0*.3,R0*.1,mx0,my0,R0);g.addColorStop(0,`rgba(255,253,240,${.95*al})`);g.addColorStop(1,`rgba(215,220,235,${.85*al})`);fx.fillStyle=g;fx.beginPath();fx.arc(mx0,my0,R0,0,7);fx.fill()}
- if(cur.sweep>.01){const cols=[[255,70,210],[80,220,255],[255,200,80]];cols.forEach((c,i)=>{const a=Math.sin(ts/1400+i*2.1)*.9,ox=w*(.2+.3*i),len=h*1.4;
-  fx.save();fx.translate(ox,-20);fx.rotate(a);const g=fx.createLinearGradient(0,0,0,len);g.addColorStop(0,`rgba(${c},${.32*cur.sweep*(1+beat)})`);g.addColorStop(1,`rgba(${c},0)`);fx.fillStyle=g;fx.beginPath();fx.moveTo(-8,0);fx.lineTo(8,0);fx.lineTo(len*.16,len);fx.lineTo(-len*.16,len);fx.closePath();fx.fill();fx.restore()})}}
+ if(cur.sweep>.01)drawOrbs(fx,ts)}
 function drawGrass(ts){const k=cx.fore;if(cur.land<.01)return;const room=Math.max(0,h-(scr.y+scr.h)),cap=room+14;
  k.save();k.globalAlpha=cur.land;k.strokeStyle='rgb(5,6,10)';k.lineCap='round';
  const wind=.6+lvl*3.2+cur.wind*2.6,par=-mx*90;
@@ -190,7 +202,7 @@ function frame(ts){const dt=Math.min(50,ts-last||16)/16.7;last=ts;const t=v.curr
   if(R()<(.4*cur.dust+.9*cur.wind)*dt)spawn('dust');
   if(cur.fly>.3&&neon.length&&P.filter(p=>p.k==='fly').length<9&&R()<Math.min(.2,.03*neon.length)*cur.fly*dt)spawn('fly');
   if(R()<.35*cur.ember*dt)spawn('ember');
-  if(cur.rings>.3&&(beat>.95||R()<.012*dt))spawn('ring')}
+  if(cur.rings>.3&&R()<.02*dt)spawn('ring')}
  const cX=scr.x+scr.w/2,cY=scr.y+scr.h/2;
  drawLights(ts,cX,cY);
  for(let i=P.length-1;i>=0;i--){const p=P[i];p.life+=dt;const a=Math.sin(Math.PI*Math.min(1,p.life/p.max));
@@ -211,7 +223,7 @@ function frame(ts){const dt=Math.min(50,ts-last||16)/16.7;last=ts;const t=v.curr
    [-1,1].forEach(sd=>{ov.beginPath();ov.ellipse(sd*p.r*.55*flap,-p.r*.2,p.r*.6*flap,p.r*.75,sd*.5,0,7);ov.fill();ov.beginPath();ov.ellipse(sd*p.r*.4*flap,p.r*.45,p.r*.38*flap,p.r*.45,-sd*.4,0,7);ov.fill()});
    ov.fillStyle='rgba(255,255,255,.9)';ov.fillRect(-.8,-p.r*.6,1.6,p.r*1.2);ov.restore()}
   else if(p.k==='ember'){p.x+=(p.vx+Math.sin(p.life/20+p.ph)*.3)*dt;p.y+=p.vy*dt;const r=p.r*5;ov.globalAlpha=Math.min(1,a*.9);ov.drawImage(SPR.ember,p.x-r,p.y-r,r*2,r*2);ov.globalAlpha=1}
-  else if(p.k==='ring'){const q=p.life/p.max,r=p.r0*(1+q*1.6);ov.strokeStyle=`rgba(255,220,140,${.5*(1-q)*cur.rings})`;ov.lineWidth=3*(1-q)+1;ov.shadowColor='rgba(255,200,90,.9)';ov.shadowBlur=18;ov.beginPath();ov.ellipse(cX,cY,r,r*.62,0,0,7);ov.stroke();ov.shadowBlur=0}
+  else if(p.k==='ring'){const q=p.life/p.max;p.y-=.55*dt;p.x+=Math.sin(p.life/60+p.ph)*.25*dt;ov.globalAlpha=Math.min(1,Math.min(q*6,1-q)*cur.rings*(.8+beat*.4));ov.drawImage(orbSprite(p.c),p.x-p.r*1.5,p.y-p.r*1.5,p.r*3,p.r*3);ov.globalAlpha=1}
   else if(p.k==='spirit'){p.y+=p.vy*dt;const g=ov.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);g.addColorStop(0,`rgba(255,255,255,${.3*a})`);g.addColorStop(1,'rgba(255,255,255,0)');ov.fillStyle=g;ov.beginPath();ov.ellipse(p.x,p.y,p.r*.6,p.r,0,0,7);ov.fill()}
   if(p.life>p.max||p.x<-200||p.x>w+200||p.y<-200||p.y>h+200)P.splice(i,1)}
  // the orb: behind the screen, and a halo that crosses the frame edge
