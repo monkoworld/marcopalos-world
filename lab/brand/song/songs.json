@@ -171,12 +171,14 @@
    "#111111"
   ],
   "w": {
-   "room": "#232527",
-   "glow": "#a7abad",
-   "glow2": "#4a4d50",
-   "floor": "#0b0c0d",
-   "edge": "#020202",
-   "ink": "light"
+   "room": "#141517",
+   "glow": "#5d6164",
+   "glow2": "#2a2c2f",
+   "floor": "#060607",
+   "edge": "#000000",
+   "ink": "light",
+   "breath": "dark",
+   "bo": 0.2
   }
  },
  "slow-down": {
