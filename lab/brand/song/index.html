@@ -176,9 +176,12 @@ let PERIOD=6,breathOn=false;
 fetch('songs.json').then(r=>r.json()).then(M=>{const m=M[K];if(!m)return;
  const pal=m.pal.map(hex),paper=[246,244,239];
  const vivid=pal.slice(0,4).sort((a,b)=>chroma(b)-chroma(a))[0],deep=pal.slice().sort((a,b)=>(a[0]+a[1]+a[2])-(b[0]+b[1]+b[2]))[0],main=pal[0];
- /* walls: the cover's colours, softened enough that words still read */
- const A=mix(vivid,paper,.5),B=mix(deep,paper,.64),C=mix(main,paper,.72);
- const bg=`radial-gradient(70% 60% at 12% 18%,${css(A)},transparent 70%),radial-gradient(70% 70% at 90% 80%,${css(B)},transparent 72%),linear-gradient(180deg,${css(C)},${css(mix(C,B,.4))})`;
+ /* walls: the whole room in the cover's colours, kept light enough that the words still read */
+ const lum=c=>(.299*c[0]+.587*c[1]+.114*c[2])/255;
+ const lift=(c,min)=>{let t=0,o=c;while(lum(o)<min&&t<1){t+=.04;o=mix(c,paper,t)}return o};
+ const sat=c=>{const m=(c[0]+c[1]+c[2])/3;return c.map(v=>Math.max(0,Math.min(255,Math.round(m+(v-m)*1.35))))};
+ const base=lift(sat(mix(main,vivid,.35)),.72),A=lift(sat(vivid),.62),B=lift(sat(deep),.5),edge=lift(sat(deep),.42);
+ const bg=`radial-gradient(60% 50% at 50% 34%,${css(mix(base,paper,.35))},transparent 75%),radial-gradient(55% 70% at 0% 40%,${css(A)},transparent 70%),radial-gradient(55% 70% at 100% 60%,${css(A)},transparent 70%),radial-gradient(120% 60% at 50% 110%,${css(B)},transparent 70%),radial-gradient(150% 120% at 50% 40%,transparent 55%,${css(edge)}),${css(base)}`;
  if(window.parent!==window){try{parent.postMessage({room:'tint',bg},'*')}catch(e){}}
  else{const w=$('walls');w.style.background=bg;w.classList.add('on')}
  /* one breath per bar; when the tempo runs fast, one breath every two bars, so it stays calm */
