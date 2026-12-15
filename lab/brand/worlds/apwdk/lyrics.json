@@ -2,7 +2,7 @@
  "song": "apwdk",
  "src": "music/audio/apwdk.m4a",
  "dur": 320.16,
- "note": "Timed from the master with word timestamps (faster-whisper medium.en); wording confirmed by Marco Dec 14 2026.",
+ "note": "Timed from the master with word timestamps (faster-whisper medium.en); wording confirmed by Marco Dec 14 2026. Line windows locked by Marco with the tap-along page.",
  "credits": {
   "by": "Music & Lyrics by Marco Palos · 2021",
   "pub": "BensonDeluxePublishingCo & MarcoPalosMusic (ASCAP) · 2021 ©MarcoPalosMusic"
@@ -11,31 +11,33 @@
   "title": "“A Place We Don’t Know”",
   "k": "The lyric sheet · 2021",
   "tap": "Unfold the lyric sheet",
-  "text": "Hello Stranger,\nHow you doin’?\nIs this another dream?\n\nI feel your\nshining soul,\nLike a thousand stars above.\n\n3 in the morning,\nThe birds are calling,\nAnd soon we both must go.\n\nI can feel the sunrise,\nYour lips and your eyes,\nBut your face I still don’t know.\n\nCHORUS 1\n\nAnd we may never know,\nWhere our spirits go.\n\nI close my eyes, I begin to fall,\nMy heart, it pulls me closer to...\n\nTo a place that we don’t know,\nA place, we just don’t know...\n\nVERSE 2\n\nHello Darkness,\nIt’s been a long time,\nI’ve been a thousand miles away.\n\nI cannot blame you,\nMy life’s up in flames now,\nI just stopped to rest my eyes.\n\n3 in the morning,\nI hear her crying,\nAgain she’s in my dreams.\n\nI feel her,\nSlow glow,\nBut her name I still don’t know.\n\nCHORUS 2\n\nAnd we may never know,\nWhere our spirits go.\n\nI close my eyes, I begin to fall,\nMy heart, it pulls me closer to...\n\nTo a place that we don’t know,\nA place, we just don’t know...\n\nINSTRUMENTAL\n\nCHORUS 3\n\nAnd we may never know,\nWhere our spirits go.\n\nSo, if you’re sitting in darkness,\nAnd can’t see the light,\nI’ll sit with you ’till it’s all right...\n\nIn this place that we both know\nThis place that we both know...\n\nOUTRO & VIOLA SOLO\n\nYeah-ah-ah… Yeah-ah-ah…\nYeah-ah-ah… Yeah-ah-ah…\nYeah-ah-ah… Yeah-ah-ah…\n\nHello Stranger,\nHow you doin’?\nIs this another dream?"
+  "text": "Hello Stranger,\nHow you doin’?\nIs this another dream?\n\nI feel your\nshining soul,\nLike a thousand stars above.\n\n3 in the morning,\nThe birds are calling,\nAnd soon we both must go.\n\nI can feel the sunrise,\nYour lips and your eyes,\nBut your face I still don’t know.\n\nCHORUS 1\n\nAnd we may never know,\nWhere our spirits go.\n\nI close my eyes, I begin to fall,\nMy heart, it pulls me closer to...\n\nTo a place that we don’t know,\nA place, we just don’t know...\n\nVERSE 2\n\nHello Darkness,\nIt’s been a long time,\nI’ve been a thousand miles away.\n\nI cannot blame you,\nMy life’s up in flames now,\nI just stopped to rest my eyes.\n\n3 in the morning,\nI hear her crying,\nAgain she’s in my dreams.\n\nI feel her,\nSlow glow,\nBut her name I still don’t know.\n\nCHORUS 2\n\nAnd we may never know,\nWhere our spirits go.\n\nJust close my eyes, I begin to fall,\nMy heart, it pulls me closer to...\n\nTo a place that we don’t know,\nA place, we just don’t know...\n\nINSTRUMENTAL\n\nCHORUS 3\n\nAnd we may never know,\nWhere our spirits go.\n\nSo, if you’re sitting in darkness,\nAnd can’t see the light,\nI’ll sit with you ’till it’s all right...\n\nIn this place that we both know\nThis place that we both know...\n\nOUTRO & VIOLA SOLO\n\n(Yeah-ah-ah…)  (background vocals)\n(Yeah-ah-ah…)\nVIOLA SOLO\n(Yeah-ah-ah…)\n(Yeah-ah-ah…)\n\nHello Stranger,\nHow you doin’?\nIs this another dream?"
  },
  "lines": [
   {
-   "t": 0.8,
+   "t": 1.3,
    "w": "Hello stranger,",
    "s": "v1",
    "ws": [
     [
-     0.0,
+     1.3,
      1.96
     ],
     [
      1.96,
      2.9
     ]
-   ]
+   ],
+   "end": 3.75,
+   "tapped": true
   },
   {
-   "t": 3.9,
+   "t": 4.41,
    "w": "How you doin’?",
    "s": "v1",
    "ws": [
     [
-     3.9,
+     4.41,
      4.88
     ],
     [
@@ -44,12 +46,14 @@
     ],
     [
      5.2,
-     5.65
+     6.21
     ]
-   ]
+   ],
+   "end": 6.21,
+   "tapped": true
   },
   {
-   "t": 7.4,
+   "t": 7.09,
    "w": "Is this another dream?",
    "s": "v1",
    "ws": [
@@ -69,16 +73,18 @@
      8.88,
      10.08
     ]
-   ]
+   ],
+   "end": 11.32,
+   "tapped": true
   },
   {
-   "t": 12.0,
+   "t": 11.78,
    "w": "I feel your",
    "s": "v1",
    "ws": [
     [
      12.04,
-     12.1
+     12.14
     ],
     [
      12.1,
@@ -86,32 +92,36 @@
     ],
     [
      13.2,
-     14.74
+     14.64
     ]
-   ]
+   ],
+   "end": 14.64,
+   "tapped": true
   },
   {
-   "t": 14.6,
+   "t": 15.22,
    "w": "shining soul,",
    "s": "v1",
    "ws": [
     [
-     14.74,
+     15.22,
      16.26
     ],
     [
      16.26,
      17.5
     ]
-   ]
+   ],
+   "end": 17.91,
+   "tapped": true
   },
   {
-   "t": 17.5,
+   "t": 19.44,
    "w": "Like a thousand stars above.",
    "s": "v1",
    "ws": [
     [
-     17.5,
+     19.44,
      19.86
     ],
     [
@@ -130,15 +140,17 @@
      21.3,
      23.08
     ]
-   ]
+   ],
+   "end": 23.7,
+   "tapped": true
   },
   {
-   "t": 25.1,
+   "t": 25.64,
    "w": "Three in the morning,",
    "s": "v1",
    "ws": [
     [
-     25.16,
+     25.64,
      26.1
     ],
     [
@@ -151,17 +163,19 @@
     ],
     [
      26.8,
-     27.78
+     27.75
     ]
-   ]
+   ],
+   "end": 27.75,
+   "tapped": true
   },
   {
-   "t": 28.5,
+   "t": 28.97,
    "w": "The birds are calling,",
    "s": "v1",
    "ws": [
     [
-     28.54,
+     28.97,
      29.26
     ],
     [
@@ -176,15 +190,17 @@
      29.88,
      30.66
     ]
-   ]
+   ],
+   "end": 30.71,
+   "tapped": true
   },
   {
-   "t": 30.7,
+   "t": 31.67,
    "w": "And soon we both must go.",
    "s": "v1",
    "ws": [
     [
-     30.66,
+     31.67,
      32.22
     ],
     [
@@ -207,15 +223,17 @@
      33.96,
      35.02
     ]
-   ]
+   ],
+   "end": 36.11,
+   "tapped": true
   },
   {
-   "t": 36.0,
+   "t": 36.37,
    "w": "I can feel the sunrise,",
    "s": "v1",
    "ws": [
     [
-     36.08,
+     36.37,
      36.72
     ],
     [
@@ -232,12 +250,14 @@
     ],
     [
      38.04,
-     38.49
+     39.37
     ]
-   ]
+   ],
+   "end": 39.37,
+   "tapped": true
   },
   {
-   "t": 39.8,
+   "t": 39.45,
    "w": "Your lips and your eyes,",
    "s": "v1",
    "ws": [
@@ -251,7 +271,7 @@
     ],
     [
      40.34,
-     40.58
+     40.82
     ],
     [
      40.82,
@@ -261,15 +281,17 @@
      41.28,
      42.72
     ]
-   ]
+   ],
+   "end": 42.98,
+   "tapped": true
   },
   {
-   "t": 42.7,
+   "t": 43.95,
    "w": "But your face I still don’t know.",
    "s": "v1",
    "ws": [
     [
-     42.72,
+     43.95,
      44.48
     ],
     [
@@ -296,15 +318,17 @@
      46.16,
      47.72
     ]
-   ]
+   ],
+   "end": 48.14,
+   "tapped": true
   },
   {
-   "t": 48.6,
+   "t": 48.69,
    "w": "And we may never know,",
    "s": "c1",
    "ws": [
     [
-     48.58,
+     48.69,
      49.12
     ],
     [
@@ -323,15 +347,17 @@
      51.78,
      53.9
     ]
-   ]
+   ],
+   "end": 54.62,
+   "tapped": true
   },
   {
-   "t": 53.9,
+   "t": 55.2,
    "w": "Where our spirits go.",
    "s": "c1",
    "ws": [
     [
-     53.9,
+     55.2,
      55.84
     ],
     [
@@ -346,15 +372,17 @@
      57.78,
      59.72
     ]
-   ]
+   ],
+   "end": 60.61,
+   "tapped": true
   },
   {
-   "t": 60.7,
+   "t": 61.1,
    "w": "I close my eyes, I begin to fall,",
    "s": "c1",
    "ws": [
     [
-     60.72,
+     61.1,
      61.5
     ],
     [
@@ -371,11 +399,11 @@
     ],
     [
      62.92,
-     62.98
+     63.02
     ],
     [
-     62.98,
-     63.16
+     63.02,
+     63.34
     ],
     [
      63.34,
@@ -383,12 +411,14 @@
     ],
     [
      63.68,
-     64.22
+     64.01
     ]
-   ]
+   ],
+   "end": 64.01,
+   "tapped": true
   },
   {
-   "t": 64.2,
+   "t": 64.11,
    "w": "My heart, it pulls me closer to...",
    "s": "c1",
    "ws": [
@@ -402,11 +432,11 @@
     ],
     [
      65.2,
-     65.38
+     65.35
     ],
     [
-     65.38,
-     65.56
+     65.35,
+     65.74
     ],
     [
      65.74,
@@ -420,20 +450,22 @@
      66.7,
      67.28
     ]
-   ]
+   ],
+   "end": 69.34,
+   "tapped": true
   },
   {
-   "t": 69.2,
+   "t": 70.14,
    "w": "To a place that we don’t know,",
    "s": "c1",
    "ws": [
     [
-     69.2,
-     69.52
+     70.14,
+     70.15
     ],
     [
-     69.52,
-     69.84
+     70.15,
+     70.16
     ],
     [
      70.16,
@@ -455,15 +487,17 @@
      72.22,
      74.22
     ]
-   ]
+   ],
+   "end": 74.6,
+   "tapped": true
   },
   {
-   "t": 74.2,
+   "t": 76.35,
    "w": "A place, we just don’t know...",
    "s": "c1",
    "ws": [
     [
-     74.22,
+     76.35,
      76.82
     ],
     [
@@ -486,10 +520,12 @@
      78.48,
      80.28
     ]
-   ]
+   ],
+   "end": 81.42,
+   "tapped": true
   },
   {
-   "t": 83.7,
+   "t": 84.19,
    "w": "Hello darkness,",
    "s": "v2",
    "ws": [
@@ -501,15 +537,17 @@
      85.08,
      86.18
     ]
-   ]
+   ],
+   "end": 86.82,
+   "tapped": true
   },
   {
-   "t": 86.9,
+   "t": 87.21,
    "w": "It’s been a long time,",
    "s": "v2",
    "ws": [
     [
-     86.92,
+     87.21,
      87.72
     ],
     [
@@ -528,15 +566,17 @@
      88.5,
      89.38
     ]
-   ]
+   ],
+   "end": 89.67,
+   "tapped": true
   },
   {
-   "t": 89.4,
+   "t": 90.0,
    "w": "I’ve been a thousand miles away.",
    "s": "v2",
    "ws": [
     [
-     89.38,
+     90.0,
      90.54
     ],
     [
@@ -559,15 +599,17 @@
      91.92,
      93.66
     ]
-   ]
+   ],
+   "end": 94.19,
+   "tapped": true
   },
   {
-   "t": 94.6,
+   "t": 94.82,
    "w": "I cannot blame you,",
    "s": "v2",
    "ws": [
     [
-     94.6,
+     94.82,
      95.2
     ],
     [
@@ -580,22 +622,24 @@
     ],
     [
      97.28,
-     98.1
+     97.78
     ]
-   ]
+   ],
+   "end": 97.78,
+   "tapped": true
   },
   {
-   "t": 98.2,
+   "t": 97.87,
    "w": "My life’s up in flames now,",
    "s": "v2",
    "ws": [
     [
-     98.2,
-     98.45
+     97.87,
+     98.18
     ],
     [
-     98.45,
-     98.69
+     98.18,
+     98.94
     ],
     [
      98.94,
@@ -613,15 +657,17 @@
      99.98,
      101.3
     ]
-   ]
+   ],
+   "end": 101.53,
+   "tapped": true
   },
   {
-   "t": 101.3,
+   "t": 102.29,
    "w": "I just stopped to rest my eyes.",
    "s": "v2",
    "ws": [
     [
-     101.3,
+     102.29,
      102.68
     ],
     [
@@ -630,7 +676,7 @@
     ],
     [
      102.92,
-     103.12
+     103.32
     ],
     [
      103.32,
@@ -648,15 +694,17 @@
      104.64,
      106.74
     ]
-   ]
+   ],
+   "end": 106.88,
+   "tapped": true
   },
   {
-   "t": 108.0,
+   "t": 108.64,
    "w": "Three in the morning,",
    "s": "v2",
    "ws": [
     [
-     107.96,
+     108.64,
      109.16
     ],
     [
@@ -671,15 +719,17 @@
      109.94,
      110.66
     ]
-   ]
+   ],
+   "end": 111.15,
+   "tapped": true
   },
   {
-   "t": 111.6,
+   "t": 111.77,
    "w": "I hear her crying,",
    "s": "v2",
    "ws": [
     [
-     111.6,
+     111.77,
      112.22
     ],
     [
@@ -694,15 +744,17 @@
      112.94,
      113.86
     ]
-   ]
+   ],
+   "end": 113.88,
+   "tapped": true
   },
   {
-   "t": 113.9,
+   "t": 114.7,
    "w": "Again she’s in my dreams.",
    "s": "v2",
    "ws": [
     [
-     113.86,
+     114.7,
      115.62
     ],
     [
@@ -721,15 +773,17 @@
      116.9,
      117.8
     ]
-   ]
+   ],
+   "end": 118.82,
+   "tapped": true
   },
   {
-   "t": 118.8,
+   "t": 119.48,
    "w": "I feel her,",
    "s": "v2",
    "ws": [
     [
-     118.8,
+     119.48,
      119.86
     ],
     [
@@ -738,37 +792,41 @@
     ],
     [
      120.88,
-     122.32
+     122.3
     ]
-   ]
+   ],
+   "end": 122.3,
+   "tapped": true
   },
   {
-   "t": 122.3,
+   "t": 122.88,
    "w": "Slow glow,",
    "s": "v2",
    "ws": [
     [
-     122.3,
-     122.75
+     122.88,
+     124.44
     ],
     [
-     122.75,
-     123.2
+     124.44,
+     125.99
     ]
-   ]
+   ],
+   "end": 125.99,
+   "tapped": true
   },
   {
-   "t": 125.8,
+   "t": 127.09,
    "w": "But her name I still don’t know.",
    "s": "v2",
    "ws": [
     [
-     125.82,
-     127.58
+     127.09,
+     127.45
     ],
     [
-     127.58,
-     127.7
+     127.45,
+     127.82
     ],
     [
      127.82,
@@ -790,15 +848,17 @@
      129.1,
      130.8
     ]
-   ]
+   ],
+   "end": 131.58,
+   "tapped": true
   },
   {
-   "t": 131.6,
+   "t": 131.73,
    "w": "And we may never know,",
    "s": "c2",
    "ws": [
     [
-     131.56,
+     131.73,
      132.22
     ],
     [
@@ -817,15 +877,17 @@
      134.78,
      137.34
     ]
-   ]
+   ],
+   "end": 137.77,
+   "tapped": true
   },
   {
-   "t": 137.3,
+   "t": 138.26,
    "w": "Where our spirits go.",
    "s": "c2",
    "ws": [
     [
-     137.34,
+     138.26,
      139.04
     ],
     [
@@ -840,20 +902,22 @@
      140.94,
      142.64
     ]
-   ]
+   ],
+   "end": 143.74,
+   "tapped": true
   },
   {
-   "t": 144.0,
-   "w": "I close my eyes, I begin to fall,",
+   "t": 144.19,
+   "w": "Just close my eyes, I begin to fall,",
    "s": "c2",
    "ws": [
     [
-     144.0,
+     144.19,
      144.88
     ],
     [
      144.88,
-     144.9
+     144.98
     ],
     [
      144.9,
@@ -869,7 +933,7 @@
     ],
     [
      146.06,
-     146.19
+     146.32
     ],
     [
      146.32,
@@ -877,12 +941,14 @@
     ],
     [
      146.72,
-     147.26
+     147.04
     ]
-   ]
+   ],
+   "end": 147.04,
+   "tapped": true
   },
   {
-   "t": 147.3,
+   "t": 147.14,
    "w": "My heart, it pulls me closer to...",
    "s": "c2",
    "ws": [
@@ -896,11 +962,11 @@
     ],
     [
      148.2,
-     148.36
+     148.34
     ],
     [
-     148.36,
-     148.52
+     148.34,
+     148.68
     ],
     [
      148.68,
@@ -914,20 +980,22 @@
      149.82,
      150.54
     ]
-   ]
+   ],
+   "end": 152.06,
+   "tapped": true
   },
   {
-   "t": 152.7,
+   "t": 153.28,
    "w": "To a place that we don’t know,",
    "s": "c2",
    "ws": [
     [
-     152.7,
-     152.99
+     153.28,
+     153.48
     ],
     [
-     152.99,
-     153.29
+     153.48,
+     153.58
     ],
     [
      153.58,
@@ -949,15 +1017,17 @@
      155.28,
      157.56
     ]
-   ]
+   ],
+   "end": 157.63,
+   "tapped": true
   },
   {
-   "t": 157.6,
+   "t": 159.43,
    "w": "A place, we just don’t know...",
    "s": "c2",
    "ws": [
     [
-     157.56,
+     159.43,
      159.9
     ],
     [
@@ -980,15 +1050,17 @@
      161.52,
      162.64
     ]
-   ]
+   ],
+   "end": 164.4,
+   "tapped": true
   },
   {
-   "t": 187.7,
+   "t": 188.66,
    "w": "And we may never know,",
    "s": "c3",
    "ws": [
     [
-     187.7,
+     188.66,
      189.1
     ],
     [
@@ -1007,15 +1079,17 @@
      191.76,
      193.98
     ]
-   ]
+   ],
+   "end": 194.58,
+   "tapped": true
   },
   {
-   "t": 194.0,
+   "t": 195.27,
    "w": "Where our spirits go.",
    "s": "c3",
    "ws": [
     [
-     193.98,
+     195.27,
      195.86
     ],
     [
@@ -1030,28 +1104,30 @@
      197.78,
      199.64
     ]
-   ]
+   ],
+   "end": 200.67,
+   "tapped": true
   },
   {
-   "t": 200.7,
+   "t": 200.97,
    "w": "So, if you’re sitting in darkness,",
    "s": "c3",
    "ws": [
     [
-     200.7,
-     200.86
+     200.97,
+     201.04
     ],
     [
-     200.86,
-     201.02
+     201.04,
+     201.1
     ],
     [
-     201.02,
-     201.18
+     201.1,
+     201.27
     ],
     [
-     201.18,
-     201.34
+     201.27,
+     201.5
     ],
     [
      201.5,
@@ -1059,45 +1135,49 @@
     ],
     [
      201.94,
-     202.39
+     202.42
     ]
-   ]
+   ],
+   "end": 202.42,
+   "tapped": true
   },
   {
-   "t": 202.9,
+   "t": 202.5,
    "w": "And can’t see the light,",
    "s": "c3",
    "ws": [
     [
-     202.9,
-     203.02
+     202.5,
+     202.73
     ],
     [
-     203.02,
-     203.14
+     202.73,
+     203.04
     ],
     [
-     203.14,
-     203.26
+     203.04,
+     203.34
     ],
     [
-     203.14,
-     202.24
+     203.34,
+     203.74
     ],
     [
-     203.14,
-     202.48
+     203.74,
+     204.08
     ]
-   ]
+   ],
+   "end": 204.08,
+   "tapped": true
   },
   {
-   "t": 204.2,
+   "t": 204.16,
    "w": "I’ll sit with you ’till it’s all right...",
    "s": "c3",
    "ws": [
     [
-     204.2,
-     204.32
+     204.16,
+     204.24
     ],
     [
      204.24,
@@ -1121,21 +1201,23 @@
     ],
     [
      206.7,
-     207.15
+     207.59
     ],
     [
-     207.15,
-     207.6
+     207.59,
+     209.08
     ]
-   ]
+   ],
+   "end": 209.08,
+   "tapped": true
   },
   {
-   "t": 209.7,
+   "t": 210.19,
    "w": "In this place that we both know,",
    "s": "c3",
    "ws": [
     [
-     209.68,
+     210.19,
      210.52
     ],
     [
@@ -1162,15 +1244,17 @@
      212.22,
      213.96
     ]
-   ]
+   ],
+   "end": 214.37,
+   "tapped": true
   },
   {
-   "t": 214.0,
+   "t": 216.31,
    "w": "This place that we both know...",
    "s": "c3",
    "ws": [
     [
-     213.96,
+     216.31,
      216.8
     ],
     [
@@ -1193,45 +1277,71 @@
      218.44,
      220.72
     ]
-   ]
+   ],
+   "end": 221.07,
+   "tapped": true
   },
   {
-   "t": 224.0,
-   "w": "Yeah-ah-ah… yeah-ah-ah…",
+   "t": 227.6,
+   "end": 238.66,
+   "w": "(Yeah-ah-ah…)",
    "s": "out",
-   "ws": [
-    [
-     224.0,
-     224.45
-    ],
-    [
-     224.45,
-     224.9
-    ]
-   ]
+   "bg": true
   },
   {
-   "t": 300.5,
+   "t": 238.66,
+   "end": 249.72,
+   "w": "(Yeah-ah-ah…)",
+   "s": "out",
+   "bg": true
+  },
+  {
+   "t": 250.02,
+   "end": 261.72,
+   "w": "Viola solo",
+   "s": "solo",
+   "cue": true
+  },
+  {
+   "t": 263.72,
+   "end": 273.72,
+   "w": "(Yeah-ah-ah…)",
+   "s": "solo",
+   "bg": true,
+   "guess": true
+  },
+  {
+   "t": 275.72,
+   "end": 285.72,
+   "w": "(Yeah-ah-ah…)",
+   "s": "solo",
+   "bg": true,
+   "guess": true
+  },
+  {
+   "t": 301.3,
    "w": "Hello stranger,",
    "s": "end",
    "ws": [
     [
-     300.52,
+     301.3,
      301.92
     ],
     [
      301.92,
      302.94
     ]
-   ]
+   ],
+   "end": 303.84,
+   "tapped": true
   },
   {
-   "t": 304.3,
+   "t": 304.43,
    "w": "How you doin’?",
    "s": "end",
    "ws": [
     [
-     304.3,
+     304.43,
      304.88
     ],
     [
@@ -1240,12 +1350,14 @@
     ],
     [
      305.22,
-     305.67
+     306.51
     ]
-   ]
+   ],
+   "end": 306.51,
+   "tapped": true
   },
   {
-   "t": 307.3,
+   "t": 307.22,
    "w": "Is this another dream?",
    "s": "end",
    "ws": [
@@ -1265,7 +1377,9 @@
      308.98,
      310.6
     ]
-   ]
+   ],
+   "end": 314.77,
+   "tapped": true
   }
  ]
 }

@@ -111,6 +111,12 @@ html.night .breath{mix-blend-mode:screen}
 .ln.on .wd{color:transparent;background:linear-gradient(90deg,var(--ink) var(--f,0%),color-mix(in srgb,var(--ink) 30%,transparent) var(--f,0%));-webkit-background-clip:text;background-clip:text}
 .ln.on .wd.lit{--f:100%;transform:translateY(-2px);text-shadow:none;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--acc) 40%,transparent))}
 .ln.on .wd.now{transform:translateY(-2px)}
+
+.ln.bg{font-size:clamp(20px,4.6vw,28px);font-style:italic;letter-spacing:.02em}
+.ln.cue{font:500 12px/2.4 Jost,sans-serif;letter-spacing:.42em;text-transform:uppercase}
+.ln.cue:before,.ln.cue:after{content:"✦";margin:0 .9em;font-size:9px;vertical-align:middle;opacity:.7}
+.ln.on.cue{color:var(--ink);transform:scale(1.08);text-shadow:0 0 22px color-mix(in srgb,var(--acc) 60%,transparent)}
+.ln.on.rest{color:color-mix(in srgb,var(--ink) 45%,transparent);transform:none}
 </style>
 </head>
 <body>
@@ -180,7 +186,7 @@ if(LYR[K])fetch(LYR[K]).then(r=>r.json()).then(d=>{lines=d.lines||[];
  if(d.chart){const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');const isCh=l=>/^[\s(]*([A-G][b#]?(m|maj|sus|dim|aug|add)?[0-9]*(\/[A-G][b#]?)?\s*(sus\s*\d)?[\s\-()]*)+$/.test(l.trim())&&l.trim().length>0;
   const body=d.chart.text.replace(/[ \t]{2,}\|/g,' |').split('\n').map(l=>isCh(l)?'<span class="ch">'+esc(l)+'</span>':esc(l)).join('\n');
   $('notes').insertAdjacentHTML('beforeend',`<div class="card chart fold" data-fold data-tap="${d.chart.tap||'Unfold the chart'}"><div class="k">${d.chart.k||'The chart'}</div><div class="body"><pre>${d.chart.title?esc(d.chart.title)+'\n'+esc(d.credits&&d.credits.by||'')+'\n\n':''}${body}</pre>${d.credits&&d.credits.pub?'<div class="pub">'+esc(d.credits.pub)+'</div>':''}</div><div class="tap"><i></i><span>${d.chart.tap||'Unfold the chart'}</span></div></div>`);$('down').hidden=false}
- lines.forEach((l,i)=>{if(prev&&l.s!==prev)h+='<div class="ln gap"></div>';prev=l.s;h+=`<div class="ln" data-i="${i}">${l.ws?l.w.split(' ').map((x,j)=>`<span class="wd" data-j="${j}">${x}</span>`).join(' '):l.w}</div>`});
+ lines.forEach((l,i)=>{if(prev&&l.s!==prev)h+='<div class="ln gap"></div>';prev=l.s;h+=`<div class="ln${l.bg?' bg':''}${l.cue?' cue':''}" data-i="${i}">${l.ws?l.w.split(' ').map((x,j)=>`<span class="wd" data-j="${j}">${x}</span>`).join(' '):l.w}</div>`});
  if(!lines.length){$('words').innerHTML='<div class="wait">'+(d.wait||'The words are folded up below.')+'</div>';$('words').style.height='120px';return}
  track.innerHTML=h;els=[...track.querySelectorAll('.ln[data-i]')];place(0);layout()}).catch(()=>noWords());
 else noWords();
@@ -195,6 +201,7 @@ let wasOn=false,lastKey='';
  if(on&&d){$('pg').style.width=(t/d*100)+'%';$('tm').textContent=fmt(t)+' / '+fmt(d)}
  if(lines.length&&on){let i=-1;for(let j=0;j<lines.length;j++){if(lines[j].t<=t+.15)i=j;else break}
   if(i!==cur){cur=i;els.forEach((e,j)=>{e.classList.toggle('on',j===i);e.classList.toggle('past',j<i)});if(i>=0)place(i)}}
+ if(on&&cur>=0&&els[cur])els[cur].classList.toggle('rest',!!(lines[cur].end&&t>lines[cur].end+.8));
  if(on&&cur>=0&&lines[cur].ws){const ws=lines[cur].ws,sp=els[cur].children;for(let j=0;j<sp.length;j++){const [a0,b0]=ws[j];const e=sp[j];if(t>=b0){e.classList.add('lit');e.classList.remove('now');e.style.removeProperty('--f')}else if(t>=a0){e.classList.add('now');e.classList.remove('lit');e.style.setProperty('--f',Math.min(100,(t-a0)/Math.max(.08,b0-a0)*100).toFixed(1)+'%')}else{e.classList.remove('lit','now');e.style.removeProperty('--f')}}}
  requestAnimationFrame(loop)})();
 
