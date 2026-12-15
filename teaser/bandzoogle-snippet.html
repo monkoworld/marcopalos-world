@@ -82,6 +82,7 @@ body{position:fixed;inset:0;background:var(--bg);color:var(--ink);font:400 16px/
 #mpT h1,#mpT p,#mpT small{font-family:inherit;color:inherit;margin:0;padding:0;letter-spacing:inherit}
 #mpT .name{letter-spacing:normal}
 html,body{overflow:hidden!important;height:100%}
+.music-player,.zoogle-music-player{display:none!important}
 </style>
 <div id="mpT">
 <div class="void" id="mpT_void">
@@ -112,7 +113,7 @@ html,body{overflow:hidden!important;height:100%}
 
 </div>
 <script>{
-const $=id=>document.getElementById(id),R=document.getElementById('mpT');
+const $=id=>document.getElementById(id),R=document.getElementById('mpT');document.body.appendChild(R);
 const root=document.documentElement,pane=$('mpT_pane'),vid=$('mpT_vid'),hz=$('mpT_hz'),em=$('mpT_email'),base=$('mpT_base'),auraEl=$('mpT_aura');
 let k=0;
 $('mpT_nm').innerHTML=['MARCO','PALOS'].map(w=>`<span class="wd" aria-hidden="true">${[...w].map(c=>`<span class="l" style="--i:${k++}">${c}</span>`).join('')}</span>`).join('<span class="gap"></span>');
