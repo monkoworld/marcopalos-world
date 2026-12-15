@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Forever Wild · Sphere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../engine/sphere.css">
+</head>
+<body>
+<script>
+/* Forever Wild (music video, 2024). High-desert cabin, dawn to gold to a night party. Times are video seconds. */
+window.SPHERE={
+ video:'forever-wild.mp4', poster:'forever-wild.jpg', back:'../../',
+ title:'Forever Wild', sub:'Sphere · draft',
+ ground:'desert', firefly:[255,214,100],
+ base:{fire:.15,stars:.1,land:1,dust:.2},
+ cues:[
+  // morning: wake up, dawn through the curtains
+  {at:[0,14],   set:{dawn:[0,1,0,10],hush:[.45,.1],dust:.35,fire:0,land:.7}},
+  {at:[14,57],  set:{dawn:[.5,0,14,20],dust:.25}},
+  {at:[17,22],  set:{night:.45,moon:[0,.45],stars:.4}},             // had me howling at the moon (setup)
+  {at:[37,42],  set:{sun:[0,1]}},{at:[42,48],set:{sun:[1,0]}},      // in the world: the sunrise flares out
+  // out in the desert: wind
+  {at:[57,78],  set:{wind:[0,1,57,61],dust:.6}},
+  // close and quiet: the mirror, "I know we've both been here before"
+  {at:[78,96],  set:{hush:[0,.75,78,82],dust:.1,fire:.05}},
+  // run through this door: night falls
+  {at:[96,111], set:{night:[0,1],stars:[.2,1],hush:[.75,.2,96,100],fire:.3}},
+  {at:[111,120],set:{night:1,stars:1,moon:[0,1],fire:.3}},          // skeleton truck, the mountains, the moon rises
+  // the party: butterflies leave the screen
+  {at:[120,163],set:{night:1,stars:.7,moon:.85,fly:.9,sweep:.25,fire:.15}},
+  {at:[128.6,132],set:{moon:[1.9,1],bloom:[.55,0],sweep:1}},        // Ah-oooh! the howl
+  {at:[150,157],set:{sweep:1}},
+  // last call: butterflies settle into fireflies, the cabin at night
+  {at:[163,171],set:{night:1,stars:.8,moon:.6,fly:[.9,0,163,166],fire:.9,sweep:0}}
+ ],
+ end:{night:1,stars:1,fire:.7,moon:.6},
+ buzz:[129]
+};
+</script>
+<script src="../engine/sphere.js"></script>
+</body>
+</html>
