@@ -106,6 +106,11 @@ html.night .breath{mix-blend-mode:screen}
 .drift i:nth-child(3){left:30%;bottom:0;animation:drA 54s ease-in-out infinite alternate-reverse}
 @keyframes drA{to{transform:translate(18vw,12vh) scale(1.2)}}@keyframes drB{to{transform:translate(-22vw,-10vh) scale(.85)}}
 @media(prefers-reduced-motion:reduce){.drift i{animation:none}}
+
+.ln .wd{display:inline-block;white-space:pre;transition:color .25s,transform .35s cubic-bezier(.2,.8,.2,1),text-shadow .5s}
+.ln.on .wd{color:color-mix(in srgb,var(--ink) 30%,transparent)}
+.ln.on .wd.lit{color:var(--ink);transform:translateY(-2px);text-shadow:0 0 18px color-mix(in srgb,var(--acc) 45%,transparent)}
+.ln.on .wd.now{color:transparent;background:linear-gradient(90deg,var(--ink) var(--f,0%),color-mix(in srgb,var(--ink) 30%,transparent) var(--f,0%));-webkit-background-clip:text;background-clip:text;transform:translateY(-2px)}
 </style>
 </head>
 <body>
@@ -147,7 +152,7 @@ $('notes').innerHTML=notes.join('');if(!notes.length)$('down').hidden=true;
 try{const d=top.document.getElementById('deck');if(d)document.documentElement.style.setProperty('--deck',(top.innerHeight-d.getBoundingClientRect().top)+'px')}catch(e){}
 /* the record plays on the site's deck when there is one, so the sound carries; alone, on its own */
 const P=()=>{try{return window.top!==window&&window.top.deck||null}catch(e){return null}};
-const lone=new Audio();lone.preload='none';
+const lone=new Audio();lone.preload='none';window.__lone=lone;
 const src=ROOT+'music/audio/'+K+'.m4a';
 let started=false;
 const rec={
@@ -169,7 +174,7 @@ if(LYR[K])fetch(LYR[K]).then(r=>r.json()).then(d=>{lines=d.lines||[];let prev=''
  if(d.chart){const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');const isCh=l=>/^[\s(]*([A-G][b#]?(m|maj|sus|dim|aug|add)?[0-9]*(\/[A-G][b#]?)?\s*(sus\s*\d)?[\s\-()]*)+$/.test(l.trim())&&l.trim().length>0;
   const body=d.chart.text.replace(/[ \t]{2,}\|/g,' |').split('\n').map(l=>isCh(l)?'<span class="ch">'+esc(l)+'</span>':esc(l)).join('\n');
   $('notes').insertAdjacentHTML('beforeend',`<div class="card chart fold" data-fold data-tap="${d.chart.tap||'Unfold the chart'}"><div class="k">${d.chart.k||'The chart'}</div><div class="body"><pre>${d.chart.title?esc(d.chart.title)+'\n'+esc(d.credits&&d.credits.by||'')+'\n\n':''}${body}</pre>${d.credits&&d.credits.pub?'<div class="pub">'+esc(d.credits.pub)+'</div>':''}</div><div class="tap"><i></i><span>${d.chart.tap||'Unfold the chart'}</span></div></div>`);$('down').hidden=false}
- lines.forEach((l,i)=>{if(prev&&l.s!==prev)h+='<div class="ln gap"></div>';prev=l.s;h+=`<div class="ln" data-i="${i}">${l.w}</div>`});
+ lines.forEach((l,i)=>{if(prev&&l.s!==prev)h+='<div class="ln gap"></div>';prev=l.s;h+=`<div class="ln" data-i="${i}">${l.ws?l.w.split(' ').map((x,j)=>`<span class="wd" data-j="${j}">${x}</span>`).join(' '):l.w}</div>`});
  if(!lines.length){$('words').innerHTML='<div class="wait">'+(d.wait||'The words are folded up below.')+'</div>';$('words').style.height='120px';return}
  track.innerHTML=h;els=[...track.querySelectorAll('.ln[data-i]')];place(0);layout()}).catch(()=>noWords());
 else noWords();
@@ -184,6 +189,7 @@ let wasOn=false,lastKey='';
  if(on&&d){$('pg').style.width=(t/d*100)+'%';$('tm').textContent=fmt(t)+' / '+fmt(d)}
  if(lines.length&&on){let i=-1;for(let j=0;j<lines.length;j++){if(lines[j].t<=t+.15)i=j;else break}
   if(i!==cur){cur=i;els.forEach((e,j)=>{e.classList.toggle('on',j===i);e.classList.toggle('past',j<i)});if(i>=0)place(i)}}
+ if(on&&cur>=0&&lines[cur].ws){const ws=lines[cur].ws,sp=els[cur].children;for(let j=0;j<sp.length;j++){const [a0,b0]=ws[j];const e=sp[j];if(t>=b0){e.classList.add('lit');e.classList.remove('now')}else if(t>=a0){e.classList.add('now');e.classList.remove('lit');e.style.setProperty('--f',Math.min(100,(t-a0)/Math.max(.08,b0-a0)*100).toFixed(1)+'%')}else{e.classList.remove('lit','now')}}}
  requestAnimationFrame(loop)})();
 
 /* ---------- paper that unfolds ---------- */
