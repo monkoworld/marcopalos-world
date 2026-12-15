@@ -107,7 +107,7 @@ html.night .breath{mix-blend-mode:screen}
 @keyframes drA{to{transform:translate(18vw,12vh) scale(1.2)}}@keyframes drB{to{transform:translate(-22vw,-10vh) scale(.85)}}
 @media(prefers-reduced-motion:reduce){.drift i{animation:none}}
 
-.ln .wd{display:inline-block;white-space:pre;transition:transform .35s cubic-bezier(.2,.8,.2,1),text-shadow .5s}
+.ln .wd{display:inline-block;white-space:pre;padding:0 .12em;margin:0 -.12em;transition:transform .35s cubic-bezier(.2,.8,.2,1),text-shadow .5s}
 .ln.on .wd{color:transparent;background:linear-gradient(90deg,var(--ink) var(--f,0%),color-mix(in srgb,var(--ink) 30%,transparent) var(--f,0%));-webkit-background-clip:text;background-clip:text}
 .ln.on .wd.lit{--f:100%;transform:translateY(-2px);text-shadow:none;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--acc) 40%,transparent))}
 .ln.on .wd.now{transform:translateY(-2px)}
