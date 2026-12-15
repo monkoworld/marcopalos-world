@@ -51,13 +51,13 @@
 <script src="lab/brand/wall.js"></script>
 <script>
 {
-/* v = YouTube id, f = our own video file + p poster (for films not on YouTube), s = vertical short, sp = Sphere page (full film on our own player; only songs with a full video Marco has approved) */
+/* v = YouTube id, f = our own video file + p poster (for films not on YouTube), s = vertical short, sp = Step inside page (full film on our own player; only songs with a full video Marco has approved) */
 const LISTS=[
  /* Only songs from Marco's catalogue that have a full, finished video. Check with Marco before adding any song. */
  {n:'Music videos',items:[
-  {v:'wHAVo3HyZuI',t:'Forever Wild',k:'Music video · 2024 · ✦ Sphere',sp:'lab/brand/watch/sphere/forever-wild/'},
+  {v:'wHAVo3HyZuI',t:'Forever Wild',k:'Music video · 2024 · ✦ Step inside',sp:'lab/brand/watch/step-inside/forever-wild/'},
   {v:'k_YV0uQB9KM',t:'Slow Down',k:'Lyric video · the Adirondacks'},
-  {v:'udkdHX3H47o',t:"A Place We Don't Know",k:'Animated lyric video · ✦ Sphere',sp:'lab/brand/watch/sphere/v2/'},
+  {v:'udkdHX3H47o',t:"A Place We Don't Know",k:'Animated lyric video · ✦ Step inside',sp:'lab/brand/watch/step-inside/a-place-we-dont-know/'},
   {f:'lab/brand/watch/films/a-million-to-one.mp4',p:'lab/brand/watch/films/a-million-to-one.jpg',t:'A Million To One',k:'Lyric video · with special appearances'}
  ]}
 ];
@@ -80,8 +80,8 @@ function place(){if(playing<0)return;const r=W.film(playing).getBoundingClientRe
 function follow(){if(playing<0)return;place();requestAnimationFrame(follow)}
 function start(i){if(playing>=0)stop(true);playing=i;const x=ALL[i];W.into(i);
  try{parent.deck&&parent.deck.stop(true)}catch(e){}
- if(x.sp){ /* Sphere: walk up to the film, then the film becomes the whole room */
-  title(x.t,'Entering the Sphere',true);label();
+ if(x.sp){ /* Step inside: walk up to the film, then the film becomes the whole room */
+  title(x.t,'Stepping inside the film',true);label();
   const shell=window.top!==window.self;let to=x.sp+'?back='+encodeURIComponent(shell?'../../../#watch':'../../');
   setTimeout(()=>{try{(shell?window.top:window).location.href=new URL(to,document.baseURI).href}catch(e){location.href=to}},950);return}
  if(x.f)scr.innerHTML=`<video src="${x.f}" poster="${x.p||''}" controls autoplay playsinline style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>`;else

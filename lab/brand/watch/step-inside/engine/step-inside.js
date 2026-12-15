@@ -1,4 +1,4 @@
-/* Sphere engine: the film is the main screen, the world extends past it.
+/* Step inside engine: the film is the main screen, the world extends past it.
    A film page sets window.SPHERE = {video, poster, title, sub, back, base, cues, end, buzz, firefly} then loads this file.
    Film keys: ground ('hills' or 'desert'); rooms {name:{effect values}}; shots [[startSeconds,'room'],...] so the world follows the edit cut by cut.
    Room keys: tint [r,g,b] + tintA, curtain shafts ember pendant monitor wave glint rings pulse.
@@ -7,15 +7,15 @@
 {
 const C=window.SPHERE||{};
 {const b=new URLSearchParams(location.search).get('back');if(b&&/^(\.\.\/)+[\w\/#-]*$/.test(b))C.back=b}
-document.title=(C.title||'Film')+' · Sphere';
+document.title=(C.title||'Film')+' · Step inside';
 document.body.insertAdjacentHTML('afterbegin',`<canvas id="world"></canvas><canvas id="near"></canvas><canvas id="spill"></canvas><div id="tint"></div><canvas id="land"></canvas><div id="flood"></div><canvas id="fx"></canvas>
 <div class="screen" id="screen"><video id="v" playsinline preload="auto" src="${C.video}" poster="${C.poster||''}"></video></div>
 <canvas id="over"></canvas><canvas id="fore"></canvas><div id="bloom"></div><div class="vig"></div><div id="dark"></div>
 <div class="lights">House lights down</div>
 <div class="ui"><div class="top"><a href="${C.back||'../../'}">← Wall</a><span class="who"><i></i><span id="count">14</span>&nbsp;watching</span><button id="sound">Sound on</button></div>
-<div class="turn">Turn your phone sideways for the full Sphere</div><div class="cue" id="cue"></div>
+<div class="turn">Turn your phone sideways to step all the way inside</div><div class="cue" id="cue"></div>
 <button class="go" id="go" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg></button>
-<div class="bar" id="bar"><i id="pg"></i></div><div class="title"><b>${C.title||''}</b><span>${C.sub||'Sphere'}</span></div></div>`);
+<div class="bar" id="bar"><i id="pg"></i></div><div class="title"><b>${C.title||''}</b><span>${C.sub||'Step inside'}</span></div></div>`);
 const $=id=>document.getElementById(id),v=$('v'),SC=$('screen');
 const cv={},cx={};['world','near','land','spill','fx','over','fore'].forEach(k=>{cv[k]=$(k);cx[k]=cv[k].getContext('2d')});
 const nprobe=document.createElement('canvas');nprobe.width=64;nprobe.height=36;const npx=nprobe.getContext('2d',{willReadFrequently:true});let neon=[];
@@ -24,9 +24,9 @@ const Q=new URLSearchParams(location.search);
 const tiny=document.createElement('canvas'),tx=tiny.getContext('2d'),tiny2=document.createElement('canvas'),tx2=tiny2.getContext('2d');
 let w=0,h=0,dpr=1,scr={x:0,y:0,w:0,h:0};
 function size(){dpr=1;w=innerWidth;h=innerHeight; // glows are soft by nature: full-res canvases are wasted work
- cv.world.width=Math.round(w/14);cv.world.height=Math.round(h/14);
- cv.near.width=Math.round(w/6);cv.near.height=Math.round(h/6);
- cv.spill.width=Math.round(w/8);cv.spill.height=Math.round(h/8);
+ cv.world.width=Math.round(w/5);cv.world.height=Math.round(h/5);
+ cv.near.width=Math.round(w/2.5);cv.near.height=Math.round(h/2.5);
+ cv.spill.width=Math.round(w/4);cv.spill.height=Math.round(h/4);
  tiny.width=Math.max(8,Math.round(w/48));tiny.height=Math.max(6,Math.round(h/48));tiny2.width=Math.max(16,Math.round(w/30));tiny2.height=Math.max(10,Math.round(h/30));
  ['land','fx','over','fore'].forEach(k=>{cv[k].width=w*dpr;cv[k].height=h*dpr;cx[k].setTransform(dpr,0,0,dpr,0,0)});
  rect();makeLand()}
@@ -195,8 +195,8 @@ function frame(ts){const raw=ts-last;const dt=Math.min(50,raw||16)/16.7;last=ts;
  // walls
  if(v.readyState>=2){
   const W0=cv.world,N=cv.near,S=cv.spill;
-  fc++;if(!LOW||fc%2===0){tx.clearRect(0,0,tiny.width,tiny.height);drawMirror(tx,tiny);cx.world.globalAlpha=.65;cx.world.drawImage(tiny,0,0,W0.width,W0.height);cx.world.globalAlpha=1}
-  if(!LOW||fc%2===1){tx2.clearRect(0,0,tiny2.width,tiny2.height);drawMirror(tx2,tiny2);cx.near.clearRect(0,0,N.width,N.height);cx.near.drawImage(tiny2,0,0,N.width,N.height);nearMask(cx.near,N)}
+  fc++;if(!LOW||fc%2===0){cx.world.globalAlpha=.5;drawMirror(cx.world,W0);cx.world.globalAlpha=1}
+  if(!LOW||fc%2===1){cx.near.clearRect(0,0,N.width,N.height);drawMirror(cx.near,N);nearMask(cx.near,N)}
   cx.spill.clearRect(0,0,S.width,S.height);const s=S.width/w,k2=1.6+lvl*.5,sw=scr.w*s*k2,sh=scr.h*s*k2;cx.spill.drawImage(v,(S.width-sw)/2,(S.height-sh)/2,sw,sh)}
  drawLand(t,ts);
  // particles
@@ -261,7 +261,7 @@ function frame(ts){const raw=ts-last;const dt=Math.min(50,raw||16)/16.7;last=ts;
  $('tint').style.background=`rgb(${tintC.map(Math.round)})`;$('tint').style.opacity=cur.tintA.toFixed(3);
  cv.world.style.opacity=Math.min(1,(.42+lum*.42+lvl*.25)*dim2*1.1).toFixed(2); // tiny canvas scaled up is already soft: no live CSS blur (that was the lag)
  cv.spill.style.opacity=((.5+lum*.45+lvl*.35)*(1-.5*cur.hush)*pul).toFixed(2);
- cv.near.style.opacity=Math.min(1,.8*(1-cur.melt)*(1-.5*cur.hush)*pul).toFixed(3);
+ cv.near.style.opacity=Math.min(1,(1-cur.melt)*(1-.5*cur.hush)*pul).toFixed(3);
  if(!SC.classList.contains('melt'))SC.style.transform=`translate(calc(-50% + ${mx*-10}px),calc(-50% + ${my*-8}px))`;else SC.style.transform='translate(-50%,-50%)';
  (C.buzz||[]).forEach(bt=>{if(t>bt&&t<bt+1&&!buzzed[bt]){buzzed[bt]=1;try{navigator.vibrate&&navigator.vibrate([60,40,120,40,200])}catch(e){}}if(t<bt-4)buzzed[bt]=0});
  $('pg').style.width=(v.duration?t/v.duration*100:0)+'%';
