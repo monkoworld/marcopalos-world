@@ -7,42 +7,44 @@
   "title": "“TIME”",
   "k": "The lyric sheet",
   "tap": "Unfold the lyric sheet",
-  "text": "I’ve been here before\nFeeling the void\nAnd I see my own reflection\n\nFriends that once were, now are\nFading before me\nAnd the distance keeps on growing\n\nIt’s just a matter of time...\n\nNight falls and I close my eyes\nThe memories of yore\nRush through my mind\n\nThis empty space\nWithin my soul\nStill carries the weight\nOf all my woes\n\nI wish I could’ve learned\nAny other way\nBut I felt most alive\nWhen I was in pain\n\nWherever you are\nI want you to know I’m sorry\nIt’s clear, I’m here\nStanding on the other side of me\n\nThe hell that we went through\nAwakened the best and worst of me\nIt’s time to set our heart free\n\nI’ve been here before\nFeeling the void\nAnd I see my own reflection\n\nFriends that once were, now are\nFading before me\nAnd the distance keeps on growing\n\nIt’s just a matter of time\n\nWherever you are\nI want you to know I’m sorry\nIt’s clear, we’re here\nstanding on the other side of this\n\nThe storms that we went through\nAwakened the best and worst in you\nIt’s time to set our heart free\n\nWherever you are\nI need you to know we’ve made it\nIt’s near, we’re here\nStanding on the road to loving you\n\nAnd even if we fail\nA million winds will fill our sails\nIt’s written in the stars to see\n\nAnd all that you’ve done\nHas brought us to this place of one\nIt’s clear we’re here\nstanding on the other side of me\n\nThe struggles that we face\nCan lift us to a higher place\nIt’s time to set our heart free"
+  "text": "I’ve been here before\nFeeling the void\nAnd I see my own reflection\n\nFriends that once were, now are\nFading before me\nAnd the distance keeps on growing\n\nIt’s just a matter of time...\n\nNight falls and I close my eyes\nThe memories of yore\nRush through my mind\n\nThis empty space\nWithin my soul\nStill carries the weight\nOf all my woes\n\nI wish I could’ve learned\nAny other way\nBut I felt most alive\nWhen I was in pain\n\nWherever you are\nI want you to know I’m sorry\nIt’s clear, I’m here\nStanding on the other side of me\n\nThe hell that we went through\nAwakened the best and worst of me\nIt’s time to set our heart free\n\nI’ve been here before\nFeeling the void\nAnd I see my own reflection\n\nFriends that once were, now are\nFading before me\nAnd the distance keeps on growing\n\nIt’s just a matter of time\n\nWherever you are\nI want you to know I’m sorry\nIt’s clear, we’re here\nstanding on the other side of this\n\nThe storms that we went through\nAwakened the best and worst in you\nIt’s time to set our hearts free\n\nWherever you are\nI need you to know we’ve made it\nIt’s near, we’re here\nStanding on the road to loving you\n\nAnd even if we fail\nA million winds will fill our sails\nIt’s written in the stars to see\n\nAnd all that you’ve done\nHas brought us to this place of one\nIt’s clear we’re here\nstanding on the other side of me\n\nThe struggles that we face\nCan lift us to a higher place\nIt’s time to set our heart free"
  },
  "src": "music/audio/time.m4a",
  "dur": 313.75,
- "note": "Words from DistroKid (Marco’s submitted lyrics); timed to the master with faster-whisper word timestamps.",
+ "note": "Words from DistroKid (Marco’s submitted lyrics); timed to the master with faster-whisper word timestamps. Line windows locked by Marco with the tap-along page.",
  "lines": [
   {
-   "t": 29.56,
+   "t": 26.06,
    "w": "I’ve been here before",
    "s": "s0",
    "ws": [
     [
      29.56,
-     29.98
+     29.88
     ],
     [
      29.98,
-     29.98
+     29.88
     ],
     [
      29.98,
-     29.98
+     29.88
     ],
     [
      29.98,
-     29.98
+     29.88
     ]
-   ]
+   ],
+   "end": 29.88,
+   "tapped": true
   },
   {
-   "t": 29.98,
+   "t": 30.34,
    "w": "Feeling the void",
    "s": "s0",
    "ws": [
     [
-     29.98,
+     30.34,
      31.04
     ],
     [
@@ -51,17 +53,19 @@
     ],
     [
      31.7,
-     32.66
+     32.63
     ]
-   ]
+   ],
+   "end": 32.63,
+   "tapped": true
   },
   {
-   "t": 32.66,
+   "t": 32.92,
    "w": "And I see my own reflection",
    "s": "s0",
    "ws": [
     [
-     32.66,
+     32.92,
      33.34
     ],
     [
@@ -84,20 +88,22 @@
      34.58,
      35.54
     ]
-   ]
+   ],
+   "end": 36.42,
+   "tapped": true
   },
   {
-   "t": 37.12,
+   "t": 37.68,
    "w": "Friends that once were, now are",
    "s": "s1",
    "ws": [
     [
-     37.12,
-     38.18
+     37.68,
+     38.51
     ],
     [
-     38.18,
-     38.58
+     38.51,
+     38.98
     ],
     [
      38.98,
@@ -105,25 +111,27 @@
     ],
     [
      39.6,
-     40.05
+     40.32
     ],
     [
-     40.05,
-     40.5
+     40.32,
+     40.87
     ],
     [
-     40.5,
-     40.95
+     40.87,
+     41.41
     ]
-   ]
+   ],
+   "end": 41.41,
+   "tapped": true
   },
   {
-   "t": 41.4,
+   "t": 41.94,
    "w": "Fading before me",
    "s": "s1",
    "ws": [
     [
-     41.4,
+     41.94,
      42.7
     ],
     [
@@ -132,9 +140,11 @@
     ],
     [
      43.6,
-     44.46
+     44.33
     ]
-   ]
+   ],
+   "end": 44.33,
+   "tapped": true
   },
   {
    "t": 44.46,
@@ -165,15 +175,17 @@
      46.48,
      47.24
     ]
-   ]
+   ],
+   "end": 47.4,
+   "tapped": true
   },
   {
-   "t": 47.24,
+   "t": 47.95,
    "w": "It’s just a matter of time...",
    "s": "s2",
    "ws": [
     [
-     47.24,
+     47.95,
      48.36
     ],
     [
@@ -196,16 +208,18 @@
      49.44,
      49.98
     ]
-   ]
+   ],
+   "end": 50.83,
+   "tapped": true
   },
   {
-   "t": 61.64,
+   "t": 60.97,
    "w": "Night falls and I close my eyes",
    "s": "s3",
    "ws": [
     [
-     61.64,
-     61.76
+     60.97,
+     61.64
     ],
     [
      61.64,
@@ -213,7 +227,7 @@
     ],
     [
      62.34,
-     62.49
+     62.64
     ],
     [
      62.64,
@@ -229,21 +243,23 @@
     ],
     [
      63.74,
-     65.08
+     64.83
     ]
-   ]
+   ],
+   "end": 64.83,
+   "tapped": true
   },
   {
-   "t": 65.08,
+   "t": 65.18,
    "w": "The memories of yore",
    "s": "s3",
    "ws": [
     [
-     65.08,
-     65.2
+     65.18,
+     65.33
     ],
     [
-     65.08,
+     65.18,
      65.9
     ],
     [
@@ -252,17 +268,19 @@
     ],
     [
      66.64,
-     67.09
+     67.55
     ]
-   ]
+   ],
+   "end": 67.55,
+   "tapped": true
   },
   {
-   "t": 67.34,
+   "t": 68.07,
    "w": "Rush through my mind",
    "s": "s3",
    "ws": [
     [
-     67.34,
+     68.07,
      68.6
     ],
     [
@@ -277,29 +295,33 @@
      69.72,
      71.5
     ]
-   ]
+   ],
+   "end": 71.51,
+   "tapped": true
   },
   {
-   "t": 73.2,
+   "t": 72.44,
    "w": "This empty space",
    "s": "s4",
    "ws": [
     [
+     72.44,
+     72.78
+    ],
+    [
+     72.78,
+     73.2
+    ],
+    [
      73.2,
-     73.32
-    ],
-    [
-     73.32,
-     73.44
-    ],
-    [
-     73.32,
-     73.86
+     73.69
     ]
-   ]
+   ],
+   "end": 73.69,
+   "tapped": true
   },
   {
-   "t": 73.86,
+   "t": 73.79,
    "w": "Within my soul",
    "s": "s4",
    "ws": [
@@ -313,18 +335,20 @@
     ],
     [
      74.8,
-     75.24
+     75.04
     ]
-   ]
+   ],
+   "end": 75.04,
+   "tapped": true
   },
   {
-   "t": 75.24,
+   "t": 75.18,
    "w": "Still carries the weight",
    "s": "s4",
    "ws": [
     [
-     75.24,
-     75.36
+     75.18,
+     75.24
     ],
     [
      75.24,
@@ -336,12 +360,14 @@
     ],
     [
      76.32,
-     76.58
+     76.53
     ]
-   ]
+   ],
+   "end": 76.53,
+   "tapped": true
   },
   {
-   "t": 76.68,
+   "t": 76.64,
    "w": "Of all my woes",
    "s": "s4",
    "ws": [
@@ -359,17 +385,19 @@
     ],
     [
      77.68,
-     78.06
+     78.02
     ]
-   ]
+   ],
+   "end": 78.02,
+   "tapped": true
   },
   {
-   "t": 78.06,
+   "t": 78.13,
    "w": "I wish I could’ve learned",
    "s": "s5",
    "ws": [
     [
-     78.06,
+     78.13,
      78.56
     ],
     [
@@ -382,22 +410,24 @@
     ],
     [
      78.96,
-     79.41
+     79.19
     ],
     [
-     79.41,
-     79.86
+     79.19,
+     79.41
     ]
-   ]
+   ],
+   "end": 79.41,
+   "tapped": true
   },
   {
-   "t": 80.1,
+   "t": 79.51,
    "w": "Any other way",
    "s": "s5",
    "ws": [
     [
-     80.1,
-     80.22
+     79.51,
+     80.1
     ],
     [
      80.1,
@@ -405,12 +435,14 @@
     ],
     [
      80.4,
-     80.88
+     80.73
     ]
-   ]
+   ],
+   "end": 80.73,
+   "tapped": true
   },
   {
-   "t": 80.88,
+   "t": 80.82,
    "w": "But I felt most alive",
    "s": "s5",
    "ws": [
@@ -432,12 +464,14 @@
     ],
     [
      81.98,
-     82.48
+     82.26
     ]
-   ]
+   ],
+   "end": 82.26,
+   "tapped": true
   },
   {
-   "t": 82.48,
+   "t": 82.34,
    "w": "When I was in pain",
    "s": "s5",
    "ws": [
@@ -459,12 +493,14 @@
     ],
     [
      83.68,
-     84.13
+     84.86
     ]
-   ]
+   ],
+   "end": 84.86,
+   "tapped": true
   },
   {
-   "t": 85.86,
+   "t": 85.46,
    "w": "Wherever you are",
    "s": "s6",
    "ws": [
@@ -480,15 +516,17 @@
      87.0,
      88.02
     ]
-   ]
+   ],
+   "end": 88.1,
+   "tapped": true
   },
   {
-   "t": 88.02,
+   "t": 88.38,
    "w": "I want you to know I’m sorry",
    "s": "s6",
    "ws": [
     [
-     88.02,
+     88.38,
      88.76
     ],
     [
@@ -515,15 +553,17 @@
      90.02,
      90.9
     ]
-   ]
+   ],
+   "end": 91.02,
+   "tapped": true
   },
   {
-   "t": 92.28,
+   "t": 92.62,
    "w": "It’s clear, I’m here",
    "s": "s6",
    "ws": [
     [
-     92.28,
+     92.62,
      93.04
     ],
     [
@@ -536,12 +576,14 @@
     ],
     [
      93.88,
-     94.08
+     93.96
     ]
-   ]
+   ],
+   "end": 93.96,
+   "tapped": true
   },
   {
-   "t": 94.08,
+   "t": 94.05,
    "w": "Standing on the other side of me",
    "s": "s6",
    "ws": [
@@ -571,17 +613,19 @@
     ],
     [
      95.72,
-     96.68
+     96.52
     ]
-   ]
+   ],
+   "end": 96.52,
+   "tapped": true
   },
   {
-   "t": 96.68,
+   "t": 97.13,
    "w": "The hell that we went through",
    "s": "s7",
    "ws": [
     [
-     96.68,
+     97.13,
      97.48
     ],
     [
@@ -602,18 +646,20 @@
     ],
     [
      98.62,
-     99.88
+     99.56
     ]
-   ]
+   ],
+   "end": 99.56,
+   "tapped": true
   },
   {
-   "t": 100.64,
+   "t": 100.01,
    "w": "Awakened the best and worst of me",
    "s": "s7",
    "ws": [
     [
-     100.64,
-     100.76
+     100.01,
+     100.64
     ],
     [
      100.64,
@@ -633,21 +679,23 @@
     ],
     [
      101.92,
-     102.06
+     102.2
     ],
     [
      102.2,
-     103.1
+     103.05
     ]
-   ]
+   ],
+   "end": 103.05,
+   "tapped": true
   },
   {
-   "t": 103.1,
+   "t": 104.27,
    "w": "It’s time to set our heart free",
    "s": "s7",
    "ws": [
     [
-     103.1,
+     104.27,
      104.78
     ],
     [
@@ -668,21 +716,23 @@
     ],
     [
      106.26,
-     106.88
+     107.5
     ],
     [
      107.5,
      109.04
     ]
-   ]
+   ],
+   "end": 112.96,
+   "tapped": true
   },
   {
-   "t": 130.22,
+   "t": 130.74,
    "w": "I’ve been here before",
    "s": "s8",
    "ws": [
     [
-     130.22,
+     130.74,
      131.62
     ],
     [
@@ -697,15 +747,17 @@
      132.84,
      134.32
     ]
-   ]
+   ],
+   "end": 134.68,
+   "tapped": true
   },
   {
-   "t": 134.32,
+   "t": 134.99,
    "w": "Feeling the void",
    "s": "s8",
    "ws": [
     [
-     134.32,
+     134.99,
      135.8
     ],
     [
@@ -714,12 +766,14 @@
     ],
     [
      136.34,
-     137.5
+     137.37
     ]
-   ]
+   ],
+   "end": 137.37,
+   "tapped": true
   },
   {
-   "t": 137.5,
+   "t": 137.49,
    "w": "And I see my own reflection",
    "s": "s8",
    "ws": [
@@ -733,7 +787,7 @@
     ],
     [
      138.4,
-     138.4
+     138.5
     ],
     [
      138.4,
@@ -747,20 +801,22 @@
      139.3,
      140.44
     ]
-   ]
+   ],
+   "end": 141.38,
+   "tapped": true
   },
   {
-   "t": 140.44,
+   "t": 142.41,
    "w": "Friends that once were, now are",
    "s": "s9",
    "ws": [
     [
-     140.44,
-     143.28
+     142.41,
+     143.31
     ],
     [
-     143.28,
-     143.55
+     143.31,
+     143.82
     ],
     [
      143.82,
@@ -768,25 +824,27 @@
     ],
     [
      144.34,
-     144.79
+     145.06
     ],
     [
-     144.79,
-     145.24
+     145.06,
+     145.6
     ],
     [
-     145.24,
-     145.69
+     145.6,
+     146.14
     ]
-   ]
+   ],
+   "end": 146.14,
+   "tapped": true
   },
   {
-   "t": 146.16,
+   "t": 146.64,
    "w": "Fading before me",
    "s": "s9",
    "ws": [
     [
-     146.16,
+     146.64,
      147.38
     ],
     [
@@ -795,12 +853,14 @@
     ],
     [
      148.26,
-     149.38
+     149.14
     ]
-   ]
+   ],
+   "end": 149.14,
+   "tapped": true
   },
   {
-   "t": 149.38,
+   "t": 149.26,
    "w": "And the distance keeps on growing",
    "s": "s9",
    "ws": [
@@ -828,15 +888,17 @@
      151.2,
      152.2
     ]
-   ]
+   ],
+   "end": 152.71,
+   "tapped": true
   },
   {
-   "t": 152.2,
+   "t": 152.79,
    "w": "It’s just a matter of time",
    "s": "s10",
    "ws": [
     [
-     152.2,
+     152.79,
      153.14
     ],
     [
@@ -859,10 +921,12 @@
      154.16,
      154.56
     ]
-   ]
+   ],
+   "end": 157.69,
+   "tapped": true
   },
   {
-   "t": 167.42,
+   "t": 166.98,
    "w": "Wherever you are",
    "s": "s11",
    "ws": [
@@ -878,15 +942,17 @@
      168.44,
      169.52
     ]
-   ]
+   ],
+   "end": 169.7,
+   "tapped": true
   },
   {
-   "t": 169.52,
+   "t": 169.79,
    "w": "I want you to know I’m sorry",
    "s": "s11",
    "ws": [
     [
-     169.52,
+     169.79,
      170.16
     ],
     [
@@ -913,15 +979,17 @@
      171.54,
      172.4
     ]
-   ]
+   ],
+   "end": 173.09,
+   "tapped": true
   },
   {
-   "t": 173.88,
+   "t": 174.2,
    "w": "It’s clear, we’re here",
    "s": "s11",
    "ws": [
     [
-     173.88,
+     174.2,
      174.56
     ],
     [
@@ -936,10 +1004,12 @@
      175.28,
      175.5
     ]
-   ]
+   ],
+   "end": 175.55,
+   "tapped": true
   },
   {
-   "t": 175.5,
+   "t": 175.48,
    "w": "standing on the other side of this",
    "s": "s11",
    "ws": [
@@ -969,17 +1039,19 @@
     ],
     [
      177.24,
-     177.69
+     178.07
     ]
-   ]
+   ],
+   "end": 178.07,
+   "tapped": true
   },
   {
-   "t": 178.42,
+   "t": 178.6,
    "w": "The storms that we went through",
    "s": "s12",
    "ws": [
     [
-     178.42,
+     178.6,
      178.84
     ],
     [
@@ -1000,18 +1072,20 @@
     ],
     [
      180.1,
-     181.2
+     180.91
     ]
-   ]
+   ],
+   "end": 180.91,
+   "tapped": true
   },
   {
-   "t": 182.02,
+   "t": 181.42,
    "w": "Awakened the best and worst in you",
    "s": "s12",
    "ws": [
     [
-     182.02,
-     182.14
+     181.42,
+     182.02
     ],
     [
      182.02,
@@ -1031,21 +1105,23 @@
     ],
     [
      183.44,
-     183.58
+     183.72
     ],
     [
      183.72,
-     184.74
+     184.31
     ]
-   ]
+   ],
+   "end": 184.31,
+   "tapped": true
   },
   {
-   "t": 185.42,
-   "w": "It’s time to set our heart free",
+   "t": 185.65,
+   "w": "It’s time to set our hearts free",
    "s": "s12",
    "ws": [
     [
-     185.42,
+     185.65,
      186.2
     ],
     [
@@ -1066,40 +1142,44 @@
     ],
     [
      187.74,
-     188.22
+     188.7
     ],
     [
      188.7,
      190.52
     ]
-   ]
+   ],
+   "end": 194.03,
+   "tapped": true
   },
   {
-   "t": 222.98,
+   "t": 225.22,
    "w": "Wherever you are",
    "s": "s13",
    "ws": [
     [
-     222.98,
-     223.1
+     225.22,
+     226.33
     ],
     [
-     222.98,
+     226.33,
      226.74
     ],
     [
      226.74,
      227.6
     ]
-   ]
+   ],
+   "end": 227.89,
+   "tapped": true
   },
   {
-   "t": 227.6,
+   "t": 227.98,
    "w": "I need you to know we’ve made it",
    "s": "s13",
    "ws": [
     [
-     227.6,
+     227.98,
      228.34
     ],
     [
@@ -1128,22 +1208,24 @@
     ],
     [
      229.96,
-     231.82
+     230.79
     ]
-   ]
+   ],
+   "end": 230.79,
+   "tapped": true
   },
   {
-   "t": 231.82,
+   "t": 232.17,
    "w": "It’s near, we’re here",
    "s": "s13",
    "ws": [
     [
-     231.82,
+     232.17,
      232.74
     ],
     [
      232.74,
-     232.86
+     232.96
     ],
     [
      232.96,
@@ -1151,12 +1233,14 @@
     ],
     [
      233.44,
-     233.68
+     233.51
     ]
-   ]
+   ],
+   "end": 233.51,
+   "tapped": true
   },
   {
-   "t": 233.68,
+   "t": 233.59,
    "w": "Standing on the road to loving you",
    "s": "s13",
    "ws": [
@@ -1174,29 +1258,31 @@
     ],
     [
      234.56,
-     235.01
+     234.98
     ],
     [
-     235.01,
-     235.46
+     234.98,
+     235.19
     ],
     [
-     235.46,
-     235.91
+     235.19,
+     235.82
     ],
     [
-     235.91,
-     236.36
+     235.82,
+     236.14
     ]
-   ]
+   ],
+   "end": 236.14,
+   "tapped": true
   },
   {
-   "t": 236.7,
+   "t": 236.78,
    "w": "And even if we fail",
    "s": "s14",
    "ws": [
     [
-     236.7,
+     236.78,
      237.16
     ],
     [
@@ -1215,15 +1301,17 @@
      238.48,
      239.14
     ]
-   ]
+   ],
+   "end": 239.36,
+   "tapped": true
   },
   {
-   "t": 239.14,
+   "t": 239.46,
    "w": "A million winds will fill our sails",
    "s": "s14",
    "ws": [
     [
-     239.14,
+     239.46,
      239.94
     ],
     [
@@ -1248,22 +1336,24 @@
     ],
     [
      242.62,
-     243.82
+     243.75
     ]
-   ]
+   ],
+   "end": 243.75,
+   "tapped": true
   },
   {
-   "t": 243.82,
+   "t": 243.84,
    "w": "It’s written in the stars to see",
    "s": "s14",
    "ws": [
     [
-     243.82,
+     243.84,
      244.5
     ],
     [
      244.5,
-     244.7
+     244.9
     ],
     [
      244.9,
@@ -1285,15 +1375,17 @@
      247.04,
      248.0
     ]
-   ]
+   ],
+   "end": 248.19,
+   "tapped": true
   },
   {
-   "t": 248.0,
+   "t": 248.31,
    "w": "And all that you’ve done",
    "s": "s15",
    "ws": [
     [
-     248.0,
+     248.31,
      248.74
     ],
     [
@@ -1312,16 +1404,18 @@
      250.28,
      250.9
     ]
-   ]
+   ],
+   "end": 251.12,
+   "tapped": true
   },
   {
-   "t": 251.6,
+   "t": 251.3,
    "w": "Has brought us to this place of one",
    "s": "s15",
    "ws": [
     [
-     251.6,
-     251.72
+     251.3,
+     251.6
     ],
     [
      251.6,
@@ -1351,10 +1445,12 @@
      253.66,
      254.7
     ]
-   ]
+   ],
+   "end": 254.76,
+   "tapped": true
   },
   {
-   "t": 255.7,
+   "t": 255.49,
    "w": "It’s clear we’re here",
    "s": "s15",
    "ws": [
@@ -1364,7 +1460,7 @@
     ],
     [
      256.34,
-     256.34
+     256.44
     ],
     [
      256.34,
@@ -1372,12 +1468,14 @@
     ],
     [
      256.68,
-     256.96
+     256.84
     ]
-   ]
+   ],
+   "end": 256.84,
+   "tapped": true
   },
   {
-   "t": 256.96,
+   "t": 256.94,
    "w": "standing on the other side of me",
    "s": "s15",
    "ws": [
@@ -1407,17 +1505,19 @@
     ],
     [
      259.7,
-     259.7
+     259.73
     ]
-   ]
+   ],
+   "end": 259.73,
+   "tapped": true
   },
   {
-   "t": 259.7,
+   "t": 260.1,
    "w": "The struggles that we face",
    "s": "s16",
    "ws": [
     [
-     259.7,
+     260.1,
      260.36
     ],
     [
@@ -1434,17 +1534,19 @@
     ],
     [
      261.62,
-     262.68
+     262.67
     ]
-   ]
+   ],
+   "end": 262.67,
+   "tapped": true
   },
   {
-   "t": 262.68,
+   "t": 262.77,
    "w": "Can lift us to a higher place",
    "s": "s16",
    "ws": [
     [
-     262.68,
+     262.77,
      263.3
     ],
     [
@@ -1469,17 +1571,19 @@
     ],
     [
      265.14,
-     266.7
+     266.44
     ]
-   ]
+   ],
+   "end": 266.44,
+   "tapped": true
   },
   {
-   "t": 266.7,
+   "t": 267.17,
    "w": "It’s time to set our heart free",
    "s": "s16",
    "ws": [
     [
-     266.7,
+     267.17,
      267.66
     ],
     [
@@ -1500,13 +1604,15 @@
     ],
     [
      269.38,
-     269.9
+     270.42
     ],
     [
      270.42,
      273.8
     ]
-   ]
+   ],
+   "end": 281.34,
+   "tapped": true
   }
  ]
 }
