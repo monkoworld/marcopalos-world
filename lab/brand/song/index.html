@@ -170,7 +170,11 @@ let lines=[],els=[],cur=-1;
 const track=$('track');
 if(LYR[K])fetch(LYR[K]).then(r=>r.json()).then(d=>{lines=d.lines||[];
  /* his own taps from the tap-along page win, and the words inside each line move with them */
- try{const tp=JSON.parse(localStorage.getItem('mp-tap-'+K)||'{}');Object.keys(tp).forEach(i=>{const l=lines[+i];if(!l)return;const dt=tp[i]-l.t;l.t=tp[i];if(l.ws)l.ws=l.ws.map(([a,b])=>[+(a+dt).toFixed(2),+(b+dt).toFixed(2)])})}catch(e){}let prev='',h='';
+ try{const tp=JSON.parse(localStorage.getItem('mp-tap-'+K)||'{}');Object.keys(tp).forEach(i=>{const l=lines[+i];if(!l)return;const v=tp[i],st=Array.isArray(v)?v[0]:v,en=Array.isArray(v)?v[1]:null;
+  if(l.ws&&l.ws.length){const a0=l.ws[0][0],b0=l.ws[l.ws.length-1][1];
+   if(en!=null&&b0>a0){const k=(en-st)/(b0-a0);l.ws=l.ws.map(([a,b])=>[+(st+(a-a0)*k).toFixed(2),+(st+(b-a0)*k).toFixed(2)])}
+   else{const dt=st-a0;l.ws=l.ws.map(([a,b])=>[+(a+dt).toFixed(2),+(b+dt).toFixed(2)])}}
+  l.t=st})}catch(e){}let prev='',h='';
  if(d.credits&&d.credits.by)$('by').textContent=d.credits.by;
  /* his chart, as he wrote it: chord lines picked out in the song's color */
  if(d.chart){const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');const isCh=l=>/^[\s(]*([A-G][b#]?(m|maj|sus|dim|aug|add)?[0-9]*(\/[A-G][b#]?)?\s*(sus\s*\d)?[\s\-()]*)+$/.test(l.trim())&&l.trim().length>0;

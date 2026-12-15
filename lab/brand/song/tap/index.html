@@ -39,6 +39,7 @@ li.gap{height:10px;padding:0;pointer-events:none}
 .out.on{display:block}
 .toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:#16181a;padding:10px 16px;border-radius:18px;font:500 12px/1 Jost;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.on{opacity:1}
+.holding .stage{background:rgba(232,176,74,.2);box-shadow:0 0 0 2px var(--acc) inset}.holding .now{color:var(--acc)}.holding .tap{background:var(--ink)}
 </style>
 </head>
 <body>
@@ -52,10 +53,10 @@ li.gap{height:10px;padding:0;pointer-events:none}
   <span class="tm" id="tm">0:00</span>
  </div>
  <div class="stage">
-  <div class="k">Tap when this line starts</div>
+  <div class="k">Hold while you sing this line</div>
   <div class="now" id="now"></div>
   <div class="nx" id="nx"></div>
-  <div class="help"><b>Space</b> or the big button marks the line. <b>Backspace</b> or Undo takes back the last tap. Click any line below to start from there. Your taps play in the song room right away on this browser.</div>
+  <div class="help"><b>Hold Space</b> (or the big button) from the first word to the last, then let go. <b>Backspace</b> or Undo takes back the last tap. Click any line below to start from there. Your taps play in the song room right away on this browser.</div>
  </div>
  <div class="bar">
   <button class="pri" id="send">Copy my timing</button>
@@ -64,7 +65,7 @@ li.gap{height:10px;padding:0;pointer-events:none}
  <div class="out" id="out"></div>
  <ol id="list"></ol>
 </div>
-<button class="tap" id="tap">Tap</button>
+<button class="tap" id="tap">Hold</button>
 <div class="toast" id="toast"></div>
 <script>
 {
@@ -86,26 +87,34 @@ fetch('../../worlds/'+K+'/lyrics.json').then(r=>r.json()).then(d=>{lines=d.lines
  if(!lines.length){$('now').textContent='No lyrics to time for this one yet.';return}
  let h='',prev='';lines.forEach((l,i)=>{if(prev&&l.s!==prev)h+='<li class="gap"></li>';prev=l.s;h+=`<li data-i="${i}"><span class="t" id="t${i}"></span><span class="w">${l.w}</span></li>`});
  $('list').innerHTML=h;$('list').querySelectorAll('li[data-i]').forEach(li=>li.onclick=()=>startAt(+li.dataset.i));paint()});
-const tOf=i=>taps[i]!=null?taps[i]:orig[i];
-function paint(){lines.forEach((l,i)=>{const el=$('t'+i);if(!el)return;el.textContent=fmt(tOf(i));const li=el.parentNode;li.classList.toggle('done',taps[i]!=null);li.classList.toggle('next',i===next)});
+const S=v=>v==null?null:(Array.isArray(v)?v[0]:v),E=v=>Array.isArray(v)?v[1]:null;
+const tOf=i=>taps[i]!=null?S(taps[i]):orig[i];
+function paint(){lines.forEach((l,i)=>{const el=$('t'+i);if(!el)return;const v=taps[i];el.textContent=fmt(tOf(i))+(E(v)!=null?' → '+fmt(E(v)):'');const li=el.parentNode;li.classList.toggle('done',v!=null);li.classList.toggle('next',i===next)});
  $('now').textContent=lines[next]?lines[next].w:'All done. Copy your timing below.';$('nx').textContent=lines[next+1]?lines[next+1].w:'';
  const li=$('list').querySelector(`li[data-i="${next}"]`);if(li){const r=li.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-130)li.scrollIntoView({block:'center',behavior:'smooth'})}}
-function startAt(i){next=i;au.currentTime=Math.max(0,tOf(i)-3);paint();if(au.paused)play()}
+function startAt(i){if(hold)return;next=i;au.currentTime=Math.max(0,tOf(i)-3);paint();if(au.paused)play()}
 function play(){au.playbackRate=+$('speed').value;au.play();$('play').textContent='Pause'}
 function pause(){au.pause();$('play').textContent='Play'}
 $('play').onclick=()=>au.paused?play():pause();
 $('back3').onclick=()=>{au.currentTime=Math.max(0,au.currentTime-3)};
 $('speed').onchange=()=>{au.playbackRate=+$('speed').value};
-function tap(){if(!lines[next])return;if(au.paused){play();return}
- const t=Math.max(0,+(au.currentTime-LAG*au.playbackRate).toFixed(2));hist.push([next,taps[next]]);taps[next]=t;save();next++;paint()}
-function undo(){const h=hist.pop();if(!h)return;const [i,old]=h;if(old==null)delete taps[i];else taps[i]=old;save();next=i;au.currentTime=Math.max(0,tOf(i)-2.5);paint()}
+const now=()=>Math.max(0,+(au.currentTime-LAG*au.playbackRate).toFixed(2));
+let hold=null;
+/* press when the line starts, let go when your voice lets go of it */
+function down(){if(hold)return;if(au.paused){play();return}if(!lines[next])return;hold={i:next,s:now()};document.body.classList.add('holding')}
+function up(){if(!hold)return;const {i,s:st}=hold;hold=null;document.body.classList.remove('holding');const en=now();
+ hist.push([i,taps[i]]);taps[i]=en-st>=.2?[st,en]:st;save();next=i+1;paint()}
+function undo(){if(hold)return;const h=hist.pop();if(!h)return;const [i,old]=h;if(old==null)delete taps[i];else taps[i]=old;save();next=i;au.currentTime=Math.max(0,tOf(i)-2.5);paint()}
 $('undo').onclick=undo;
-$('tap').addEventListener('pointerdown',e=>{e.preventDefault();tap()});
+$('tap').addEventListener('pointerdown',e=>{e.preventDefault();$('tap').setPointerCapture(e.pointerId);down()});
+$('tap').addEventListener('pointerup',e=>{e.preventDefault();up()});$('tap').addEventListener('pointercancel',up);
 addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;
- if(e.code==='Space'){e.preventDefault();tap()}else if(e.code==='Backspace'){e.preventDefault();undo()}else if(e.code==='ArrowLeft'){au.currentTime=Math.max(0,au.currentTime-3)}});
+ if(e.code==='Space'){e.preventDefault();if(!e.repeat)down()}else if(e.code==='Backspace'){e.preventDefault();undo()}else if(e.code==='ArrowLeft'){au.currentTime=Math.max(0,au.currentTime-3)}});
+addEventListener('keyup',e=>{if(e.code==='Space'){e.preventDefault();up()}});
+addEventListener('blur',up);
 $('reset').onclick=()=>{taps={};hist=[];save();next=0;paint();toast('Taps cleared')};
 $('send').onclick=()=>{const ks=Object.keys(taps).sort((a,b)=>a-b);if(!ks.length){toast('No taps yet');return}
- const code='TAP '+K+' '+ks.map(i=>i+'='+taps[i]).join(',');const o=$('out');o.textContent=code;o.classList.add('on');
+ const code='TAP '+K+' '+ks.map(i=>i+'='+(Array.isArray(taps[i])?taps[i].join('-'):taps[i])).join(',');const o=$('out');o.textContent=code;o.classList.add('on');
  (navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(()=>toast('Copied. Paste it to Claude')).catch(()=>toast('Select the text and copy it'))};
 (function tick(){$('tm').textContent=fmt(au.currentTime)+(au.duration?' / '+fmt(au.duration):'');requestAnimationFrame(tick)})();
 au.onended=()=>$('play').textContent='Play';
