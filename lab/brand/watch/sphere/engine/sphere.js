@@ -3,6 +3,7 @@
    Cue values: number, or [from,to] ramped over the cue window, or [from,to,rampStart,rampEnd,curve] (curve: power or "s" for smooth). */
 {
 const C=window.SPHERE||{};
+{const b=new URLSearchParams(location.search).get('back');if(b&&/^(\.\.\/)+[\w\/#-]*$/.test(b))C.back=b}
 document.title=(C.title||'Film')+' · Sphere';
 document.body.insertAdjacentHTML('afterbegin',`<canvas id="world"></canvas><canvas id="near"></canvas><canvas id="land"></canvas><canvas id="spill"></canvas><div id="flood"></div><canvas id="fx"></canvas>
 <div class="screen" id="screen"><video id="v" playsinline preload="auto" src="${C.video}" poster="${C.poster||''}"></video></div>

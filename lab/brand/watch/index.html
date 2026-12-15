@@ -50,12 +50,12 @@
 <script src="lab/brand/wall.js"></script>
 <script>
 {
-/* v = YouTube id, s = vertical short */
+/* v = YouTube id, s = vertical short, sp = Sphere page (full film on our own player; only songs with a full video Marco has approved) */
 const LISTS=[
  {n:'Music videos',items:[
   {v:'wHAVo3HyZuI',t:'Forever Wild',k:'Music video · 2024'},
   {v:'k_YV0uQB9KM',t:'Slow Down',k:'Lyric video · the Adirondacks'},
-  {v:'udkdHX3H47o',t:"A Place We Don't Know",k:'Animated lyric video'},
+  {v:'udkdHX3H47o',t:"A Place We Don't Know",k:'Animated lyric video · ✦ Sphere',sp:'lab/brand/watch/sphere/v2/'},
   {v:'zb0M5O2Py-I',t:'A Million To One',k:'First look',s:1},
   {v:'3hXJRQuM-Aw',t:'Coffee Hula',k:'Original'},
   {v:'ecGb0yd_88Y',t:'Till There Was You',k:'Live · Paris at sunset'}
@@ -103,6 +103,10 @@ function place(){if(playing<0)return;const r=W.film(playing).getBoundingClientRe
 function follow(){if(playing<0)return;place();requestAnimationFrame(follow)}
 function start(i){if(playing>=0)stop(true);playing=i;const x=ALL[i];W.into(i);
  try{parent.deck&&parent.deck.stop(true)}catch(e){}
+ if(x.sp){ /* Sphere: walk up to the film, then the film becomes the whole room */
+  title(x.t,'Entering the Sphere',true);label();
+  const shell=window.top!==window.self;let to=x.sp+'?back='+encodeURIComponent(shell?'../../../#watch':'../../');
+  setTimeout(()=>{try{(shell?window.top:window).location.href=new URL(to,document.baseURI).href}catch(e){location.href=to}},950);return}
  scr.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${x.v}?autoplay=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3" title="${x.t}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
  clearTimeout(placeT);placeT=setTimeout(()=>{scr.classList.add('on')},900);follow();
  title(x.t,x.k+' · swipe to step back',true);label()}
