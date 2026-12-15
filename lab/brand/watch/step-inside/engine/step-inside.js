@@ -5,6 +5,7 @@
    Effect keys: fire stars streak orb flood bloom dark spirit land melt snow dust fly moon sun dawn hush night wind sweep label.
    Plates: film key plates {name:{base,lights,sky,u,at,y,zoom}} for several real photos (seasons); room key plate:'name' crossfades the walls. fog (banks drifting low on the walls), slow (floating things hang in the air, for slow-down moments).
    City keys (need film key city): city (how much of the wall is the city), dusk (sunset sky behind the towers), lit (how many of its lights are on). Also panes (window light thrown on the wall), bokeh (soft city lights drifting on the walls).
+   Film key vertical:true for a 9:16 film. Film key words:'words.json' puts the lyrics on the walls word by word; room key type picks the lettering (sand mist wave wood neon stars warm). Words on/off button; ?words=0.
    Cue values: number, or [from,to] ramped over the cue window, or [from,to,rampStart,rampEnd,curve] (curve: power or "s" for smooth). */
 {
 const C=window.SPHERE||{};
@@ -19,6 +20,7 @@ document.body.insertAdjacentHTML('afterbegin',`<canvas id="world"></canvas><canv
 <button class="go" id="go" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg></button>
 <div class="bar" id="bar"><i id="pg"></i></div><div class="title"><b>${C.title||''}</b><span>${C.sub||'Step inside'}</span></div></div>`);
 const $=id=>document.getElementById(id),v=$('v'),SC=$('screen');
+if(C.vertical)document.body.classList.add('vert'); // 9:16 film: tall screen, walls left/right when wide, above/below on an upright phone
 const cv={},cx={};['world','near','land','spill','fx','over','fore'].forEach(k=>{cv[k]=$(k);cx[k]=cv[k].getContext('2d')});
 const nprobe=document.createElement('canvas');nprobe.width=64;nprobe.height=36;const npx=nprobe.getContext('2d',{willReadFrequently:true});let neon=[];
 const probe=document.createElement('canvas');probe.width=32;probe.height=18;const px=probe.getContext('2d',{willReadFrequently:true});
@@ -112,7 +114,7 @@ function drawBokeh(fx,ts){if(cur.bokeh<.01)return;
 
 /* ---- the cue track (video seconds) ---- */
 const between=(t,a,b)=>t>=a&&t<b, ramp=(t,a,b)=>Math.max(0,Math.min(1,(t-a)/(b-a))), ease=x=>x*x*(3-2*x);
-const BASE=Object.assign({fire:0,stars:.15,streak:0,flood:0,orb:0,bloom:0,dark:0,spirit:0,land:0,melt:0,snow:0,dust:0,fly:0,moon:0,sun:0,dawn:0,hush:0,night:0,wind:0,sweep:0,city:0,dusk:0,lit:0,fog:0,slow:0,plate:'',panes:0,bokeh:0,flash:0,bulbs:0,curtain:0,shafts:0,ember:0,pendant:0,monitor:0,wave:0,glint:0,rings:0,pulse:0,tintA:0,tint:[0,0,0],label:''},C.base||{});
+const BASE=Object.assign({fire:0,stars:.15,streak:0,flood:0,orb:0,bloom:0,dark:0,spirit:0,land:0,melt:0,snow:0,dust:0,fly:0,moon:0,sun:0,dawn:0,hush:0,night:0,wind:0,sweep:0,city:0,dusk:0,lit:0,fog:0,slow:0,plate:'',panes:0,bokeh:0,flash:0,bulbs:0,curtain:0,shafts:0,ember:0,pendant:0,monitor:0,wave:0,glint:0,rings:0,pulse:0,tintA:0,tint:[0,0,0],label:'',type:''},C.base||{});
 function val(x,t,a,b){if(!Array.isArray(x))return x;const[v0,v1,ra=a,rb=b,k=1]=x;let p=ramp(t,ra,rb);p=k==='s'?ease(p):Math.pow(p,k);return v0+(v1-v0)*p}
 const SHOTS=(C.shots||[]).slice().sort((a,b)=>a[0]-b[0]);
 function roomAt(t){let r=null;for(const sh of SHOTS){if(sh[0]<=t)r=sh[1];else break}return r}
@@ -245,9 +247,9 @@ function frame(ts){const raw=ts-last;const dt=Math.min(50,raw||16)/16.7;last=ts;
  tintC=tintC.map((q,i)=>q+((tg.tint||[0,0,0])[i]-q)*.3);
  listen(ts);
  // the frame melts into the world at the peak of the nebula
- if(cur.melt>.001){if(!SC.classList.contains('melt'))baseW=scr.w;SC.classList.add('melt');const base=baseW,cov=Math.max(w,h*16/9)*1.04,ww=base+(cov-base)*Math.max(0,(cur.melt-.15)/.85);
-  SC.style.width=ww+'px';SC.style.setProperty('--fe',(cur.melt*16).toFixed(2)+'%');SC.style.borderRadius='0';SC.style.boxShadow='none'}
- else if(SC.classList.contains('melt')){SC.classList.remove('melt');SC.style.width='';SC.style.removeProperty('--fe');SC.style.borderRadius='';SC.style.boxShadow=''}
+ if(cur.melt>.001){if(!SC.classList.contains('melt'))baseW=C.vertical?scr.h:scr.w;SC.classList.add('melt');const base=baseW,cov=C.vertical?base*1.35:Math.max(w,h*16/9)*1.04,ww=base+(cov-base)*Math.max(0,(cur.melt-.15)/.85);
+  if(C.vertical)SC.style.height=ww+'px';else SC.style.width=ww+'px';SC.style.setProperty('--fe',(cur.melt*16).toFixed(2)+'%');SC.style.borderRadius='0';SC.style.boxShadow='none'}
+ else if(SC.classList.contains('melt')){SC.classList.remove('melt');SC.style.width='';SC.style.height='';SC.style.removeProperty('--fe');SC.style.borderRadius='';SC.style.boxShadow=''}
  rect();
  if(!meInit&&w){me.x=me.tx=w*.18;me.y=me.ty=h*.82;meInit=true}
  // walls
@@ -327,6 +329,7 @@ function frame(ts){const raw=ts-last;const dt=Math.min(50,raw||16)/16.7;last=ts;
  cv.near.style.opacity=Math.min(1,(1-cur.melt)*(1-.5*cur.hush)*pul).toFixed(3);
  if(!SC.classList.contains('melt'))SC.style.transform=`translate(calc(-50% + ${mx*-10}px),calc(-50% + ${my*-8}px))`;else SC.style.transform='translate(-50%,-50%)';
  (C.buzz||[]).forEach(bt=>{if(t>bt&&t<bt+1&&!buzzed[bt]){buzzed[bt]=1;try{navigator.vibrate&&navigator.vibrate([60,40,120,40,200])}catch(e){}}if(t<bt-4)buzzed[bt]=0});
+ if(C.words)words(t);
  $('pg').style.width=(v.duration?t/v.duration*100:0)+'%';
  requestAnimationFrame(frame)}
 
@@ -345,5 +348,61 @@ let idleT;function pokeIdle(){document.body.classList.remove('idle');clearTimeou
 ['pointermove','pointerdown','keydown'].forEach(e=>addEventListener(e,pokeIdle));
 addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();v.paused?play():v.pause()}});
 const T=+Q.get('t');if(T)v.addEventListener('loadedmetadata',()=>{v.currentTime=T},{once:true});
+/* ---- words: the lyrics live on the walls, word by word, never on the picture ----
+   Film key words:'words.json' = [{t,e,s,p,w:[[text,start,end],...]}] (p:1 = background line, gold italic).
+   Wide windows: left and right walls. Upright phones: above and below the film. Room key type picks the lettering. */
+const KT=document.createElement('div');KT.id='kt';SC.after(KT);
+let WL=[],wOn=!!C.words,wIdx=-2,wLine=null,wKey='',wSide=0,wFrame=0;
+try{if(localStorage.getItem('si-words')==='0')wOn=false}catch(e){}
+if(Q.get('words')==='0')wOn=false;
+if(C.words){fetch(C.words).then(r=>r.json()).then(j=>{WL=j}).catch(()=>{});
+ const b=document.createElement('button');b.id='wordsBtn';b.textContent=wOn?'Words off':'Words on';
+ document.querySelector('.top').insertBefore(b,$('sound'));
+ b.onclick=()=>{wOn=!wOn;b.textContent=wOn?'Words off':'Words on';try{localStorage.setItem('si-words',wOn?'1':'0')}catch(e){};clearLine(true);wIdx=-2}}
+const WF={sand:['700','Jost',1,.02],mist:['300','Jost',1,.06],wave:['700','Jost',1,.02],wood:['400','"Alfa Slab One"',1,.02],neon:['500','Jost',1,.08],stars:['300','Jost',1,.22],warm:['400','Fraunces',0,0],paren:['400','Fraunces',0,0]};
+const MZ=document.createElement('div');MZ.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden';KT.appendChild(MZ);let WC={};
+const letters=(word)=>[...word].map((c,ci)=>`<i style="--i:${ci};--r:${((ci*37)%11-5)}">${c===' '?'&nbsp;':c.replace(/[&<>]/g,'')}</i>`).join('');
+function wWidth(word,sty,fs,extra){const k=sty+'|'+word;let u=WC[k]; // measured in the real lettering, so words never run into each other
+ if(u==null){MZ.className='ln '+sty;MZ.innerHTML=`<span class="kw on" style="font-size:100px;position:static">${letters(word)}</span>`;u=WC[k]=MZ.firstChild.getBoundingClientRect().width/100}
+ return u*fs+word.length*fs*(extra||0)}
+try{document.fonts.addEventListener('loadingdone',()=>{WC={};wKey=''})}catch(e){}
+function wZones(){const g=Math.max(12,Math.min(w,h)*.025);
+ if(w>h*1.05){const top=h*.1,bot=h*.9;return{wide:true,z:[{x:g,y:top,w:scr.x-2*g,h:bot-top},{x:scr.x+scr.w+g,y:top,w:w-(scr.x+scr.w)-2*g,h:bot-top}]}}
+ return{wide:false,z:[{x:g,y:g*2.2,w:w-2*g,h:scr.y-g*3.2},{x:g,y:scr.y+scr.h+g,w:w-2*g,h:h-(scr.y+scr.h)-g*2}]}}
+function clearLine(now){if(!wLine)return;const el=wLine.el;wLine=null;if(now){el.remove();return}el.classList.add('out');setTimeout(()=>el.remove(),1300)}
+function pack(words,zone,f,cap,extra,sty){ // biggest size where the words fit the zone in rows
+ let fs=cap;for(let k=0;k<40;k++){const lh=fs*(f[2]?.98:1.1),rows=[];let row=[],rw=0;const gap=fs*.32;
+  for(const wd of words){const ww=wWidth(wd.x,sty,fs,extra);if(row.length&&rw+gap+ww>zone.w){rows.push({it:row,w:rw});row=[];rw=0}row.push({wd,ww});rw+=(row.length>1?gap:0)+ww}
+  if(row.length)rows.push({it:row,w:rw});
+  const fitW=rows.every(r=>r.w<=zone.w+1);if((fitW&&rows.length*lh<=zone.h)||fs<15)return{fs,lh,rows,gap};fs*=.92}}
+function buildLine(L,i){
+ const sty=(L.p?'paren':(cur.type||'sand')),f=WF[sty]||WF.sand,{wide}=wZones();let z=wZones().z;
+ const txt=L.w.map(x=>x[0]).join(' '),big=/adventure of a lifetime/i.test(txt),count=L.s&&L.s.startsWith('count'),whoa=/^woah/i.test(txt);
+ const el=document.createElement('div');el.className='ln '+sty+(big?' big':'')+(count?' count':'')+(whoa?' whoa':'');
+ const items=L.w.map((x,k)=>({x:x[0],s:x[1],e:x[2],k}));
+ // which wall: long lines split across both walls, short lines take one side (alternating)
+ let groups;if(count){groups=items.map(x=>[x]);const[a,b]=z;z=wide?[{x:a.x,y:a.y,w:a.w,h:a.h/2},b,{x:a.x,y:a.y+a.h/2,w:a.w,h:a.h/2}]:[{x:a.x,y:a.y,w:a.w/2,h:a.h},{x:a.x+a.w/2,y:a.y,w:a.w/2,h:a.h},b]}else if(items.length<=2){wSide^=1;groups=wSide?[[],items]:[items,[]]}else{const hf=Math.ceil(items.length/2);groups=[items.slice(0,hf),items.slice(hf)]}
+ const capBase=wide?Math.min(h*.13,140):Math.min(h*.075,74),cap=count?capBase*2.2:big?capBase*1.25:whoa?capBase*1.1:capBase;
+ const extra=whoa?.35:0,spans=[];
+ groups.forEach((g,gi)=>{if(!g.length)return;const zone=z[gi];if(zone.w<40||zone.h<30)return;
+  const P=pack(g,zone,f,cap,extra,sty);let y=zone.y+(zone.h-P.rows.length*P.lh)/2;
+  P.rows.forEach(r=>{let x=zone.x+(zone.w-r.w)/2;r.it.forEach(({wd,ww})=>{const s=document.createElement('span');s.className='kw';
+    s.innerHTML=letters(wd.x);
+    s.style.cssText=`left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;font-size:${P.fs.toFixed(1)}px;--d:${Math.max(.3,wd.e-wd.s).toFixed(2)}s`;
+    s.onpointerdown=()=>{s.classList.add('burst');s.querySelectorAll('i').forEach(q=>{q.style.setProperty('--dx',((Math.random()-.5)*160).toFixed(0)+'px');q.style.setProperty('--dy',(-40-Math.random()*120).toFixed(0)+'px')})};
+    el.appendChild(s);spans.push({s,wd});x+=ww+P.gap});y+=P.lh})});
+ KT.appendChild(el);return{el,spans,i,sty}}
+function words(t){
+ KT.style.display=wOn?'':'none';if(!wOn||!WL.length)return;
+ if(++wFrame%6===0)KT.style.setProperty('--c',`rgb(${col.map(q=>Math.round(q*.6+100)).join(',')})`);
+ KT.style.setProperty('--b',beat.toFixed(2));
+ // which line is up: from just before its first word until the next line (or a while after its last word)
+ let i=-1;for(let k=0;k<WL.length;k++){const L=WL[k],last=L.w[L.w.length-1][2],nx=WL[k+1]?WL[k+1].t:1e9;if(t>=L.t-.35&&t<Math.min(nx-.05,last+2.2)){i=k}}
+ const sty=i>=0?(WL[i].p?'paren':(cur.type||'sand')):'';
+ const key=[i,sty,Math.round(scr.x),Math.round(scr.y),Math.round(scr.w),Math.round(scr.h),w,h].join();
+ if(key!==wKey){wKey=key;const keepAnim=wLine&&wLine.i===i;clearLine(keepAnim);if(i>=0){wLine=buildLine(WL[i],i);if(keepAnim)wLine.el.classList.add('now')}}
+ if(wLine)wLine.spans.forEach(({s,wd})=>{const on=t>=wd.s-.04;if(on!==s.classList.contains('on'))s.classList.toggle('on',on);
+   const hold=on&&wd.e-wd.s>.9&&t<wd.e+.2;if(hold!==s.classList.contains('hold'))s.classList.toggle('hold',hold)})}
+
 size();requestAnimationFrame(frame);
 }

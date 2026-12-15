@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Adventure of a Lifetime · Step inside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&family=Fraunces:ital,wght@1,400&family=Alfa+Slab+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../engine/step-inside.css">
+</head>
+<body>
+<script>
+/* Adventure of a Lifetime (Marco Palos, written with Mary Carr). Final music video v13, Dec 15 2026: a lifetime of adventures together, cut to the song.
+   The film is vertical (9:16): it stands tall in the middle, the world fills the walls.
+   One room per place, following the edit cut by cut (112 shots, plates are real stills from the trips):
+   desert (Zabriskie), ocean (Catalina harbor), jungle (Costa Rica), falls (Burney Falls), forest (Thomas Dambo's trolls), night (the stars photo).
+   The lyrics live on the walls word by word (words.json, timed from the master), lettered for each place:
+   sand in the desert, mist at the falls, riding the swell at sea, plank letters with the trolls, neon at night, starlight on "stars aligned", warm on the porch.
+   Times are video seconds (the video runs 1:1 with the song). */
+window.SPHERE={
+ video:'../../films/adventure-of-a-lifetime.mp4', poster:'../../films/adventure-of-a-lifetime.jpg', back:'../../',
+ title:'Adventure of a Lifetime', sub:'Step inside',
+ vertical:true, words:'words.json',
+ firefly:[255,220,160],
+ plates:{
+  desert:{base:'desert.jpg',u:.5,at:.5,y:.62,zoom:1.15},
+  ocean: {base:'ocean.jpg', u:.5,at:.5,y:.5, zoom:1.15},
+  jungle:{base:'jungle.jpg',u:.5,at:.5,y:.5, zoom:1.15},
+  falls: {base:'falls.jpg', u:.45,at:.5,y:.4,zoom:1.15},
+  forest:{base:'forest.jpg',u:.5,at:.5,y:.55,zoom:1.15},
+  night: {base:'night.jpg', u:.5,at:.5,y:.5, zoom:1.15}
+ },
+ base:{city:1,stars:0},
+ rooms:{
+  desert:   {plate:'desert',type:'sand',dust:.18,tint:[240,190,140],tintA:.1},
+  ocean:    {plate:'ocean',type:'wave',glint:.35,tint:[120,190,230],tintA:.08},
+  jungle:   {plate:'jungle',type:'mist',fog:.25,fire:.35,tint:[110,170,100],tintA:.1},
+  falls:    {plate:'falls',type:'mist',fog:.55,tint:[190,225,235],tintA:.1},
+  forest:   {plate:'forest',type:'wood',dust:.1,tint:[160,185,110],tintA:.08},
+  cave:     {plate:'jungle',type:'mist',hush:.55,dark:.35},                 // inside the tunnel, before the light
+  stars:    {plate:'night',type:'stars',stars:1,night:.3},                  // "and now our stars aligned"
+  night:    {plate:'night',type:'neon',stars:.5,bokeh:.5,tint:[90,90,170],tintA:.1},
+  party:    {plate:'night',type:'neon',flash:.8,bulbs:.8},                  // the club, the coaster, the stadium: inside the room, on the beat
+  porch:    {plate:'desert',type:'warm',pendant:.8,hush:.2,tint:[255,170,100],tintA:.2},   // rocking chair with a front porch view
+  hush:     {plate:'forest',type:'warm',hush:.45,tint:[255,190,120],tintA:.12},           // I wanna grow old with you
+  promenade:{plate:'night',type:'warm',bulbs:1,fire:.6,bokeh:.7,tint:[255,180,110],tintA:.15} // the kiss on the Pixar Promenade
+ },
+ shots:[[0.0,'desert'],[3.13,'ocean'],[6.03,'jungle'],[11.77,'falls'],[20.4,'ocean'],[23.13,'desert'],[29.07,'ocean'],[31.93,'falls'],[34.8,'desert'],[37.7,'forest'],[40.57,'falls'],[43.43,'desert'],[46.77,'cave'],[49.93,'ocean'],[52.8,'forest'],[53.8,'stars'],[54.53,'forest'],[57.83,'desert'],[65.77,'ocean'],[66.5,'desert'],[67.93,'forest'],[68.67,'jungle'],[69.37,'desert'],[70.8,'jungle'],[72.23,'desert'],[79.43,'falls'],[80.67,'night'],[81.83,'ocean'],[84.48,'night'],[88.98,'falls'],[92.27,'desert'],[96.0,'ocean'],[98.8,'forest'],[103.83,'falls'],[109.73,'forest'],[116.5,'ocean'],[119.13,'jungle'],[121.4,'porch'],[124.7,'hush'],[126.7,'desert'],[134.13,'party'],[135.6,'desert'],[139.9,'ocean'],[141.33,'desert'],[142.8,'falls'],[144.23,'desert'],[146.4,'ocean'],[147.1,'desert'],[153.0,'party'],[154.0,'desert'],[156.8,'ocean'],[160.7,'desert'],[162.23,'forest'],[162.93,'ocean'],[163.67,'forest'],[164.4,'night'],[166.53,'ocean'],[167.27,'night'],[167.97,'desert'],[170.87,'falls'],[171.6,'jungle'],[173.03,'party'],[173.73,'jungle'],[174.47,'ocean'],[175.17,'falls'],[175.9,'night'],[177.33,'forest'],[178.07,'ocean'],[179.5,'night'],[180.2,'ocean'],[181.63,'desert'],[184.17,'party'],[184.5,'forest'],[184.87,'falls'],[185.23,'promenade']],
+ cues:[
+  {at:[57.84,80.67],set:{pulse:.45}},      // chorus 1
+  {at:[80.668,80.9],set:{bloom:.32}},{at:[81.022,81.25],set:{bloom:.32}},{at:[81.387,81.62],set:{bloom:.38}}, // 4 · 3 · 2
+  {at:[103.86,109.7],set:{fog:.8}},        // I feel alive again: the falls mist swells
+  {at:[126.7,149.63],set:{pulse:.45}},     // chorus 2
+  {at:[151,154.93],set:{melt:[.15,.6],streak:.45}},   // whoa-oh: the edges of the film melt into the world
+  {at:[154.93,156.6],set:{melt:[.6,0]}},   // so wonderful
+  {at:[158.7,160.7],set:{slow:.9}},        // the hair flip: everything floating hangs
+  {at:[160.7,184.16],set:{pulse:.6}},      // final chorus: the recap, the room changes on every beat
+  {at:[184.162,184.4],set:{bloom:.32}},{at:[184.516,184.75],set:{bloom:.32}},{at:[184.87,185.1],set:{bloom:.35}},{at:[185.236,185.6],set:{bloom:.4}} // the last count
+ ],
+ end:{plate:'night',type:'warm',bulbs:1,fire:.5,bokeh:.6},
+ buzz:[80.67,184.16]
+};
+</script>
+<script src="../engine/step-inside.js"></script>
+</body>
+</html>
