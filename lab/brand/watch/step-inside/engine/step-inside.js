@@ -64,7 +64,8 @@ if(PLS)for(const n in PLS){const q=PLS[n],o={base:new Image(),lights:new Image()
  o.base.src=q.base;if(q.lights)o.lights.src=q.lights;if(q.sky)o.sky.src=q.sky;[o.base,o.lights,o.sky].forEach(im=>im.onload=()=>cityKey='');PL[n]=o}
 const CY=PLS?1:null;let plNow=PLS?Object.keys(PL)[0]:null,plFrom=null,xf=1,xfT=0;
 const cityCv=document.getElementById('city'),cityK=cityCv.getContext('2d'),skyTmp=document.createElement('canvas'),skyK=skyTmp.getContext('2d');
-function sizeCity(){if(!CY)return;cityCv.width=skyTmp.width=Math.round(w/2);cityCv.height=skyTmp.height=Math.round(h/2);cityKey=''}
+function sizeCity(){if(!CY)return;const q=w<900?Math.min(2,devicePixelRatio||1):.5; // phones: the walls fill most of the screen, so draw them sharp
+ cityCv.width=skyTmp.width=Math.round(w*q);cityCv.height=skyTmp.height=Math.round(h*q);cityKey=''}
 const ok=im=>im.complete&&im.naturalWidth;
 function paintPlate(o,alpha){const W=cityCv.width,H=cityCv.height,iw=o.base.naturalWidth,ih=o.base.naturalHeight,sc=Math.max(W*o.zoom/iw,H*1.08/ih),pw=iw*sc,ph=ih*sc;
  const ox=Math.min(0,Math.max(W-pw,W*o.at-o.u*pw)),oy=Math.min(0,Math.max(H-ph,H*o.y-o.y*ph)),k=cityK;
@@ -150,6 +151,8 @@ function listen(ts){if(!an){lvl+=((v.paused?0:lum*.6)-lvl)*.05;return}an.getByte
 function sprite(r,g,b){const c=document.createElement('canvas');c.width=c.height=64;const k=c.getContext('2d'),gr=k.createRadialGradient(32,32,0,32,32,32);
  gr.addColorStop(0,`rgba(255,255,255,1)`);gr.addColorStop(.12,`rgba(${r},${g},${b},.95)`);gr.addColorStop(.35,`rgba(${r},${g},${b},.35)`);gr.addColorStop(1,`rgba(${r},${g},${b},0)`);k.fillStyle=gr;k.fillRect(0,0,64,64);return c}
 const SPR={fire:sprite(...(C.firefly||[255,214,100])),flake:sprite(235,245,255),mote:sprite(255,225,170),crowd:sprite(205,250,150),you:sprite(255,240,200),bulb:sprite(255,190,110),ember:sprite(255,140,50)};
+// snow: a small soft flake with no hard white core
+SPR.snow=(()=>{const c=document.createElement('canvas');c.width=c.height=32;const k=c.getContext('2d'),g=k.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(.35,'rgba(245,250,255,.55)');g.addColorStop(1,'rgba(240,246,255,0)');k.fillStyle=g;k.fillRect(0,0,32,32);return c})();
 const FLY=[[255,80,220],[120,255,150],[255,205,90],[170,120,255],[90,220,255]];
 
 /* ---- particles ---- */
@@ -282,10 +285,10 @@ function frame(ts){const raw=ts-last;const dt=Math.min(50,raw||16)/16.7;last=ts;
     const ang=p.a+(R()-.5)*1.1;p.seg.push({x:prev.x+Math.cos(ang)*14*p.sp,y:prev.y+Math.sin(ang)*14*p.sp})}
    ov.strokeStyle=`rgba(170,225,255,${.8*a})`;ov.lineWidth=1.3;ov.shadowColor='rgba(120,200,255,.9)';ov.shadowBlur=12;ov.beginPath();
    ov.moveTo(cX+Math.cos(p.a)*R0,cY+Math.sin(p.a)*R0);p.seg.forEach(s=>ov.lineTo(s.x,s.y));ov.stroke();ov.shadowBlur=0}
-  else if(p.k==='snow'||p.k==='dust'){const wind=1+lvl*2+cur.wind*2.5;p.x+=(p.vx*wind+Math.sin(p.life/50+p.ph)*.4)*dt;p.y+=(p.vy+Math.cos(p.life/70+p.ph)*.15)*dt;const r=p.r*(p.k==='snow'?3:4);let al=p.k==='snow'?.85:.5*a;
+  else if(p.k==='snow'||p.k==='dust'){const wind=1+lvl*2+cur.wind*2.5;p.x+=(p.vx*wind+Math.sin(p.life/50+p.ph)*.4)*dt;p.y+=(p.vy+Math.cos(p.life/70+p.ph)*.15)*dt;const r=p.r*(p.k==='snow'?1.5:4);let al=p.k==='snow'?.75:.5*a;
    if(p.k==='snow'){if(cur.snow<.05)p.fade=(p.fade??1)-.03*dt;al*=Math.max(0,p.fade??1);if(p.fade<=0)p.life=p.max+1; // the snow stops with the winter shots
     if(p.x>scr.x&&p.x<scr.x+scr.w&&p.y>scr.y&&p.y<scr.y+scr.h)al=0} // and falls behind the picture, never over it
-   ov.globalAlpha=Math.min(1,al);ov.drawImage(p.k==='snow'?SPR.flake:SPR.mote,p.x-r,p.y-r,r*2,r*2);ov.globalAlpha=1;if(p.y>h+20)p.life=p.max+1}
+   ov.globalAlpha=Math.min(1,al);ov.drawImage(p.k==='snow'?SPR.snow:SPR.mote,p.x-r,p.y-r,r*2,r*2);ov.globalAlpha=1;if(p.y>h+20)p.life=p.max+1}
   else if(p.k==='fly'){p.x+=(p.vx+Math.sin(p.life/22+p.ph)*.9)*dt;p.y+=(p.vy+Math.cos(p.life/17+p.ph)*.7)*dt;
    const flap=.25+.75*Math.abs(Math.sin(p.life/2.6+p.ph)),al=Math.min(1,a*(.75+beat*.5)),[r,g,b]=p.c,ang=Math.atan2(p.vy,p.vx)+Math.PI/2;
    ov.save();ov.translate(p.x,p.y);ov.rotate(ang*.3);ov.globalAlpha=al*.5;const gr=ov.createRadialGradient(0,0,0,0,0,p.r*2.2);gr.addColorStop(0,`rgba(${r},${g},${b},.8)`);gr.addColorStop(1,`rgba(${r},${g},${b},0)`);ov.fillStyle=gr;ov.fillRect(-p.r*2.2,-p.r*2.2,p.r*4.4,p.r*4.4);ov.globalAlpha=al;ov.fillStyle=`rgba(${r},${g},${b},.9)`;
