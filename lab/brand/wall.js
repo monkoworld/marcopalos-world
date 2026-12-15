@@ -83,12 +83,18 @@ function MovieWall(o){
   if(prevB)prevB.onclick=function(e){e.stopPropagation();touched=true;to(near()-1)};
   if(nextB)nextB.onclick=function(e){e.stopPropagation();touched=true;to(near()+1)};
   var down=null,moved=0;
-  V.addEventListener('pointerdown',function(e){if(e.target.closest('.edge,button,a,iframe'))return;touched=true;down={x:e.clientX,y:e.clientY,y0:ty};moved=0;V.classList.add('drag')});
-  addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-down.x,dy=e.clientY-down.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));
+  V.style.touchAction='none';V.addEventListener('dragstart',function(e){e.preventDefault()});
+  V.addEventListener('pointerdown',function(e){if(e.target.closest('.edge,button,a,iframe'))return;touched=true;down={x:e.clientX,y:e.clientY,y0:ty,t:performance.now(),f:near(),lx:e.clientX,lt:performance.now(),vx:0};moved=0;V.classList.add('drag')});
+  addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-down.x,dy=e.clientY-down.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));var nt=performance.now();if(nt-down.lt>8){down.vx=(e.clientX-down.lx)/(nt-down.lt);down.lx=e.clientX;down.lt=nt}
     if(inside>=0&&moved>14)out();
-    var lo=-ang[N-1]-6,hi=-ang[0]+6;ty=Math.max(lo,Math.min(hi,down.y0+dx*(V.clientWidth<700?.17:.09)));tp=Math.max(-5,Math.min(6,-dy*.025));go()});
-  addEventListener('pointerup',function(e){if(!down)return;V.classList.remove('drag');var t=e.target.closest&&e.target.closest('.film');down=null;tp=0;
-    if(moved<6&&t){var i=+t.dataset.s;if(near()===i){o.onTap?o.onTap(i):(inside===i?out():into(i))}else to(i)}else to(near())});
+    var e1=-ang[0],e2=-ang[N-1],lo=Math.min(e1,e2)-6,hi=Math.max(e1,e2)+6;ty=Math.max(lo,Math.min(hi,down.y0-dx*(V.clientWidth<700?.17:.09)));tp=Math.max(-5,Math.min(6,-dy*.025));go()});
+  addEventListener('pointerup',function(e){if(!down)return;V.classList.remove('drag');var el=document.elementFromPoint(e.clientX,e.clientY)||e.target;var t=el.closest&&el.closest('.film');
+    /* 3D tilt makes phones hit the rig instead of the film: find the film by where it sits on screen, front film first */
+    if(!t){var fs=[].slice.call(V.querySelectorAll('.film')),nf=fs[near()];fs.sort(function(a,b){return a===nf?-1:b===nf?1:0});
+      for(var q=0;q<fs.length;q++){var r=fs[q].getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){t=fs[q];break}}}var d=down;down=null;tp=0;
+    var dx=e.clientX-d.x,fast=Math.abs(d.vx)>.35||(Math.abs(dx)>40&&performance.now()-d.t<350);
+    if(moved>=14&&fast&&near()===d.f){to(d.f+(dx<0?1:-1));return}
+    if(moved<14&&t){var i=+t.dataset.s;if(near()===i){o.onTap?o.onTap(i):(inside===i?out():into(i))}else to(i)}else to(near())});
   addEventListener('pointercancel',function(){if(down){down=null;V.classList.remove('drag');tp=0;to(near())}});
   /* trackpad and mouse wheel: one film per flick. momentum after a step is ignored, so a scroll never flings the wall to the end */
   var wAcc=0,wLock=0;

@@ -297,7 +297,9 @@ spk.addEventListener('click',function(){
 var song=document.createElement('audio');song.preload='none';song.setAttribute('playsinline','');document.body.appendChild(song);
 var songOn=false,songT=null,an=null,anBuf=null,sg=null,songEnd=null;
 function sgTo(v,secs){if(sg){var t=A.currentTime;sg.gain.cancelScheduledValues(t);sg.gain.setValueAtTime(sg.gain.value,t);sg.gain.linearRampToValueAtTime(v,t+secs)}else{song.volume=v}}
-function songLevel(){if(!an||!songOn)return 0;an.getByteFrequencyData(anBuf);var s=0;for(var i=2;i<42;i++)s+=anBuf[i];return s/(40*255)}
+/* iPhone/iPad: a song routed through Web Audio plays fast and high when the phone's sample rate flips (other videos starting, swiping Home). Keep the song a plain audio element there. */
+var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function songLevel(){if(!songOn)return 0;if(!an){if(song.paused)return 0;var t=song.currentTime||0;return .32+.12*Math.sin(t*2.1)+.06*Math.sin(t*5.3)}an.getByteFrequencyData(anBuf);var s=0;for(var i=2;i<42;i++)s+=anBuf[i];return s/(40*255)}
 function songStop(quiet){if(!songOn)return;songOn=false;clearInterval(songT);document.body.classList.remove('songing');
   if(!quiet)S.rewind();sgTo(0,.45);setTimeout(function(){if(!songOn)song.pause()},520);
   document.getElementById('rn').textContent=ROOMS[cur].label;setCounter(ROOMS[cur].n,500);setPacks(ROOMS[cur].n);
@@ -305,7 +307,7 @@ function songStop(quiet){if(!songOn)return;songOn=false;clearInterval(songT);doc
 function songPlay(o){audio();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
   if(songOn)songStop(true);songOn=true;songEnd=o.onend||null;songPace(0);
   var src=new URL(o.src,BASE).href;if(song.src!==src)song.src=src;try{song.currentTime=0}catch(e){}
-  if(A&&!sg){try{var ms=A.createMediaElementSource(song);sg=A.createGain();an=A.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.82;anBuf=new Uint8Array(an.frequencyBinCount);ms.connect(sg);sg.connect(an);an.connect(A.destination)}catch(e){sg=null;an=null}}
+  if(A&&!sg&&!IOS){try{var ms=A.createMediaElementSource(song);sg=A.createGain();an=A.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.82;anBuf=new Uint8Array(an.frequencyBinCount);ms.connect(sg);sg.connect(an);an.connect(A.destination)}catch(e){sg=null;an=null}}
   if(sg)sg.gain.value=0;else song.volume=0;
   var pr=song.play();if(pr&&pr.catch)pr.catch(function(){});
   S.play();spinReels(1,900);document.body.classList.add('songing');document.getElementById('rn').textContent=o.title;

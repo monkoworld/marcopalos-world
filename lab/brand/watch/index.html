@@ -66,7 +66,7 @@ const ALL=[],FIRST=[];LISTS.forEach((l,li)=>{FIRST.push(ALL.length);l.items.forE
 const $=id=>document.getElementById(id),V=$('void'),scr=$('screen');
 const img=v=>'https://i.ytimg.com/vi/'+v+'/hqdefault.jpg',thumb=x=>x.p||img(x.v);
 let playing=-1,placeT=0;
-let W=null;W=MovieWall({void:V,start:0,aimTop:'#tp',items:ALL.map(x=>({a:x.s?9/16:16/9,html:`<img class="spill" src="${thumb(x)}" alt="" aria-hidden="true" loading="lazy"><img class="pic" src="${thumb(x)}" alt="" loading="lazy"><div class="cap">${x.t}<small>${x.k}</small></div>`})),
+let W=null;W=MovieWall({void:V,start:0,aimTop:'#tp',items:ALL.map(x=>({a:x.s?9/16:16/9,html:`<img class="spill" src="${thumb(x)}" alt="" aria-hidden="true" loading="lazy" draggable="false"><img class="pic" src="${thumb(x)}" alt="" loading="lazy" draggable="false"><div class="cap">${x.t}<small>${x.k}</small></div>`})),
  onFace(i){const r=ALL[i].r;[...$('reels').children].forEach((b,j)=>b.setAttribute('aria-current',j===r));label()},
  onTap(i){playing===i?stop():start(i)},
  onOut(i){if(playing===i)stop(true)}
