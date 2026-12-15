@@ -84,6 +84,12 @@ body.playing .spin{animation-play-state:running}
 .draft em{font-family:var(--hand);font-style:normal;font-size:1.35em;color:#8a4b3d;margin-left:.3em}
 .down{margin-top:6px;text-align:center;font:500 10px/1 Jost,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}.track,.ln{transition:none}}
+
+html.night{--ink:#f3efe8;--mute:rgba(243,239,232,.66)}
+html.night .ln{color:rgba(243,239,232,.26)}html.night .ln.past{color:rgba(243,239,232,.45)}html.night .words .wait{color:rgba(243,239,232,.6)}
+html.night .needle button,html.night .back{background:#f3efe8;color:#1f2324}html.night .card{color:#1f2324;--mute:#5f6869}
+html.night .bd,html.night .bdr{opacity:.42}
+html.night .breath{mix-blend-mode:screen}
 </style>
 </head>
 <body>
@@ -174,14 +180,10 @@ const css=c=>`rgb(${c.join(',')})`;
 const chroma=c=>Math.max(...c)-Math.min(...c);
 let PERIOD=6,breathOn=false;
 fetch('songs.json').then(r=>r.json()).then(M=>{const m=M[K];if(!m)return;
- const pal=m.pal.map(hex),paper=[246,244,239];
- const vivid=pal.slice(0,4).sort((a,b)=>chroma(b)-chroma(a))[0],deep=pal.slice().sort((a,b)=>(a[0]+a[1]+a[2])-(b[0]+b[1]+b[2]))[0],main=pal[0];
- /* walls: the whole room in the cover's colours, kept light enough that the words still read */
- const lum=c=>(.299*c[0]+.587*c[1]+.114*c[2])/255;
- const lift=(c,min)=>{let t=0,o=c;while(lum(o)<min&&t<1){t+=.04;o=mix(c,paper,t)}return o};
- const sat=c=>{const m=(c[0]+c[1]+c[2])/3;return c.map(v=>Math.max(0,Math.min(255,Math.round(m+(v-m)*1.35))))};
- const base=lift(sat(mix(main,vivid,.35)),.72),A=lift(sat(vivid),.62),B=lift(sat(deep),.5),edge=lift(sat(deep),.42);
- const bg=`radial-gradient(60% 50% at 50% 34%,${css(mix(base,paper,.35))},transparent 75%),radial-gradient(55% 70% at 0% 40%,${css(A)},transparent 70%),radial-gradient(55% 70% at 100% 60%,${css(A)},transparent 70%),radial-gradient(120% 60% at 50% 110%,${css(B)},transparent 70%),radial-gradient(150% 120% at 50% 40%,transparent 55%,${css(edge)}),${css(base)}`;
+ /* each song's world, hand picked from its cover */
+ const w=m.w;if(!w)return;
+ const bg=`radial-gradient(70% 60% at 0% 32%,${w.glow},transparent 70%),radial-gradient(70% 60% at 100% 66%,${w.glow2},transparent 70%),radial-gradient(130% 55% at 50% 112%,${w.floor},transparent 72%),radial-gradient(150% 120% at 50% 40%,transparent 48%,${w.edge}),${w.room}`;
+ if(w.ink==='light')document.documentElement.classList.add('night');
  if(window.parent!==window){try{parent.postMessage({room:'tint',bg},'*')}catch(e){}}
  else{const w=$('walls');w.style.background=bg;w.classList.add('on')}
  /* one breath per bar; when the tempo runs fast, one breath every two bars, so it stays calm */

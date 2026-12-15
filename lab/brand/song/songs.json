@@ -1,1 +1,258 @@
-{"adventure": {"bpm": 83.4, "pal": ["#65845d", "#b9cbb8", "#133344", "#37413c", "#182a34"]}, "again": {"bpm": 129.2, "pal": ["#72b7d2", "#8ecbe1", "#c3d7e7", "#406f8b", "#e2eaf4"]}, "amto": {"bpm": 83.4, "pal": ["#111820", "#343538", "#1c2128", "#a1a3aa", "#7d6e6f"]}, "apwdk": {"bpm": 78.3, "pal": ["#55cecf", "#54b7b8", "#4c6571", "#feffff", "#c7e4ea"]}, "december": {"bpm": 136.0, "pal": ["#111c22", "#8e5136", "#4a2923", "#b8814d", "#eaca93"]}, "ghost": {"bpm": 69.8, "pal": ["#3f3f45", "#282e34", "#715c5b", "#9e7970", "#ba988b"]}, "irreplaceable": {"bpm": 89.1, "pal": ["#baf9f7", "#51665b", "#d2faf8", "#9ad6d1", "#e7fcf9"]}, "kings-queens": {"bpm": 92.3, "pal": ["#1c1812", "#afbdba", "#5d8584", "#883d21", "#352b24"]}, "one-step-closer": {"bpm": 136.0, "pal": ["#bc8258", "#d8ba9b", "#630d04", "#58150c", "#8e2d16"]}, "pieces-of-me": {"bpm": 143.6, "pal": ["#292929", "#0c0c0c", "#171717", "#7e7e7e", "#111111"]}, "slow-down": {"bpm": 76.0, "pal": ["#29292b", "#443230", "#6d453e", "#9c5e4d", "#c38a73"]}, "time": {"bpm": 161.5, "pal": ["#a54f6b", "#000205", "#2e3659", "#010c1c", "#1b172a"]}, "waltz": {"bpm": 152.0, "pal": ["#dac7b9", "#353532", "#c0937c", "#423f38", "#6b5b4f"]}}
+{
+ "adventure": {
+  "bpm": 83.4,
+  "pal": [
+   "#65845d",
+   "#b9cbb8",
+   "#133344",
+   "#37413c",
+   "#182a34"
+  ],
+  "w": {
+   "room": "#25534a",
+   "glow": "#8fdccb",
+   "glow2": "#2f7d6e",
+   "floor": "#0b2a2c",
+   "edge": "#04161a",
+   "ink": "light"
+  }
+ },
+ "again": {
+  "bpm": 129.2,
+  "pal": [
+   "#72b7d2",
+   "#8ecbe1",
+   "#c3d7e7",
+   "#406f8b",
+   "#e2eaf4"
+  ],
+  "w": {
+   "room": "#a7dbf2",
+   "glow": "#3fade4",
+   "glow2": "#fff3c4",
+   "floor": "#f4f9ff",
+   "edge": "#2a87c2",
+   "ink": "dark"
+  }
+ },
+ "amto": {
+  "bpm": 83.4,
+  "pal": [
+   "#111820",
+   "#343538",
+   "#1c2128",
+   "#a1a3aa",
+   "#7d6e6f"
+  ],
+  "w": {
+   "room": "#1d262f",
+   "glow": "#4a5f72",
+   "glow2": "#b89470",
+   "floor": "#0c1116",
+   "edge": "#06090c",
+   "ink": "light"
+  }
+ },
+ "apwdk": {
+  "bpm": 78.3,
+  "pal": [
+   "#55cecf",
+   "#54b7b8",
+   "#4c6571",
+   "#feffff",
+   "#c7e4ea"
+  ],
+  "w": {
+   "room": "#bdebee",
+   "glow": "#55d3de",
+   "glow2": "#f2f7f7",
+   "floor": "#1f9aaa",
+   "edge": "#0e5f6a",
+   "ink": "dark"
+  }
+ },
+ "december": {
+  "bpm": 136.0,
+  "pal": [
+   "#111c22",
+   "#8e5136",
+   "#4a2923",
+   "#b8814d",
+   "#eaca93"
+  ],
+  "w": {
+   "room": "#14353d",
+   "glow": "#e0702f",
+   "glow2": "#2f6f7a",
+   "floor": "#081a1f",
+   "edge": "#030c0f",
+   "ink": "light"
+  }
+ },
+ "ghost": {
+  "bpm": 69.8,
+  "pal": [
+   "#3f3f45",
+   "#282e34",
+   "#715c5b",
+   "#9e7970",
+   "#ba988b"
+  ],
+  "w": {
+   "room": "#b39383",
+   "glow": "#dca13a",
+   "glow2": "#7f8aa0",
+   "floor": "#2b2f3b",
+   "edge": "#1c1713",
+   "ink": "dark"
+  }
+ },
+ "irreplaceable": {
+  "bpm": 89.1,
+  "pal": [
+   "#baf9f7",
+   "#51665b",
+   "#d2faf8",
+   "#9ad6d1",
+   "#e7fcf9"
+  ],
+  "w": {
+   "room": "#bfe9e5",
+   "glow": "#7ad8d2",
+   "glow2": "#eefaf8",
+   "floor": "#3a8e8c",
+   "edge": "#1c5a59",
+   "ink": "dark"
+  }
+ },
+ "kings-queens": {
+  "bpm": 92.3,
+  "pal": [
+   "#1c1812",
+   "#afbdba",
+   "#5d8584",
+   "#883d21",
+   "#352b24"
+  ],
+  "w": {
+   "room": "#e6b48d",
+   "glow": "#2f9db3",
+   "glow2": "#e2642e",
+   "floor": "#b8441f",
+   "edge": "#13282d",
+   "ink": "dark"
+  }
+ },
+ "one-step-closer": {
+  "bpm": 136.0,
+  "pal": [
+   "#bc8258",
+   "#d8ba9b",
+   "#630d04",
+   "#58150c",
+   "#8e2d16"
+  ],
+  "w": {
+   "room": "#ecca9c",
+   "glow": "#f0bc33",
+   "glow2": "#d4572e",
+   "floor": "#8c1c0b",
+   "edge": "#470e05",
+   "ink": "dark"
+  }
+ },
+ "pieces-of-me": {
+  "bpm": 143.6,
+  "pal": [
+   "#292929",
+   "#0c0c0c",
+   "#171717",
+   "#7e7e7e",
+   "#111111"
+  ],
+  "w": {
+   "room": "#232527",
+   "glow": "#a7abad",
+   "glow2": "#4a4d50",
+   "floor": "#0b0c0d",
+   "edge": "#020202",
+   "ink": "light"
+  }
+ },
+ "slow-down": {
+  "bpm": 76.0,
+  "pal": [
+   "#29292b",
+   "#443230",
+   "#6d453e",
+   "#9c5e4d",
+   "#c38a73"
+  ],
+  "w": {
+   "room": "#dcab95",
+   "glow": "#b4502f",
+   "glow2": "#e9c2ad",
+   "floor": "#5c281a",
+   "edge": "#341810",
+   "ink": "dark"
+  }
+ },
+ "time": {
+  "bpm": 161.5,
+  "pal": [
+   "#a54f6b",
+   "#000205",
+   "#2e3659",
+   "#010c1c",
+   "#1b172a"
+  ],
+  "w": {
+   "room": "#171436",
+   "glow": "#c4378f",
+   "glow2": "#3b4fb5",
+   "floor": "#ff7a3a",
+   "edge": "#06051a",
+   "ink": "light"
+  }
+ },
+ "waltz": {
+  "bpm": 152.0,
+  "pal": [
+   "#dac7b9",
+   "#353532",
+   "#c0937c",
+   "#423f38",
+   "#6b5b4f"
+  ],
+  "w": {
+   "room": "#ece0d3",
+   "glow": "#d7a891",
+   "glow2": "#f6efe7",
+   "floor": "#7a5444",
+   "edge": "#3a2620",
+   "ink": "dark"
+  }
+ },
+ "forever-wild": {
+  "bpm": 90,
+  "w": {
+   "room": "#25160f",
+   "glow": "#e58b2c",
+   "glow2": "#6b3a1c",
+   "floor": "#0d0705",
+   "edge": "#000000",
+   "ink": "light"
+  }
+ },
+ "pleasant-dreams": {
+  "bpm": 90,
+  "w": {
+   "room": "#f0d1b5",
+   "glow": "#e69a68",
+   "glow2": "#f8e6d2",
+   "floor": "#a5552f",
+   "edge": "#5a2a16",
+   "ink": "dark"
+  }
+ }
+}
