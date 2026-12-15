@@ -11,34 +11,43 @@
 </head>
 <body>
 <script>
-/* Forever Wild (music video, 2024). High-desert cabin, dawn to gold to a night party. Times are video seconds. */
+/* Forever Wild (music video, 2024). One property: the cabin, its rooms, the desert around it.
+   The world follows the edit: every shot is tagged with its room (54 cuts). Times are video seconds. */
+const party={night:.6,tint:[150,80,45],tintA:.4,ember:.5,sweep:.55,stars:0};
 window.SPHERE={
  video:'forever-wild.mp4', poster:'forever-wild.jpg', back:'../../',
- title:'Forever Wild', sub:'Sphere · draft',
+ title:'Forever Wild', sub:'Sphere · draft 2',
  ground:'desert', firefly:[255,214,100],
- base:{fire:.15,stars:.1,land:1,dust:.2},
+ base:{stars:.05},
+ rooms:{
+  bed:      {curtain:1,dawn:.55,tint:[240,228,212],tintA:.3,dust:.15},            // morning bedroom, linen light
+  sun:      {shafts:1,tint:[255,190,90],tintA:.35,dust:.3},                      // sunroom with the guitar
+  living:   {tint:[150,85,45],tintA:.4,ember:.55},                               // wood walls, brick fireplace
+  kitchen:  {pendant:1,tint:[255,180,110],tintA:.3},
+  kitchennight:{pendant:.8,tint:[120,70,40],tintA:.45,night:.6,stars:.2},        // last call pour
+  studio:   {monitor:1,wave:1,night:.75,tint:[40,70,140],tintA:.35,stars:.15},   // the recording desk
+  studiofly:{monitor:1,wave:1,night:.75,tint:[40,70,140],tintA:.35,fly:1},
+  bath:     {hush:.6,tint:[60,140,140],tintA:.4},                                // the mirror: quiet and close
+  outside:  {land:1,wind:.8,dust:.7},                                            // the desert around the cabin
+  sunrise:  {sun:1,land:.7},                                                     // drone: the sun over the mountains
+  truck:    {glint:1,tint:[230,130,40],tintA:.35,land:.5},
+  extnight: {night:1,stars:.8,hush:.35,land:.8,fire:.25},                         // the cabin from outside at night
+  moonsky:  {night:1,stars:1,moon:1,land:.8},                                     // drone: the moon over the mountains
+  close:    {hush:.7,ember:.2,tint:[90,50,30],tintA:.3},                         // "I know we've both been here before"
+  party,
+  partyfly: Object.assign({},party,{fly:1,sweep:.7}),
+  rings:    Object.assign({},party,{rings:1,sweep:1}),
+  ringsfly: Object.assign({},party,{rings:1,sweep:1,fly:1}),
+  extparty: {night:1,stars:.9,hush:.55,land:.8,pulse:1,moon:.7,fire:.15},         // outside while the party plays: only the windows pulse
+  title:    {night:1,stars:1,fire:.8,moon:.6,hush:.3}
+ },
+ shots:[[0,'bed'],[5.33,'bed'],[7.87,'bed'],[10.53,'bed'],[13.07,'bed'],[15.63,'sun'],[17.87,'extnight'],[20.87,'bed'],[23.5,'outside'],[26.17,'studio'],[29.93,'living'],[31.3,'truck'],[33.97,'living'],[36.7,'sun'],[38.37,'sunrise'],[41.93,'living'],[44.47,'sun'],[46.53,'sun'],[48.43,'kitchen'],[52.33,'living'],[57.43,'outside'],[59.8,'outside'],[62.53,'sun'],[65.3,'living'],[67.83,'kitchen'],[70.23,'outside'],[72.63,'outside'],[78.07,'bath'],[83.43,'outside'],[86.1,'party'],[88.83,'close'],[94.07,'party'],[96.6,'studio'],[99.13,'party'],[104.33,'rings'],[109.67,'sun'],[112.23,'truck'],[114.43,'moonsky'],[117.53,'truck'],[120.03,'partyfly'],[123.37,'partyfly'],[125.37,'extparty'],[129.17,'partyfly'],[130.6,'extparty'],[135.53,'partyfly'],[141.13,'extparty'],[143.6,'partyfly'],[146.33,'studiofly'],[148.93,'extparty'],[151.47,'ringsfly'],[154.13,'partyfly'],[156.7,'ringsfly'],[159.27,'kitchennight'],[161.9,'extnight'],[166.4,'title']],
  cues:[
-  // morning: wake up, dawn through the curtains
-  {at:[0,14],   set:{dawn:[0,1,0,10],hush:[.45,.1],dust:.35,fire:0,land:.7}},
-  {at:[14,57],  set:{dawn:[.5,0,14,20],dust:.25}},
-  {at:[17,22],  set:{night:.45,moon:[0,.45],stars:.4}},             // had me howling at the moon (setup)
-  {at:[37,42],  set:{sun:[0,1]}},{at:[42,48],set:{sun:[1,0]}},      // in the world: the sunrise flares out
-  // out in the desert: wind
-  {at:[57,78],  set:{wind:[0,1,57,61],dust:.6}},
-  // close and quiet: the mirror, "I know we've both been here before"
-  {at:[78,96],  set:{hush:[0,.75,78,82],dust:.1,fire:.05}},
-  // run through this door: night falls
-  {at:[96,111], set:{night:[0,1],stars:[.2,1],hush:[.75,.2,96,100],fire:.3}},
-  {at:[111,120],set:{night:1,stars:1,moon:[0,1],fire:.3}},          // skeleton truck, the mountains, the moon rises
-  // the party: butterflies leave the screen
-  {at:[120,163],set:{night:1,stars:.7,moon:.85,fly:.9,sweep:.25,fire:.15}},
-  {at:[128.6,132],set:{moon:[1.9,1],bloom:[.55,0],sweep:1}},        // Ah-oooh! the howl
-  {at:[150,157],set:{sweep:1}},
-  // last call: butterflies settle into fireflies, the cabin at night
-  {at:[163,171],set:{night:1,stars:.8,moon:.6,fly:[.9,0,163,166],fire:.9,sweep:0}}
+  {at:[17.9,20.8],set:{moon:[0,.45]}},                       // howling at the moon (setup)
+  {at:[129.2,132.5],set:{moon:[1.9,.8],bloom:[.5,0],sweep:1}}  // Ah-oooh! the howl
  ],
  end:{night:1,stars:1,fire:.7,moon:.6},
- buzz:[129]
+ buzz:[129.3]
 };
 </script>
 <script src="../engine/sphere.js"></script>

@@ -46,3 +46,5 @@ body.playing .go,body.pre .go{opacity:0;pointer-events:none;transform:translate(
 .lights{position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:300 13px/1 Jost;letter-spacing:.5em;text-transform:uppercase;text-indent:.5em;opacity:0;transition:opacity 1.2s;pointer-events:none}
 body.pre .lights{opacity:.8}
 @media (max-width:560px){.top a,.top button,.who{padding:0 11px;letter-spacing:.14em;font-size:10px}}
+
+#tint{position:fixed;inset:0;pointer-events:none;opacity:0;mix-blend-mode:soft-light;transition:background .35s}
