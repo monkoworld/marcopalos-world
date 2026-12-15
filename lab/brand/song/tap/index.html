@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Tap along · Marco Palos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f3efe8;--mute:rgba(243,239,232,.55);--acc:#e8b04a;--bg:#16181a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.4 Jost,sans-serif;min-height:100svh;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 140px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font:500 12px/1 Jost;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+h2{margin-top:6px;font:400 26px/1.2 Jost;letter-spacing:.12em;text-transform:uppercase}
+select,button{font:500 12px/1 Jost;letter-spacing:.14em;text-transform:uppercase;border:0;border-radius:18px;height:36px;padding:0 14px;background:rgba(255,255,255,.1);color:var(--ink);cursor:pointer}
+button.pri{background:var(--ink);color:#16181a}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.tm{font:500 13px/1 Jost;letter-spacing:.12em;font-variant-numeric:tabular-nums;color:var(--mute);margin-left:auto}
+.stage{margin-top:22px;padding:22px 18px;border-radius:14px;background:rgba(255,255,255,.05);text-align:center}
+.stage .k{font:500 10.5px/1 Jost;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+.now{margin-top:10px;font:600 clamp(26px,6vw,40px)/1.2 Caveat,cursive;min-height:1.3em}
+.nx{margin-top:6px;font:500 clamp(20px,4.6vw,28px)/1.2 Caveat,cursive;color:var(--mute);min-height:1.3em}
+.help{margin-top:12px;font-size:13px;color:var(--mute)}
+.help b{color:var(--ink);font-weight:500}
+ol{list-style:none;padding:0;margin-top:22px}
+li{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:baseline;padding:7px 10px;border-radius:8px;cursor:pointer}
+li:hover{background:rgba(255,255,255,.05)}
+li .t{font:500 12px/1 Jost;font-variant-numeric:tabular-nums;color:var(--mute)}
+li .w{font:500 21px/1.25 Caveat,cursive;color:var(--mute)}
+li.done .t{color:var(--acc)}li.done .w{color:var(--ink)}
+li.next{background:rgba(232,176,74,.14)}li.next .w{color:var(--ink)}
+li.gap{height:10px;padding:0;pointer-events:none}
+.tap{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(520px,calc(100% - 32px));height:84px;border-radius:42px;background:var(--acc);color:#16181a;font:500 15px/1 Jost;letter-spacing:.3em;text-transform:uppercase;box-shadow:0 18px 40px -16px rgba(0,0,0,.7);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.tap:active{transform:translateX(-50%) scale(.97)}
+.out{display:none;margin-top:18px;padding:14px;border-radius:10px;background:rgba(255,255,255,.06);font:400 12px/1.5 ui-monospace,Menlo,monospace;word-break:break-all;white-space:pre-wrap}
+.out.on{display:block}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:#16181a;padding:10px 16px;border-radius:18px;font:500 12px/1 Jost;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div><h1>Tap along</h1><h2 id="title">…</h2></div><select id="song" aria-label="Song"></select></div>
+ <div class="bar">
+  <button class="pri" id="play">Play</button>
+  <button id="back3">Back 3s</button>
+  <button id="undo">Undo tap</button>
+  <select id="speed" aria-label="Speed"><option value="1">Speed 1x</option><option value=".85">Speed .85x</option><option value=".7">Speed .7x</option></select>
+  <span class="tm" id="tm">0:00</span>
+ </div>
+ <div class="stage">
+  <div class="k">Tap when this line starts</div>
+  <div class="now" id="now"></div>
+  <div class="nx" id="nx"></div>
+  <div class="help"><b>Space</b> or the big button marks the line. <b>Backspace</b> or Undo takes back the last tap. Click any line below to start from there. Your taps play in the song room right away on this browser.</div>
+ </div>
+ <div class="bar">
+  <button class="pri" id="send">Copy my timing</button>
+  <button id="reset">Clear my taps</button>
+ </div>
+ <div class="out" id="out"></div>
+ <ol id="list"></ol>
+</div>
+<button class="tap" id="tap">Tap</button>
+<div class="toast" id="toast"></div>
+<script>
+{
+const ROOT='../../../../',$=id=>document.getElementById(id);
+const SONGS={'apwdk':"A Place We Don't Know",'slow-down':'Slow Down','amto':'A Million To One','kings-queens':'Kings & Queens','december':'December Song','waltz':'Waltz For Two','ghost':'Ghost','again':'AGAIN','one-step-closer':'one step closer','pieces-of-me':'Pieces Of Me','irreplaceable':'IRREPLACEABLE','time':'TIME','adventure':'Adventure of a Lifetime'};
+const Q=new URLSearchParams(location.search);let K=Q.get('song');if(!SONGS[K])K='ghost';
+$('song').innerHTML=Object.entries(SONGS).map(([k,t])=>`<option value="${k}"${k===K?' selected':''}>${t}</option>`).join('');
+$('song').onchange=()=>{location.search='?song='+$('song').value};
+$('title').textContent=SONGS[K];document.title='Tap along · '+SONGS[K];
+const LAG=.12; /* hands land a little after the ear hears it */
+const store='mp-tap-'+K;
+let lines=[],orig=[],taps={},next=0,hist=[];
+try{taps=JSON.parse(localStorage.getItem(store)||'{}')}catch(e){taps={}}
+const save=()=>{try{localStorage.setItem(store,JSON.stringify(taps))}catch(e){}};
+const au=new Audio(ROOT+'music/audio/'+K+'.m4a');au.preload='auto';
+const fmt=t=>{t=Math.max(0,t);const m=Math.floor(t/60),s=(t%60).toFixed(1).padStart(4,'0');return m+':'+s};
+const toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1400)};
+fetch('../../worlds/'+K+'/lyrics.json').then(r=>r.json()).then(d=>{lines=d.lines||[];orig=lines.map(l=>l.t);
+ if(!lines.length){$('now').textContent='No lyrics to time for this one yet.';return}
+ let h='',prev='';lines.forEach((l,i)=>{if(prev&&l.s!==prev)h+='<li class="gap"></li>';prev=l.s;h+=`<li data-i="${i}"><span class="t" id="t${i}"></span><span class="w">${l.w}</span></li>`});
+ $('list').innerHTML=h;$('list').querySelectorAll('li[data-i]').forEach(li=>li.onclick=()=>startAt(+li.dataset.i));paint()});
+const tOf=i=>taps[i]!=null?taps[i]:orig[i];
+function paint(){lines.forEach((l,i)=>{const el=$('t'+i);if(!el)return;el.textContent=fmt(tOf(i));const li=el.parentNode;li.classList.toggle('done',taps[i]!=null);li.classList.toggle('next',i===next)});
+ $('now').textContent=lines[next]?lines[next].w:'All done. Copy your timing below.';$('nx').textContent=lines[next+1]?lines[next+1].w:'';
+ const li=$('list').querySelector(`li[data-i="${next}"]`);if(li){const r=li.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-130)li.scrollIntoView({block:'center',behavior:'smooth'})}}
+function startAt(i){next=i;au.currentTime=Math.max(0,tOf(i)-3);paint();if(au.paused)play()}
+function play(){au.playbackRate=+$('speed').value;au.play();$('play').textContent='Pause'}
+function pause(){au.pause();$('play').textContent='Play'}
+$('play').onclick=()=>au.paused?play():pause();
+$('back3').onclick=()=>{au.currentTime=Math.max(0,au.currentTime-3)};
+$('speed').onchange=()=>{au.playbackRate=+$('speed').value};
+function tap(){if(!lines[next])return;if(au.paused){play();return}
+ const t=Math.max(0,+(au.currentTime-LAG*au.playbackRate).toFixed(2));hist.push([next,taps[next]]);taps[next]=t;save();next++;paint()}
+function undo(){const h=hist.pop();if(!h)return;const [i,old]=h;if(old==null)delete taps[i];else taps[i]=old;save();next=i;au.currentTime=Math.max(0,tOf(i)-2.5);paint()}
+$('undo').onclick=undo;
+$('tap').addEventListener('pointerdown',e=>{e.preventDefault();tap()});
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;
+ if(e.code==='Space'){e.preventDefault();tap()}else if(e.code==='Backspace'){e.preventDefault();undo()}else if(e.code==='ArrowLeft'){au.currentTime=Math.max(0,au.currentTime-3)}});
+$('reset').onclick=()=>{taps={};hist=[];save();next=0;paint();toast('Taps cleared')};
+$('send').onclick=()=>{const ks=Object.keys(taps).sort((a,b)=>a-b);if(!ks.length){toast('No taps yet');return}
+ const code='TAP '+K+' '+ks.map(i=>i+'='+taps[i]).join(',');const o=$('out');o.textContent=code;o.classList.add('on');
+ (navigator.clipboard?navigator.clipboard.writeText(code):Promise.reject()).then(()=>toast('Copied. Paste it to Claude')).catch(()=>toast('Select the text and copy it'))};
+(function tick(){$('tm').textContent=fmt(au.currentTime)+(au.duration?' / '+fmt(au.duration):'');requestAnimationFrame(tick)})();
+au.onended=()=>$('play').textContent='Play';
+}
+</script>
+</body>
+</html>
