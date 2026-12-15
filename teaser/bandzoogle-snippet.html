@@ -121,7 +121,7 @@ const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(11);
 $('mpT_dust').innerHTML=Array.from({length:24},()=>`<i class="du" style="--x:${50+(rnd()-.5)*rnd()*80}%;--y:${20+rnd()*50}%;--s:${2+rnd()*rnd()*6}px;--o:${.35+rnd()*.5};--d:${10+rnd()*14}s;--dl:${-rnd()*20}s;--dx:${(rnd()-.5)*90}px;--dy:${(rnd()-.3)*70}px"></i>`).join('');
 
 /* songs: rich colour each one breathes out, title wavering underwater, never complete */
-const SONGS=[['Slow Down',[214,74,44]],['Kings & Queens',[38,190,206]],['A Million To One',[232,156,48]],['December Song',[52,70,168]],['Ghost',[120,160,214]],['Waltz for Two',[214,96,138]],["A Place We Don't Know",[40,170,150]],['Adventure of a Lifetime',[250,122,30]],['Forever Wild',[70,160,70]],['AGAIN',[186,40,92]],['TIME',[236,190,40]],['IRREPLACEABLE',[134,86,206]],['one step closer',[240,130,128]],['Home',[226,170,96]]];
+const SONGS=[['Slow Down',[16,150,160]],['Kings & Queens',[40,196,206]],['A Million To One',[96,206,184]],['December Song',[36,96,170]],['Ghost',[176,214,224]],['Waltz for Two',[120,150,220]],["A Place We Don't Know",[28,170,140]],['Adventure of a Lifetime',[56,180,236]],['Forever Wild',[24,150,110]],['AGAIN',[20,96,120]],['TIME',[200,232,226]],['IRREPLACEABLE',[140,160,226]],['one step closer',[150,220,236]],['Home',[70,200,196]]];
 let tt=-1,tsi=0,si=Math.floor(Math.random()*SONGS.length),st=-1,ord=[],col=[18,165,174],env=0,TP={cx:.5,cy:.5,vx:0,vy:0,sc:1,tl:0};
 function nextSong(){si=(si+1)%SONGS.length;st=0;
  root.style.setProperty('--ac',SONGS[si][1].join(','));auraEl.classList.add('on')}
