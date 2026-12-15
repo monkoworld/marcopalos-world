@@ -154,6 +154,7 @@ if(LYR[K])fetch(LYR[K]).then(r=>r.json()).then(d=>{lines=d.lines||[];let prev=''
   const body=d.chart.text.replace(/[ \t]{2,}\|/g,' |').split('\n').map(l=>isCh(l)?'<span class="ch">'+esc(l)+'</span>':esc(l)).join('\n');
   $('notes').insertAdjacentHTML('beforeend',`<div class="card chart fold" data-fold data-tap="${d.chart.tap||'Unfold the chart'}"><div class="k">${d.chart.k||'The chart'}</div><div class="body"><pre>${d.chart.title?esc(d.chart.title)+'\n'+esc(d.credits&&d.credits.by||'')+'\n\n':''}${body}</pre>${d.credits&&d.credits.pub?'<div class="pub">'+esc(d.credits.pub)+'</div>':''}</div><div class="tap"><i></i><span>${d.chart.tap||'Unfold the chart'}</span></div></div>`);$('down').hidden=false}
  lines.forEach((l,i)=>{if(prev&&l.s!==prev)h+='<div class="ln gap"></div>';prev=l.s;h+=`<div class="ln" data-i="${i}">${l.w}</div>`});
+ if(!lines.length){$('words').innerHTML='<div class="wait">'+(d.wait||'The words are folded up below.')+'</div>';$('words').style.height='120px';return}
  track.innerHTML=h;els=[...track.querySelectorAll('.ln[data-i]')];place(0)}).catch(()=>noWords());
 else noWords();
 function noWords(){$('words').innerHTML='<div class="wait">The words for this one are on their way.<br>For now, just listen.</div>';$('words').style.height='120px'}
