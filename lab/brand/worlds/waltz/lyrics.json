@@ -1,0 +1,152 @@
+{
+ "song": "waltz",
+ "credits": {
+  "by": "Music & Lyrics by Marco Palos · 2023"
+ },
+ "chart": {
+  "title": "“Waltz For Two”",
+  "k": "The lyric sheet",
+  "tap": "Unfold the lyric sheet",
+  "text": "Two lovers in the sand\nHear the music of the band\nMy heart beats, two, three\nIt’s just you and me\n\nAnd we’ll dance this waltz for two\nTogether we’re here\nLet’s see this through\nAll our troubles will wash away\nAnd we’ll stay, ’till break of day\n\nI took your hand\nAnd you held me tight\nAs we danced, two, three\nAnd you kissed me sweet\n\nI knew when we danced\nThat I loved this romance\nIt was so easy\nIt’s just you and me\n\nSo we dance this waltz for two\nTogether we’ll be just me and you\nAll our troubles will melt away\nAnd we’ll stay, ’till break of day\n\nSo we’ll dance this waltz for two\nTogether it’ll be just me and you\nAll our troubles will wash away\nAnd we’ll stay, ’till break of day\nAnd we’ll stay, ’till break of day\nAnd we’ll stay, ’till break of day"
+ },
+ "src": "music/audio/waltz.m4a",
+ "dur": 203.01,
+ "note": "Words from DistroKid (Marco’s submitted lyrics); timed to the master with faster-whisper word timestamps.",
+ "lines": [
+  {
+   "t": 8.22,
+   "w": "Two lovers in the sand",
+   "s": "s0"
+  },
+  {
+   "t": 11.84,
+   "w": "Hear the music of the band",
+   "s": "s0"
+  },
+  {
+   "t": 15.72,
+   "w": "My heart beats, two, three",
+   "s": "s0"
+  },
+  {
+   "t": 18.2,
+   "w": "It’s just you and me",
+   "s": "s0"
+  },
+  {
+   "t": 25.22,
+   "w": "And we’ll dance this waltz for two",
+   "s": "s1"
+  },
+  {
+   "t": 29.94,
+   "w": "Together we’re here",
+   "s": "s1"
+  },
+  {
+   "t": 32.3,
+   "w": "Let’s see this through",
+   "s": "s1"
+  },
+  {
+   "t": 35.14,
+   "w": "All our troubles will wash away",
+   "s": "s1"
+  },
+  {
+   "t": 39.18,
+   "w": "And we’ll stay, ’till break of day",
+   "s": "s1"
+  },
+  {
+   "t": 48.14,
+   "w": "I took your hand",
+   "s": "s2"
+  },
+  {
+   "t": 51.5,
+   "w": "And you held me tight",
+   "s": "s2"
+  },
+  {
+   "t": 55.66,
+   "w": "As we danced, two, three",
+   "s": "s2"
+  },
+  {
+   "t": 59.66,
+   "w": "And you kissed me sweet",
+   "s": "s2"
+  },
+  {
+   "t": 62.96,
+   "w": "I knew when we danced",
+   "s": "s3"
+  },
+  {
+   "t": 69.34,
+   "w": "That I loved this romance",
+   "s": "s3"
+  },
+  {
+   "t": 72.42,
+   "w": "It was so easy",
+   "s": "s3"
+  },
+  {
+   "t": 74.5,
+   "w": "It’s just you and me",
+   "s": "s3"
+  },
+  {
+   "t": 81.68,
+   "w": "So we dance this waltz for two",
+   "s": "s4"
+  },
+  {
+   "t": 86.76,
+   "w": "Together we’ll be just me and you",
+   "s": "s4"
+  },
+  {
+   "t": 91.36,
+   "w": "All our troubles will melt away",
+   "s": "s4"
+  },
+  {
+   "t": 95.46,
+   "w": "And we’ll stay, ’till break of day",
+   "s": "s4"
+  },
+  {
+   "t": 116.66,
+   "w": "So we’ll dance this waltz for two",
+   "s": "s5"
+  },
+  {
+   "t": 127.26,
+   "w": "Together it’ll be just me and you",
+   "s": "s5"
+  },
+  {
+   "t": 137.86,
+   "w": "All our troubles will wash away",
+   "s": "s5"
+  },
+  {
+   "t": 152.04,
+   "w": "And we’ll stay, ’till break of day",
+   "s": "s5"
+  },
+  {
+   "t": 160.44,
+   "w": "And we’ll stay, ’till break of day",
+   "s": "s5"
+  },
+  {
+   "t": 170.44,
+   "w": "And we’ll stay, ’till break of day",
+   "s": "s5"
+  }
+ ]
+}

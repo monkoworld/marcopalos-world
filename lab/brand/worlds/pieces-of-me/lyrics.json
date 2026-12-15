@@ -1,0 +1,197 @@
+{
+ "song": "pieces-of-me",
+ "credits": {
+  "by": "Music & Lyrics by Marco Palos · 2023"
+ },
+ "chart": {
+  "title": "“Pieces Of Me”",
+  "k": "The lyric sheet",
+  "tap": "Unfold the lyric sheet",
+  "text": "Pieces of me\nFalling one by one\nLike a game\nBuilding castles in the void\n\nTime passes by\nLeaving holes in my soul\nIt’s the lessons in life\nMeant to build you up\n\nOne by one\nWe love then it’s vanished\nWhat once felt so real\nNow a distant planet\nBuilding you up\nAnd breaking you down\nYou grow wiser, yet cautious\nLike a pill that tranquilizes\n\nThe pieces of me\nThe pieces of me\nThe pieces of me\nThe pieces of you\n\nOne by one\nWe love then it’s vanished\nWhat once felt so real\nNow a distant planet\nBuilding you up\nAnd breaking you down\nYou grow wiser, yet cautious\nLike a pill that tranquilizes\n\nThe pieces of me\nThe pieces of me\nThe pieces of me\nThe pieces of me\n\nPieces of me\nThe pieces of me\nThe pieces of me\nThe pieces of me"
+ },
+ "src": "music/audio/pieces-of-me.m4a",
+ "dur": 281.24,
+ "note": "Words from DistroKid (Marco’s submitted lyrics); timed to the master with faster-whisper word timestamps.",
+ "lines": [
+  {
+   "t": 53.14,
+   "w": "Pieces of me",
+   "s": "s0"
+  },
+  {
+   "t": 55.14,
+   "w": "Falling one by one",
+   "s": "s0"
+  },
+  {
+   "t": 58.28,
+   "w": "Like a game",
+   "s": "s0"
+  },
+  {
+   "t": 60.04,
+   "w": "Building castles in the void",
+   "s": "s0"
+  },
+  {
+   "t": 67.7,
+   "w": "Time passes by",
+   "s": "s1"
+  },
+  {
+   "t": 68.7,
+   "w": "Leaving holes in my soul",
+   "s": "s1"
+  },
+  {
+   "t": 70.92,
+   "w": "It’s the lessons in life",
+   "s": "s1"
+  },
+  {
+   "t": 74.18,
+   "w": "Meant to build you up",
+   "s": "s1"
+  },
+  {
+   "t": 78.92,
+   "w": "One by one",
+   "s": "s2"
+  },
+  {
+   "t": 81.62,
+   "w": "We love then it’s vanished",
+   "s": "s2"
+  },
+  {
+   "t": 86.26,
+   "w": "What once felt so real",
+   "s": "s2"
+  },
+  {
+   "t": 88.5,
+   "w": "Now a distant planet",
+   "s": "s2"
+  },
+  {
+   "t": 93.06,
+   "w": "Building you up",
+   "s": "s2"
+  },
+  {
+   "t": 95.54,
+   "w": "And breaking you down",
+   "s": "s2"
+  },
+  {
+   "t": 97.68,
+   "w": "You grow wiser, yet cautious",
+   "s": "s2"
+  },
+  {
+   "t": 100.86,
+   "w": "Like a pill that tranquilizes",
+   "s": "s2"
+  },
+  {
+   "t": 104.6,
+   "w": "The pieces of me",
+   "s": "s3"
+  },
+  {
+   "t": 110.92,
+   "w": "The pieces of me",
+   "s": "s3"
+  },
+  {
+   "t": 117.72,
+   "w": "The pieces of me",
+   "s": "s3"
+  },
+  {
+   "t": 123.64,
+   "w": "The pieces of you",
+   "s": "s3"
+  },
+  {
+   "t": 131.0,
+   "w": "One by one",
+   "s": "s4"
+  },
+  {
+   "t": 134.5,
+   "w": "We love then it’s vanished",
+   "s": "s4"
+  },
+  {
+   "t": 138.92,
+   "w": "What once felt so real",
+   "s": "s4"
+  },
+  {
+   "t": 140.96,
+   "w": "Now a distant planet",
+   "s": "s4"
+  },
+  {
+   "t": 145.2,
+   "w": "Building you up",
+   "s": "s4"
+  },
+  {
+   "t": 148.04,
+   "w": "And breaking you down",
+   "s": "s4"
+  },
+  {
+   "t": 150.18,
+   "w": "You grow wiser, yet cautious",
+   "s": "s4"
+  },
+  {
+   "t": 153.54,
+   "w": "Like a pill that tranquilizes",
+   "s": "s4"
+  },
+  {
+   "t": 157.18,
+   "w": "The pieces of me",
+   "s": "s5"
+  },
+  {
+   "t": 163.54,
+   "w": "The pieces of me",
+   "s": "s5"
+  },
+  {
+   "t": 170.1,
+   "w": "The pieces of me",
+   "s": "s5"
+  },
+  {
+   "t": 176.1,
+   "w": "The pieces of me",
+   "s": "s5"
+  },
+  {
+   "t": 198.14,
+   "w": "Pieces of me",
+   "s": "s6"
+  },
+  {
+   "t": 199.54,
+   "w": "The pieces of me",
+   "s": "s6"
+  },
+  {
+   "t": 210.6,
+   "w": "The pieces of me",
+   "s": "s6"
+  },
+  {
+   "t": 234.74,
+   "w": "The pieces of me",
+   "s": "s6"
+  }
+ ]
+}
