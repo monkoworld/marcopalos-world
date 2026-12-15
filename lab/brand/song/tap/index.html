@@ -77,13 +77,14 @@ $('song').onchange=()=>{location.search='?song='+$('song').value};
 $('title').textContent=SONGS[K];document.title='Tap along · '+SONGS[K];
 const LAG=.12; /* hands land a little after the ear hears it */
 const store='mp-tap-'+K;
-let lines=[],orig=[],taps={},next=0,hist=[];
-try{taps=JSON.parse(localStorage.getItem(store)||'{}')}catch(e){taps={}}
-const save=()=>{try{localStorage.setItem(store,JSON.stringify(taps))}catch(e){}};
+let lines=[],orig=[],taps={},next=0,hist=[],H='';
+const hashL=ls=>{let h=5381;const s=ls.map(l=>l.w).join('\n');for(let i=0;i<s.length;i++)h=(h*33+s.charCodeAt(i))|0;return 'h'+(h>>>0).toString(36)};
+let raw={};try{raw=JSON.parse(localStorage.getItem(store)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(store,JSON.stringify({h:H,t:taps}))}catch(e){}};
 const au=new Audio(ROOT+'music/audio/'+K+'.m4a');au.preload='auto';
 const fmt=t=>{t=Math.max(0,t);const m=Math.floor(t/60),s=(t%60).toFixed(1).padStart(4,'0');return m+':'+s};
 const toast=m=>{const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1400)};
-fetch('../../worlds/'+K+'/lyrics.json').then(r=>r.json()).then(d=>{lines=d.lines||[];orig=lines.map(l=>l.t);
+fetch('../../worlds/'+K+'/lyrics.json').then(r=>r.json()).then(d=>{lines=d.lines||[];orig=lines.map(l=>l.t);H=hashL(lines);taps=(raw&&raw.h===H&&raw.t)?raw.t:{};
  if(!lines.length){$('now').textContent='No lyrics to time for this one yet.';return}
  let h='',prev='';lines.forEach((l,i)=>{if(prev&&l.s!==prev)h+='<li class="gap"></li>';prev=l.s;h+=`<li data-i="${i}"><span class="t" id="t${i}"></span><span class="w">${l.w}</span></li>`});
  $('list').innerHTML=h;$('list').querySelectorAll('li[data-i]').forEach(li=>li.onclick=()=>startAt(+li.dataset.i));paint()});
