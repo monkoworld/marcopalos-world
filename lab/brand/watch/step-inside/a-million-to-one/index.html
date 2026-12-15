@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>A Million To One · Step inside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../engine/step-inside.css">
+</head>
+<body>
+<script>
+/* A Million To One (lyric video with special appearances, edited by Mark Kopitzke, Draft 6).
+   One place: an LA loft with an old upright piano, and its rooftop over downtown, sunset to night.
+   The walls are the real city from the film's own credits shot. Its lights come on as the fans join, all of them by the collage.
+   Every shot is tagged with its room (37 shots). Times are video seconds. */
+const loft={panes:.8,shafts:.5,tint:[255,185,110],tintA:.3,dust:.3};
+const sun ={panes:1,shafts:1,tint:[255,185,110],tintA:.38,dust:.35};
+const news={hush:.5,tint:[120,140,170],tintA:.3};
+window.SPHERE={
+ video:'../../films/a-million-to-one.mp4', poster:'../../films/a-million-to-one.jpg', back:'../../',
+ title:'A Million To One', sub:'Step inside',
+ firefly:[255,200,140],
+ city:{base:'city-base.jpg',lights:'city-lights.jpg',sky:'city-sky.png',u:.72,at:.9,y:.3,zoom:1.6}, // downtown sits on the right wall
+ base:{stars:0},
+ rooms:{
+  roof:    {city:1,dusk:1,dust:.1},                                   // the rooftop at sunset
+  roof2:   {city:1,dusk:.55},                                         // blue hour
+  roof3:   {city:1,dusk:.35},
+  roof4:   {city:1,dusk:.2},
+  roofnews:Object.assign({city:1,dusk:.8},news),                      // the headlines: the room goes quiet and cool
+  loft,
+  sun,                                                                // backlit at the piano
+  loftnews:Object.assign({panes:.4,shafts:.3},news),
+  faces:   {ember:.35,tint:[255,150,90],tintA:.3},                    // the world is screaming for a change
+  chorus:  Object.assign({fire:.15},sun),
+  live:    {city:.55,ember:.35,hush:.15},                             // the phone on the stand, the city in the window behind
+  flare:   {panes:.6,shafts:.8,tint:[255,200,130],tintA:.3,dust:.4},   // chorus 2, the sun right in the lens
+  wall:    {bokeh:.8,tint:[200,140,90],tintA:.3},                     // I just wanna be by myself
+  collage: {city:.7,melt:.3,tint:[255,170,140],tintA:.2},             // a million to one: the wall of faces spills into the room
+  floor:   {city:1,night:.5,bokeh:1,hush:.15},                        // lying on the floor, the city out of focus
+  credits: {city:.4,night:.8,bokeh:.6,stars:.15}
+ },
+ shots:[[0,'roof'],[2.67,'loft'],[4.5,'loft'],[6.62,'loft'],[8.17,'roof'],[10.46,'loft'],[15.25,'loft'],[19.17,'sun'],[22.12,'loft'],[23.79,'loft'],
+  [30.62,'roof'],[34.83,'loft'],[36.88,'roof'],[39.96,'sun'],[41.75,'roofnews'],[47.12,'sun'],[53.12,'loftnews'],[56.96,'roofnews'],[59.62,'loftnews'],
+  [64.92,'faces'],[72.71,'chorus'],[77.75,'chorus'],[80.67,'chorus'],[83.83,'chorus'],[89.21,'chorus'],
+  [97.25,'roof2'],[102.42,'live'],[112.33,'roof3'],[114.04,'sun'],[117.08,'sun'],[120.5,'chorus'],[128.12,'flare'],[129.88,'flare'],[134.33,'flare'],
+  [138.75,'wall'],[142.12,'roof4'],[147,'collage'],[168,'floor'],[183.54,'credits']],
+ cues:[
+  {at:[0,150],set:{lit:[.06,1,0,150,1.3]}},      // every fan who joins turns on a light
+  {at:[150,9999],set:{lit:1}}
+ ],
+ end:{city:.4,night:.9,bokeh:.6,lit:1},
+ buzz:[161]                                        // the collage at its fullest
+};
+</script>
+<script src="../engine/step-inside.js"></script>
+</body>
+</html>
