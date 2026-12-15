@@ -91,7 +91,7 @@ const S=v=>v==null?null:(Array.isArray(v)?v[0]:v),E=v=>Array.isArray(v)?v[1]:nul
 const tOf=i=>taps[i]!=null?S(taps[i]):orig[i];
 function paint(){lines.forEach((l,i)=>{const el=$('t'+i);if(!el)return;const v=taps[i];el.textContent=fmt(tOf(i))+(E(v)!=null?' → '+fmt(E(v)):'');const li=el.parentNode;li.classList.toggle('done',v!=null);li.classList.toggle('next',i===next)});
  $('now').textContent=lines[next]?lines[next].w:'All done. Copy your timing below.';$('nx').textContent=lines[next+1]?lines[next+1].w:'';
- const li=$('list').querySelector(`li[data-i="${next}"]`);if(li){const r=li.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-130)li.scrollIntoView({block:'center',behavior:'smooth'})}}
+ const li=$('list').querySelector(`li[data-i="${next}"]`);if(li){const r=li.getBoundingClientRect();if(r.top<120||r.bottom>innerHeight-130)li.scrollIntoView({block:'center'})}}
 function startAt(i){if(hold)return;next=i;au.currentTime=Math.max(0,tOf(i)-3);paint();if(au.paused)play()}
 function play(){au.playbackRate=+$('speed').value;au.play();$('play').textContent='Pause'}
 function pause(){au.pause();$('play').textContent='Play'}
@@ -108,10 +108,14 @@ function undo(){if(hold)return;const h=hist.pop();if(!h)return;const [i,old]=h;i
 $('undo').onclick=undo;
 $('tap').addEventListener('pointerdown',e=>{e.preventDefault();$('tap').setPointerCapture(e.pointerId);down()});
 $('tap').addEventListener('pointerup',e=>{e.preventDefault();up()});$('tap').addEventListener('pointercancel',up);
-addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;
- if(e.code==='Space'){e.preventDefault();if(!e.repeat)down()}else if(e.code==='Backspace'){e.preventDefault();undo()}else if(e.code==='ArrowLeft'){au.currentTime=Math.max(0,au.currentTime-3)}});
-addEventListener('keyup',e=>{if(e.code==='Space'){e.preventDefault();up()}});
-addEventListener('blur',up);
+/* Space belongs to the hold, wherever focus happens to be */
+const unfocus=()=>{const a=document.activeElement;if(a&&a!==document.body&&a.blur)a.blur()};
+document.addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(unfocus,0)});
+document.querySelectorAll('select').forEach(x=>x.addEventListener('change',()=>setTimeout(unfocus,0)));
+addEventListener('keydown',e=>{
+ if(e.code==='Space'){e.preventDefault();e.stopPropagation();unfocus();if(!e.repeat&&!hold)down()}else if(e.code==='Backspace'){e.preventDefault();undo()}else if(e.code==='ArrowLeft'){au.currentTime=Math.max(0,au.currentTime-3)}},true);
+addEventListener('keyup',e=>{if(e.code==='Space'){e.preventDefault();e.stopPropagation();up()}},true);
+addEventListener('blur',up);document.addEventListener('visibilitychange',up);
 $('reset').onclick=()=>{taps={};hist=[];save();next=0;paint();toast('Taps cleared')};
 $('send').onclick=()=>{const ks=Object.keys(taps).sort((a,b)=>a-b);if(!ks.length){toast('No taps yet');return}
  const code='TAP '+K+' '+ks.map(i=>i+'='+(Array.isArray(taps[i])?taps[i].join('-'):taps[i])).join(',');const o=$('out');o.textContent=code;o.classList.add('on');
