@@ -29,6 +29,7 @@
 .reels button[aria-current=true]{color:var(--ink)}
 .reels button[aria-current=true]:after{left:0;right:0}
 .top.song .reels{display:none}
+.reels.one{display:none}
 /* the screen you walk up to: a flat player laid exactly over the film once you arrive */
 .screen{position:fixed;z-index:3;background:#0d0f10;border-radius:2px;box-shadow:0 30px 60px -30px rgba(20,40,42,.6);opacity:0;transition:opacity .5s;pointer-events:none}
 .screen.on{opacity:1;pointer-events:auto}
@@ -52,36 +53,11 @@
 {
 /* v = YouTube id, s = vertical short, sp = Sphere page (full film on our own player; only songs with a full video Marco has approved) */
 const LISTS=[
+ /* Only songs from Marco's catalogue that have a full, finished video. Check with Marco before adding any song. */
  {n:'Music videos',items:[
   {v:'wHAVo3HyZuI',t:'Forever Wild',k:'Music video · 2024'},
   {v:'k_YV0uQB9KM',t:'Slow Down',k:'Lyric video · the Adirondacks'},
-  {v:'udkdHX3H47o',t:"A Place We Don't Know",k:'Animated lyric video · ✦ Sphere',sp:'lab/brand/watch/sphere/v2/'},
-  {v:'zb0M5O2Py-I',t:'A Million To One',k:'First look',s:1},
-  {v:'3hXJRQuM-Aw',t:'Coffee Hula',k:'Original'},
-  {v:'ecGb0yd_88Y',t:'Till There Was You',k:'Live · Paris at sunset'}
- ]},
- {n:'Sessions',items:[
-  {v:'nRFOXB3FTT8',t:'5am, Los Angeles and Brazil',k:'Recorded at the same time',s:1},
-  {v:'R2ltWGux-7Q',t:'Voice memo, day 1',k:'Unreleased idea',s:1},
-  {v:'HqvjZZ9NWdo',t:'Voice memo, day 3',k:'Unreleased idea',s:1},
-  {v:'6tm8yNTau7k',t:'Voice memo, day 4',k:'Unreleased idea',s:1},
-  {v:'yQSeUFu6U7U',t:'The band showed up',k:'Session',s:1},
-  {v:'ZscZ96eT2Jc',t:'Sessions around the world',k:'Session',s:1},
-  {v:'xd01qDkit4g',t:'Film it in nature',k:'Behind the scenes',s:1},
-  {v:'WttYpw2tQmY',t:'Her first song',k:'Songwriting',s:1},
-  {v:'blSwkifPKqc',t:'Supervisor Hera',k:'Songwriting'}
- ]},
- {n:'On the road',items:[
-  {v:'2NPSKhtZGcc',t:'High Rockabilly 2017',k:'Friends, cafés and rock n’ roll'},
-  {v:'lKwe6_3CJcE',t:"The Rip'em Ups · Prissy Missy",k:'Live · High Rockabilly'},
-  {v:'spF1v7WJgy8',t:"Bill Haley's bassist",k:'Live · a birthday on stage'},
-  {v:'70czaJk9ftE',t:"It's Pat Boone",k:'On the road'},
-  {v:'xU3usmoRwxM',t:'Four minutes with Christian McBride',k:'Wisdom'},
-  {v:'tG2N0eloAyg',t:'A greeting from Amsterdam',k:'Travel'},
-  {v:'jskypCo7v2k',t:'Detroit light tunnel',k:'Travel'},
-  {v:'SlQJt95Drnc',t:"It's a long shot",k:'On the road'},
-  {v:'2ov0VE6Rupc',t:'Happy Birthday, Pops',k:'For my dad'},
-  {v:'WfiLjo6FI-w',t:'Making the cold call',k:'For musicians'}
+  {v:'udkdHX3H47o',t:"A Place We Don't Know",k:'Animated lyric video · ✦ Sphere',sp:'lab/brand/watch/sphere/v2/'}
  ]}
 ];
 const ALL=[],FIRST=[];LISTS.forEach((l,li)=>{FIRST.push(ALL.length);l.items.forEach(x=>ALL.push(Object.assign({r:li},x)))});
@@ -94,7 +70,7 @@ let W=null;W=MovieWall({void:V,start:0,aimTop:'#tp',items:ALL.map(x=>({a:x.s?9/1
  onOut(i){if(playing===i)stop(true)}
 });
 document.querySelector('.ticks').classList.add('many');
-$('reels').innerHTML=LISTS.map((l,i)=>`<button type="button" data-r="${i}">${l.n}</button>`).join('');
+$('reels').classList.toggle('one',LISTS.length<2);$('reels').innerHTML=LISTS.map((l,i)=>`<button type="button" data-r="${i}">${l.n}</button>`).join('');
 $('reels').onclick=e=>{const b=e.target.closest('button');if(b){if(playing>=0)stop();W.to(FIRST[+b.dataset.r])}};
 function title(t,p,song){const top=$('top');top.classList.add('swap');setTimeout(()=>{$('tt').textContent=t;$('tp').textContent=p;top.classList.toggle('song',!!song);top.classList.remove('swap')},260)}
 function label(){const c=W?W.cur():0;$('pt').textContent=playing===c?'Step back':'Watch';$('pi').innerHTML=playing===c?'<path d="M15 5l-7 7 7 7"/>':'<path d="M7 4.5v15l12-7.5z"/>';$('pi').style.fill=playing===c?'none':'';$('pi').style.stroke=playing===c?'currentColor':'';$('pi').style.strokeWidth=2.4}
