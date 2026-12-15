@@ -414,7 +414,7 @@ function fill(i){const r=R[i],tabs=[['rel','Release']].concat(r.s?[['story','Sto
   cred:`<div class="rows"><div><span>Written by</span><b>Marco Palos</b></div><div><span>Performed by</span><b>Marco Palos</b></div></div>`,
   watch:r.v?`<p>${esc(r.vt)}.</p><div class="cta"><a href="https://youtu.be/${r.v}">Watch on YouTube ↗</a></div>`:''
  }[tab];
- const on=playingK===r.k&&D()&&D().on();
+ const on=nowK()===r.k;
  $('head').innerHTML=`<div class="fade"><div class="k">${r.y} · ${r.ch}</div><h1 class="d${r.t.length>26?' long':''}" id="dt">${esc(r.t)}</h1>
   <div class="acts"><button class="si" data-in><i></i>Step inside</button>${AUD.has(r.k)?`<button class="pl${on?' on':''}" data-play aria-pressed="${on}"><span class="eq"><b></b><b></b><b></b></span><em>${on?'Stop':'Play'}</em></button>`:''}</div></div>`;
  $('head').querySelector('[data-in]').onclick=()=>inside(i);const pb=$('head').querySelector('[data-play]');if(pb)pb.onclick=()=>togglePlay(i);
@@ -422,8 +422,11 @@ function fill(i){const r=R[i],tabs=[['rel','Release']].concat(r.s?[['story','Sto
  $('body').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;fill(i)});moreCue()}
 // play right here, on the tape deck
 let playingK=null,soloA=null;
+function nowK(){const d=D();if(d){if(!d.on())return null;const m=(d.src?d.src():'').match(/audio\/([^/?#]+)\.m4a/);return m?decodeURIComponent(m[1]):playingK}return soloA&&!soloA.paused?playingK:null}
+/* the button always tells the truth about the deck, wherever the record was started */
+setInterval(()=>{if(openI==null)return;const b=$('head').querySelector('[data-play]');if(!b)return;const on=nowK()===R[openI].k;if(b.classList.contains('on')!==on){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.querySelector('em').textContent=on?'Stop':'Play'}},400);
 function togglePlay(i){const r=R[i],d=D();
- if(d){if(playingK===r.k&&d.on()){d.stop();playingK=null}else{d.play({title:r.sh||r.t,src:'music/audio/'+r.k+'.m4a',onend:()=>{playingK=null;if(openI!=null)fill(openI)}});playingK=r.k}}
+ if(d){if(nowK()===r.k){d.stop();playingK=null}else{d.play({title:r.sh||r.t,src:'music/audio/'+r.k+'.m4a',onend:()=>{playingK=null;if(openI!=null)fill(openI)}});playingK=r.k}}
  else{if(!soloA)soloA=new Audio();if(playingK===r.k&&!soloA.paused){soloA.pause();playingK=null}else{soloA.src='../music/audio/'+r.k+'.m4a';soloA.play().catch(()=>{});playingK=r.k}}
  fill(i)}
 // there is more below: say so, and take you there
@@ -468,13 +471,13 @@ function inside(i){const r=R[i];inI=i;
  // step through the cover into the writing room
  ins.classList.add('world');const old=ins.querySelector('.roomf');old&&old.remove();
  const fr=document.createElement('iframe');fr.className='roomf';fr.title='Inside the song';fr.allow='autoplay';
- fr.src='../lab/brand/song/?song='+encodeURIComponent(r.k)+'&acc='+encodeURIComponent(LC[r.k]||'#3ec9c9')+'&w='+encodeURIComponent(W2[r.k]||'#fff')+'&t='+encodeURIComponent(r.sh||r.t)+'&n='+encodeURIComponent(WORLD[r.k]||'')+'&s='+encodeURIComponent(r.s||'');
+ fr.src='../lab/brand/song/?song='+encodeURIComponent(r.k)+'&acc='+encodeURIComponent(LC[r.k]||'#3ec9c9')+'&w='+encodeURIComponent(W2[r.k]||'#fff')+'&t='+encodeURIComponent(r.sh||r.t)+'&n='+encodeURIComponent(WORLD[r.k]||'')+'&s='+encodeURIComponent(r.s||'')+(AUD.has(r.k)?'':'&a=0');
  ins.appendChild(fr);setTimeout(()=>{if(inI===i)fr.classList.add('on')},reduce?0:850);
  const ln=ins.querySelector('.iln'),glow=ins.querySelector('.glow');cancelAnimationFrame(breathe);
  const loop=()=>{if(inI==null)return;const d=D(),lv=d?d.level():0;ln.style.transform='scaleY('+(1+lv*2.4).toFixed(2)+')';ln.style.opacity=(.55+lv*1.2).toFixed(2);
   glow.style.opacity=Math.min(1,lv*1.6).toFixed(2);breathe=requestAnimationFrame(loop)};
  if(!reduce)breathe=requestAnimationFrame(loop)}
-function outside(){if(inI==null)return;inI=null;$('iwash').classList.remove('on');$('ins').style.removeProperty('--bo');if(window.SDW)SDW.close();{const f=ins.querySelector('.roomf');if(f){f.classList.remove('on');setTimeout(()=>f.remove(),700)}}cancelAnimationFrame(breathe);ins.querySelector('.glow').style.opacity=0;{const d=D();if(d)d.stop();if(lone)lone.pause()}ins.classList.remove('in');
+function outside(){if(inI==null)return;inI=null;$('iwash').classList.remove('on');$('ins').style.removeProperty('--bo');if(window.SDW)SDW.close();{const f=ins.querySelector('.roomf');if(f){f.classList.remove('on');setTimeout(()=>f.remove(),700)}}cancelAnimationFrame(breathe);ins.querySelector('.glow').style.opacity=0;ins.classList.remove('in');
  const end=()=>{ins.hidden=true;const b=det.querySelector('[data-in]');b&&b.focus({preventScroll:true})};
  det.scrollTop=0;if(reduce){ins.classList.remove('world');end();return}const a=artRect(),b=ibig.getBoundingClientRect(),bo=getComputedStyle(ibig).opacity;
  ibig.animate([{transform:'none',opacity:bo},{transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`,opacity:1}],{duration:820,easing:'cubic-bezier(.6,0,.25,1)',fill:'forwards'}).onfinish=()=>{ibig.getAnimations().forEach(x=>x.cancel());ins.classList.remove('world');end()};

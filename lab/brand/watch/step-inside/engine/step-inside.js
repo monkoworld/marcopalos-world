@@ -10,6 +10,8 @@
 {
 const C=window.SPHERE||{};
 {const b=new URLSearchParams(location.search).get('back');if(b&&/^(\.\.\/)+[\w\/#-]*$/.test(b))C.back=b}
+const INSHELL=new URLSearchParams(location.search).get('shell')==='1'&&window.top!==window;
+if(INSHELL)document.addEventListener('click',e=>{const a=e.target.closest('.top a');if(!a)return;e.preventDefault();try{window.top.__filmClose()}catch(_){}},true);
 document.title=(C.title||'Film')+' · Step inside';
 document.body.insertAdjacentHTML('afterbegin',`<canvas id="world"></canvas><canvas id="near"></canvas><canvas id="spill"></canvas><div id="tint"></div><canvas id="land"></canvas><canvas id="city"></canvas><div id="flood"></div><canvas id="fx"></canvas>
 <div class="screen" id="screen"><video id="v" playsinline preload="auto" src="${C.video}" poster="${C.poster||''}"></video></div>
@@ -340,7 +342,7 @@ function play(){if(v.currentTime<1&&!pre&&!Q.get('t')){ // house lights down, th
 $('go').onclick=play;
 v.onclick=()=>v.paused?play():v.pause();
 v.onpause=()=>document.body.classList.remove('playing');
-v.onended=()=>document.body.classList.remove('playing');
+v.onended=()=>{document.body.classList.remove('playing');if(INSHELL)setTimeout(()=>{try{if(v.ended)window.top.__filmClose()}catch(_){}},2500)};
 $('sound').onclick=()=>{v.muted=!v.muted;if(!v.muted)hookAudio()};
 v.onvolumechange=()=>$('sound').textContent=v.muted?'Sound on':'Sound off';
 $('bar').onclick=e=>{const r=$('bar').getBoundingClientRect();if(v.duration)v.currentTime=(e.clientX-r.left)/r.width*v.duration};

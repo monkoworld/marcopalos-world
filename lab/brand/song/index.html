@@ -19,7 +19,12 @@ body{background:var(--pg,#f7f8f7);color:var(--ink);font:400 16px/1.5 Jost,'Centu
 .light{position:fixed;inset:0;pointer-events:none;background:radial-gradient(50% 34% at 50% 26%,rgba(255,255,255,.5),rgba(255,255,255,0) 70%),radial-gradient(90% 60% at 50% 110%,color-mix(in srgb,var(--acc) 14%,transparent),rgba(255,255,255,0) 70%);opacity:0;transition:opacity 1.6s ease}
 body.on .light{opacity:1}
 .col{position:relative;max-width:680px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(var(--deck) + 60px)}
-.bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:8px 0}
+.bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:8px 20px;margin:0 -20px;transition:background .4s ease}
+.bar:before{content:"";position:absolute;top:0;bottom:-26px;left:calc(50% - 50vw);width:100vw;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s ease;
+ background:color-mix(in srgb,var(--room,#f7f8f7) 90%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+ -webkit-mask-image:linear-gradient(#000 55%,transparent),linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(#000 55%,transparent),linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-composite:intersect}
+.bar.stuck:before{opacity:1}
+body.noaud .needle,body.noaud .prog,body.noaud .tm{display:none}
 :root{--S:min(100vw,60svh);--lift:calc(var(--S) * -.16)}
 @media(min-width:900px){.inside.world,:root{--S:min(100vw,72svh)}}
 .bd,.bdr{position:fixed;left:calc(50% - var(--S)/2);width:var(--S);height:var(--S);object-fit:cover;pointer-events:none;-webkit-mask-composite:source-in;mask-composite:intersect}
@@ -122,7 +127,7 @@ html.night .breath{mix-blend-mode:screen}
 <body>
 <img class="bd" id="bd" alt="" aria-hidden="true"><img class="bdr" id="bdr" alt="" aria-hidden="true"><div class="walls" id="walls"></div><div class="drift" id="drift"><i></i><i></i><i></i></div><div class="breath" id="breath"></div><div class="light"></div>
 <div class="col">
- <div class="bar"><button class="back" id="back">&larr; Back to the records</button><span class="tm" id="tm"></span></div>
+ <div class="bar"><button class="back" id="back">&larr; Back to the record</button><span class="tm" id="tm"></span></div>
  <div class="rec"><div class="spin" style="position:absolute;inset:0"><div class="vin"></div><div class="lab" id="lab"></div></div><div class="vsh"></div></div>
  <div class="headwrap"><div class="veil" id="veil"></div><h1 class="title" id="title"></h1></div>
  <div class="by" id="by"></div>
@@ -161,6 +166,8 @@ const P=()=>{try{return window.top!==window&&window.top.deck||null}catch(e){retu
 const lone=new Audio();lone.preload='none';window.__lone=lone;
 const src=ROOT+'music/audio/'+K+'.m4a';
 let started=false;
+try{const d=P();if(d&&d.on()&&d.src&&decodeURIComponent(d.src()).indexOf('/audio/'+K+'.m4a')>-1)started=true}catch(e){}
+if(Q.get('a')==='0')document.body.classList.add('noaud');
 const rec={
  play(){const d=P();started=true;if(d){d.play({src:'music/audio/'+K+'.m4a',title:T,onend:ended});return}lone.src=src;lone.currentTime=0;lone.play().catch(()=>{});lone.onended=ended},
  on(){const d=P();return d?d.on():started&&!lone.ended},
@@ -238,7 +245,8 @@ function floorY(){const S=Math.min(innerWidth,innerHeight*(innerWidth>=900?.72:.
 function fitWords(){const w=$('words');w.style.marginTop='';const top=w.getBoundingClientRect().top+scrollY,f=floorY()+10;if(top<f)w.style.marginTop=(8+f-top)+'px'}
 function layout(){fitTitle();fitWords();if(els.length)place(Math.max(cur,0))}
 addEventListener('resize',layout);document.fonts&&document.fonts.ready.then(layout);setTimeout(layout,60);
-$('back').onclick=()=>{rec.stop();try{window.parent.postMessage({room:'leave'},'*')}catch(e){}};
+{const bar=document.querySelector('.bar'),col=document.querySelector('.col');const st=()=>bar.classList.toggle('stuck',col.getBoundingClientRect().top<-6);document.addEventListener('scroll',st,{capture:true,passive:true});addEventListener('resize',st)}
+$('back').onclick=()=>{try{window.parent.postMessage({room:'leave'},'*')}catch(e){}};
 }
 </script>
 </body>

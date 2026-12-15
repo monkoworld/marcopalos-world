@@ -248,7 +248,7 @@ function swapRoom(from,to,dir){
   });
 }
 
-function go(to,fromUser,fromRoom){if(window.deck&&to!==cur)deck.stop(true);
+function go(to,fromUser,fromRoom){
   if(!ROOMS[to])to='home';
   if(busy){queued=[to,fromUser];return}
   var k=keys[to];
@@ -318,8 +318,26 @@ function songPace(sec){var r=sec?1.3/sec:1;[].forEach.call(document.querySelecto
 window.deck={play:songPlay,stop:function(q){songEnd=null;songPace(0);songStop(q)},
   pause:function(){if(!songOn)return;song.pause();document.body.classList.remove('songing');S.latch()},
   resume:function(){if(!songOn)return;var p=song.play();if(p&&p.catch)p.catch(function(){});document.body.classList.add('songing');S.latch()},
-  paused:function(){return songOn&&song.paused},dur:function(){return song.duration||0},level:songLevel,on:function(){return songOn},time:function(){return song.currentTime||0},pace:songPace};
+  paused:function(){return songOn&&song.paused},src:function(){return songOn?song.src:''},dur:function(){return song.duration||0},level:songLevel,on:function(){return songOn},time:function(){return song.currentTime||0},pace:songPace};
 
+
+/* a film steps inside as a layer over the whole site, so the record waits underneath */
+window.__film=function(url){window.__filmClose();var f=document.createElement('iframe');f.id='filmLayer';f.src=url;f.allow='autoplay; fullscreen; encrypted-media; accelerometer; gyroscope';f.setAttribute('allowfullscreen','');
+  f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483000;background:#000;opacity:0;transition:opacity .6s ease';document.body.appendChild(f);requestAnimationFrame(function(){f.style.opacity=1})};
+window.__filmClose=function(){var f=document.getElementById('filmLayer');if(!f)return;f.id='';try{[].forEach.call(f.contentDocument.querySelectorAll('video,audio'),function(v){v.pause()})}catch(e){}f.style.opacity=0;setTimeout(function(){f.remove()},600)};
+/* the record plays on as you move between rooms. A film with sound takes over; when it's done, the record picks back up */
+(function(){var held=null;
+  function vids(win,out){try{[].forEach.call(win.document.querySelectorAll('video'),function(v){out.push(v)});for(var i=0;i<win.frames.length;i++)vids(win.frames[i],out)}catch(e){}return out}
+  function seen(v){try{if(!v.isConnected)return false;var w=v.ownerDocument.defaultView,n=0;while(w&&w!==window&&n++<8){var fe=w.frameElement;if(!fe||!fe.isConnected||fe.hidden||fe.offsetParent===null&&getComputedStyle(fe).position!=='fixed')return false;w=w.parent}return w===window}catch(e){return false}}
+  function loud(v){return !v.paused&&!v.ended&&!v.muted&&v.volume>0&&v.readyState>1}
+  function yt(){try{var f=frames[cur]&&frames[cur].contentDocument;return !!(f&&f.querySelector('iframe[src*="youtube"]'))}catch(e){return false}}
+  setInterval(function(){if(!window.deck)return;var list=vids(window,[]),film=null;
+    for(var i=0;i<list.length;i++)if(loud(list[i])&&seen(list[i])){film=list[i];break}
+    if(!film&&yt())film='yt';
+    if(film&&deck.on()&&!deck.paused()&&!held){held=film;deck.pause()}
+    else if(held&&!film){var v=held;var done=v==='yt'||v.ended||!seen(v)||!v.isConnected||v.currentTime===0||v.paused&&v.duration&&v.currentTime>v.duration-1.5;
+      if(done){held=null;if(deck.on()&&deck.paused())deck.resume()}}
+  },400)})();
 /* first room: the deck is already sitting there with its key down */
 var start=(location.hash||'#home').slice(1);if(!ROOMS[start])start='home';
 cur=start;var f0=frameFor(start);f0.hidden=false;keys[start].classList.add('lock');
