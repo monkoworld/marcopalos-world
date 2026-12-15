@@ -1,0 +1,253 @@
+{
+ "song": "apwdk",
+ "src": "music/audio/apwdk.m4a",
+ "dur": 320.16,
+ "note": "Timed from the master with word timestamps (faster-whisper medium.en); wording from Marco's 2021 sheet, pending his check of flagged lines.",
+ "credits": {
+  "by": "Music & Lyrics by Marco Palos · 2021",
+  "pub": "BensonDeluxePublishingCo & MarcoPalosMusic (ASCAP) · 2021 ©MarcoPalosMusic"
+ },
+ "chart": {
+  "title": "“A Place We Don’t Know”",
+  "k": "The lyric sheet · 2021",
+  "tap": "Unfold the lyric sheet",
+  "text": "Hello Stranger,\nHow you doin’?\nIs this another dream?\n\nI feel you,\nshining so,\nLike a thousand stars above.\n\n3 in the morning,\nThe birds are calling,\nAnd soon we both must go.\n\nI can feel the sunrise,\nYour lips and your eyes,\nBut your face I still don’t know.\n\nCHORUS 1\n\nAnd we may never know,\nWhere our spirits go.\n\nI close my eyes, I begin to fall,\nMy heart, it pulls me closer to...\n\nTo a place that we don’t know,\nA place, we just don’t know...\n\nVERSE 2\n\nHello Darkness,\nIt’s been a long time,\nI’ve been a thousand miles away.\n\nI cannot blame you,\nMy life’s up in flames now,\nI just stopped to rest my eyes.\n\n3 in the morning,\nI hear her crying,\nAgain she’s in my dreams.\n\nI feel her,\nSlow glow,\nBut her name I still don’t know.\n\nCHORUS 2\n\nAnd we may never know,\nWhere our spirits go.\n\nI close my eyes, I begin to fall,\nMy heart, it pulls me closer to...\n\nTo a place that we don’t know,\nA place, we just don’t know...\n\nINSTRUMENTAL\n\nCHORUS 3\n\nAnd we may never know,\nWhere our spirits go.\n\nSo, if you’re sitting in darkness,\nAnd can’t see the light,\nI’ll sit with you ’till it’s all right...\n\nIn this place that we both know\nThis place that we both know...\n\nOUTRO & VIOLA SOLO\n\nYeah-ah-ah… Yeah-ah-ah…\nYeah-ah-ah… Yeah-ah-ah…\nYeah-ah-ah… Yeah-ah-ah…\n\nHello Stranger,\nHow you doin’?\nIs this another dream?"
+ },
+ "lines": [
+  {
+   "t": 0.8,
+   "w": "Hello stranger,",
+   "s": "v1"
+  },
+  {
+   "t": 3.9,
+   "w": "How you doin’?",
+   "s": "v1"
+  },
+  {
+   "t": 7.4,
+   "w": "Is this another dream?",
+   "s": "v1"
+  },
+  {
+   "t": 12.0,
+   "w": "I feel you,",
+   "s": "v1"
+  },
+  {
+   "t": 14.6,
+   "w": "shining so,",
+   "s": "v1"
+  },
+  {
+   "t": 17.5,
+   "w": "Like a thousand stars above.",
+   "s": "v1"
+  },
+  {
+   "t": 25.1,
+   "w": "Three in the morning,",
+   "s": "v1"
+  },
+  {
+   "t": 28.5,
+   "w": "The birds are calling,",
+   "s": "v1"
+  },
+  {
+   "t": 30.7,
+   "w": "And soon we both must go.",
+   "s": "v1"
+  },
+  {
+   "t": 36.0,
+   "w": "I can feel the sunrise,",
+   "s": "v1"
+  },
+  {
+   "t": 39.8,
+   "w": "Your lips and your eyes,",
+   "s": "v1"
+  },
+  {
+   "t": 42.7,
+   "w": "But your face I still don’t know.",
+   "s": "v1"
+  },
+  {
+   "t": 48.6,
+   "w": "And we may never know,",
+   "s": "c1"
+  },
+  {
+   "t": 53.9,
+   "w": "Where our spirits go.",
+   "s": "c1"
+  },
+  {
+   "t": 60.7,
+   "w": "I close my eyes, I begin to fall,",
+   "s": "c1"
+  },
+  {
+   "t": 64.2,
+   "w": "My heart, it pulls me closer to...",
+   "s": "c1"
+  },
+  {
+   "t": 69.2,
+   "w": "To a place that we don’t know,",
+   "s": "c1"
+  },
+  {
+   "t": 74.2,
+   "w": "A place, we just don’t know...",
+   "s": "c1"
+  },
+  {
+   "t": 83.7,
+   "w": "Hello darkness,",
+   "s": "v2"
+  },
+  {
+   "t": 86.9,
+   "w": "It’s been a long time,",
+   "s": "v2"
+  },
+  {
+   "t": 89.4,
+   "w": "I’ve been a thousand miles away.",
+   "s": "v2"
+  },
+  {
+   "t": 94.6,
+   "w": "I cannot blame you,",
+   "s": "v2"
+  },
+  {
+   "t": 98.2,
+   "w": "My life’s up in flames now,",
+   "s": "v2"
+  },
+  {
+   "t": 101.3,
+   "w": "I just stopped to rest my eyes.",
+   "s": "v2"
+  },
+  {
+   "t": 108.0,
+   "w": "Three in the morning,",
+   "s": "v2"
+  },
+  {
+   "t": 111.6,
+   "w": "I hear her crying,",
+   "s": "v2"
+  },
+  {
+   "t": 113.9,
+   "w": "Again she’s in my dreams.",
+   "s": "v2"
+  },
+  {
+   "t": 118.8,
+   "w": "I feel her,",
+   "s": "v2"
+  },
+  {
+   "t": 122.3,
+   "w": "Slow glow,",
+   "s": "v2"
+  },
+  {
+   "t": 125.8,
+   "w": "But her name I still don’t know.",
+   "s": "v2"
+  },
+  {
+   "t": 131.6,
+   "w": "And we may never know,",
+   "s": "c2"
+  },
+  {
+   "t": 137.3,
+   "w": "Where our spirits go.",
+   "s": "c2"
+  },
+  {
+   "t": 144.0,
+   "w": "I close my eyes, I begin to fall,",
+   "s": "c2"
+  },
+  {
+   "t": 147.3,
+   "w": "My heart, it pulls me closer to...",
+   "s": "c2"
+  },
+  {
+   "t": 152.7,
+   "w": "To a place that we don’t know,",
+   "s": "c2"
+  },
+  {
+   "t": 157.6,
+   "w": "A place, we just don’t know...",
+   "s": "c2"
+  },
+  {
+   "t": 187.7,
+   "w": "And we may never know,",
+   "s": "c3"
+  },
+  {
+   "t": 194.0,
+   "w": "Where our spirits go.",
+   "s": "c3"
+  },
+  {
+   "t": 200.7,
+   "w": "So, if you’re sitting in darkness,",
+   "s": "c3"
+  },
+  {
+   "t": 202.9,
+   "w": "And can’t see the light,",
+   "s": "c3"
+  },
+  {
+   "t": 204.2,
+   "w": "I’ll sit with you ’till it’s all right...",
+   "s": "c3"
+  },
+  {
+   "t": 209.7,
+   "w": "In this place that we both know,",
+   "s": "c3"
+  },
+  {
+   "t": 214.0,
+   "w": "This place that we both know...",
+   "s": "c3"
+  },
+  {
+   "t": 224.0,
+   "w": "Yeah-ah-ah… yeah-ah-ah…",
+   "s": "out"
+  },
+  {
+   "t": 300.5,
+   "w": "Hello stranger,",
+   "s": "end"
+  },
+  {
+   "t": 304.3,
+   "w": "How you doin’?",
+   "s": "end"
+  },
+  {
+   "t": 307.3,
+   "w": "Is this another dream?",
+   "s": "end"
+  }
+ ]
+}
