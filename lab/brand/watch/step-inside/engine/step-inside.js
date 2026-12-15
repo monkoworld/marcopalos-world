@@ -359,15 +359,16 @@ if(C.words){fetch(C.words).then(r=>r.json()).then(j=>{WL=j}).catch(()=>{});
  const b=document.createElement('button');b.id='wordsBtn';b.textContent=wOn?'Words off':'Words on';
  document.querySelector('.top').insertBefore(b,$('sound'));
  b.onclick=()=>{wOn=!wOn;b.textContent=wOn?'Words off':'Words on';try{localStorage.setItem('si-words',wOn?'1':'0')}catch(e){};clearLine(true);wIdx=-2}}
-const WF={sand:['700','Jost',1,.02],mist:['300','Jost',1,.06],wave:['700','Jost',1,.02],wood:['400','"Alfa Slab One"',1,.02],neon:['500','Jost',1,.08],stars:['300','Jost',1,.22],warm:['400','Fraunces',0,0],paren:['400','Fraunces',0,0]};
+const WF={sand:1,mist:1,wave:1,wood:1,neon:1,stars:1,warm:1,paren:1}; // one typeface (Jost); each place shows in color and motion
 const MZ=document.createElement('div');MZ.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden';KT.appendChild(MZ);let WC={};
 const letters=(word)=>[...word].map((c,ci)=>`<i style="--i:${ci};--r:${((ci*37)%11-5)}">${c===' '?'&nbsp;':c.replace(/[&<>]/g,'')}</i>`).join('');
 function wWidth(word,sty,fs,extra){const k=sty+'|'+word;let u=WC[k]; // measured in the real lettering, so words never run into each other
  if(u==null){MZ.className='ln '+sty;MZ.innerHTML=`<span class="kw on" style="font-size:100px;position:static">${letters(word)}</span>`;u=WC[k]=MZ.firstChild.getBoundingClientRect().width/100}
  return u*fs+word.length*fs*(extra||0)}
 try{document.fonts.addEventListener('loadingdone',()=>{WC={};wKey=''})}catch(e){}
-function wZones(){const g=Math.max(12,Math.min(w,h)*.025);
- if(w>h*1.05){const top=h*.1,bot=h*.9;return{wide:true,z:[{x:g,y:top,w:scr.x-2*g,h:bot-top},{x:scr.x+scr.w+g,y:top,w:w-(scr.x+scr.w)-2*g,h:bot-top}]}}
+function wZones(loud){const g=Math.max(12,Math.min(w,h)*.025); // words hug the film so the eye never travels far; only the hooks reach out
+ if(w>h*1.05){const room=scr.x-2*g,bw=Math.min(room,loud?Math.max(scr.w*1.25,300):Math.max(scr.w*.85,220)),top=loud?scr.y+scr.h*.12:scr.y+scr.h*.26,hh=loud?scr.h*.76:scr.h*.48;
+  return{wide:true,z:[{x:scr.x-g-bw,y:top,w:bw,h:hh,al:'r'},{x:scr.x+scr.w+g,y:top,w:bw,h:hh,al:'l'}]}}
  return{wide:false,z:[{x:g,y:g*2.2,w:w-2*g,h:scr.y-g*3.2},{x:g,y:scr.y+scr.h+g,w:w-2*g,h:h-(scr.y+scr.h)-g*2}]}}
 function clearLine(now){if(!wLine)return;const el=wLine.el;wLine=null;if(now){el.remove();return}el.classList.add('out');setTimeout(()=>el.remove(),1300)}
 function pack(words,zone,f,cap,extra,sty){ // biggest size where the words fit the zone in rows
@@ -376,17 +377,18 @@ function pack(words,zone,f,cap,extra,sty){ // biggest size where the words fit t
   if(row.length)rows.push({it:row,w:rw});
   const fitW=rows.every(r=>r.w<=zone.w+1);if((fitW&&rows.length*lh<=zone.h)||fs<15)return{fs,lh,rows,gap};fs*=.92}}
 function buildLine(L,i){
- const sty=(L.p?'paren':(cur.type||'sand')),f=WF[sty]||WF.sand,{wide}=wZones();let z=wZones().z;
+ const sty=(L.p?'paren':(cur.type||'sand')),f=WF[sty]||WF.sand;
  const txt=L.w.map(x=>x[0]).join(' '),big=/adventure of a lifetime/i.test(txt),count=L.s&&L.s.startsWith('count'),whoa=/^woah/i.test(txt);
+ const{wide}=wZones(big||count);let z=wZones(big||count).z;
  const el=document.createElement('div');el.className='ln '+sty+(big?' big':'')+(count?' count':'')+(whoa?' whoa':'');
  const items=L.w.map((x,k)=>({x:x[0],s:x[1],e:x[2],k}));
  // which wall: long lines split across both walls, short lines take one side (alternating)
  let groups;if(count){groups=items.map(x=>[x]);const[a,b]=z;z=wide?[{x:a.x,y:a.y,w:a.w,h:a.h/2},b,{x:a.x,y:a.y+a.h/2,w:a.w,h:a.h/2}]:[{x:a.x,y:a.y,w:a.w/2,h:a.h},{x:a.x+a.w/2,y:a.y,w:a.w/2,h:a.h},b]}else if(items.length<=2){wSide^=1;groups=wSide?[[],items]:[items,[]]}else{const hf=Math.ceil(items.length/2);groups=[items.slice(0,hf),items.slice(hf)]}
- const capBase=wide?Math.min(h*.13,140):Math.min(h*.075,74),cap=count?capBase*2.2:big?capBase*1.25:whoa?capBase*1.1:capBase;
+ const cap=wide?(count?Math.min(h*.2,190):big?Math.min(h*.12,120):Math.min(h*.075,70)*(L.p?.92:1)):(count?Math.min(h*.09,80):big?Math.min(h*.06,54):Math.min(h*.044,38)*(L.p?.92:1));
  const extra=whoa?.35:0,spans=[];
  groups.forEach((g,gi)=>{if(!g.length)return;const zone=z[gi];if(zone.w<40||zone.h<30)return;
   const P=pack(g,zone,f,cap,extra,sty);let y=zone.y+(zone.h-P.rows.length*P.lh)/2;
-  P.rows.forEach(r=>{let x=zone.x+(zone.w-r.w)/2;r.it.forEach(({wd,ww})=>{const s=document.createElement('span');s.className='kw';
+  P.rows.forEach(r=>{let x=zone.al==='r'?zone.x+zone.w-r.w:zone.al==='l'?zone.x:zone.x+(zone.w-r.w)/2;r.it.forEach(({wd,ww})=>{const s=document.createElement('span');s.className='kw';
     s.innerHTML=letters(wd.x);
     s.style.cssText=`left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;font-size:${P.fs.toFixed(1)}px;--d:${Math.max(.3,wd.e-wd.s).toFixed(2)}s`;
     s.onpointerdown=()=>{s.classList.add('burst');s.querySelectorAll('i').forEach(q=>{q.style.setProperty('--dx',((Math.random()-.5)*160).toFixed(0)+'px');q.style.setProperty('--dy',(-40-Math.random()*120).toFixed(0)+'px')})};
@@ -397,7 +399,7 @@ function words(t){
  if(++wFrame%6===0)KT.style.setProperty('--c',`rgb(${col.map(q=>Math.round(q*.6+100)).join(',')})`);
  KT.style.setProperty('--b',beat.toFixed(2));
  // which line is up: from just before its first word until the next line (or a while after its last word)
- let i=-1;for(let k=0;k<WL.length;k++){const L=WL[k],last=L.w[L.w.length-1][2],nx=WL[k+1]?WL[k+1].t:1e9;if(t>=L.t-.35&&t<Math.min(nx-.05,last+2.2)){i=k}}
+ let i=-1;for(let k=0;k<WL.length;k++){const L=WL[k],last=L.w[L.w.length-1][2],nx=WL[k+1]?WL[k+1].t:1e9;if(t>=L.t-.35&&t<Math.min(nx-.05,last+.9)){i=k}}
  const sty=i>=0?(WL[i].p?'paren':(cur.type||'sand')):'';
  const key=[i,sty,Math.round(scr.x),Math.round(scr.y),Math.round(scr.w),Math.round(scr.h),w,h].join();
  if(key!==wKey){wKey=key;const keepAnim=wLine&&wLine.i===i;clearLine(keepAnim);if(i>=0){wLine=buildLine(WL[i],i);if(keepAnim)wLine.el.classList.add('now')}}
