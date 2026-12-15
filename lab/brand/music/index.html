@@ -182,15 +182,15 @@ header p{color:var(--mute);font-size:14px;letter-spacing:.06em}
 .inside .iwash{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease;pointer-events:none}
 .inside.world .iwash.on{opacity:1}
 .inside.world{background:#f7f8f7;color:var(--ink,#141617)}
-.inside.world{--S:min(100vw,60svh)}
+.inside.world{--S:min(100vw,60svh);--lift:calc(var(--S) * -.16)}
 @media(min-width:900px){.inside.world,:root{--S:min(100vw,72svh)}}
-.inside.world .big{inset:auto;left:calc(50% - var(--S)/2);top:0;width:var(--S);height:var(--S);object-fit:cover;opacity:var(--bo,.3);filter:saturate(1.06) blur(2.5px);
+.inside.world .big{inset:auto;left:calc(50% - var(--S)/2);top:var(--lift);width:var(--S);height:var(--S);object-fit:cover;opacity:var(--bo,.3);filter:saturate(1.06) blur(2.5px);
   -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),#000 28%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,rgba(0,0,0,.55),#000 28%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
 /* the floor: the same picture mirrored exactly about its own bottom edge, fading the way a glossy floor does */
-.inside.world .iref{display:block;position:absolute;left:calc(50% - var(--S)/2);top:var(--S);width:var(--S);height:var(--S);object-fit:cover;transform:scaleY(-1);opacity:0;filter:blur(3.5px) saturate(1.04);
+.inside.world .iref{display:block;position:absolute;left:calc(50% - var(--S)/2);top:calc(var(--S) + var(--lift));width:var(--S);height:var(--S);object-fit:cover;transform:scaleY(-1);opacity:0;filter:blur(3.5px) saturate(1.04);
   -webkit-mask-image:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,.18) 22%,transparent 48%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,.18) 22%,transparent 48%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect;transition:opacity 1.2s .5s ease}
 .inside.world.in .iref{opacity:var(--bo,.32)}
-.inside.world:after{content:"";position:absolute;left:0;right:0;top:var(--S);height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);opacity:.8;pointer-events:none}
+.inside.world:after{content:"";position:absolute;left:0;right:0;top:calc(var(--S) + var(--lift));height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);opacity:.8;pointer-events:none}
 .inside .glow{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(70% 55% at 50% 42%,rgba(255,246,230,.28),rgba(255,246,230,0) 70%)}
 .inside .iv{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,0) 34%,rgba(0,0,0,.05) 50%,rgba(0,0,0,.78));opacity:0;transition:opacity .8s .45s}
 .inside .it{position:absolute;left:0;right:0;bottom:0;padding:0 max(6vw,20px) calc(140px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:flex-start;gap:12px;opacity:0;transform:translateY(14px);transition:opacity .7s .6s,transform .7s .6s}

@@ -20,11 +20,11 @@ body{background:var(--pg,#f7f8f7);color:var(--ink);font:400 16px/1.5 Jost,'Centu
 body.on .light{opacity:1}
 .col{position:relative;max-width:680px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top,0px)) 20px calc(var(--deck) + 60px)}
 .bar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:8px 0}
-:root{--S:min(100vw,60svh)}
+:root{--S:min(100vw,60svh);--lift:calc(var(--S) * -.16)}
 @media(min-width:900px){.inside.world,:root{--S:min(100vw,72svh)}}
 .bd,.bdr{position:fixed;left:calc(50% - var(--S)/2);width:var(--S);height:var(--S);object-fit:cover;pointer-events:none;-webkit-mask-composite:source-in;mask-composite:intersect}
-.bd{top:0;opacity:.3;filter:blur(2.5px);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),#000 28%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,rgba(0,0,0,.55),#000 28%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.bdr{top:var(--S);transform:scaleY(-1);opacity:.3;filter:blur(3.5px);-webkit-mask-image:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,.18) 22%,transparent 48%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,.18) 22%,transparent 48%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.bd{top:var(--lift);opacity:.3;filter:blur(2.5px);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),#000 28%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,rgba(0,0,0,.55),#000 28%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.bdr{top:calc(var(--S) + var(--lift));transform:scaleY(-1);opacity:.3;filter:blur(3.5px);-webkit-mask-image:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,.18) 22%,transparent 48%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,.18) 22%,transparent 48%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .inroom .bd,.inroom .bdr{display:none}
 .inroom{--pg:transparent}
 .back{height:38px;padding:0 16px;border:0;border-radius:19px;background:rgba(255,255,255,.92);box-shadow:0 0 0 1px rgba(20,22,23,.14);font:500 11px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
@@ -90,6 +90,12 @@ html.night .ln{color:rgba(243,239,232,.26)}html.night .ln.past{color:rgba(243,23
 html.night .needle button,html.night .back{background:#f3efe8;color:#1f2324}html.night .card{color:#1f2324;--mute:#5f6869}
 html.night .bd,html.night .bdr{opacity:.42}
 html.night .breath{mix-blend-mode:screen}
+
+.inroom{--deck:150px}
+.title{position:relative;white-space:nowrap}
+.title.wrap{white-space:normal}
+.veil{position:absolute;left:50%;top:-10px;width:min(760px,96vw);height:calc(100% + 20px);transform:translateX(-50%);pointer-events:none;z-index:-1;background:radial-gradient(50% 50% at 50% 50%,var(--room,#f7f8f7),transparent 100%);opacity:.72;filter:blur(8px)}
+.headwrap{position:relative;isolation:isolate}
 </style>
 </head>
 <body>
@@ -97,7 +103,7 @@ html.night .breath{mix-blend-mode:screen}
 <div class="col">
  <div class="bar"><button class="back" id="back">&larr; Back to the records</button><span class="tm" id="tm"></span></div>
  <div class="rec"><div class="spin" style="position:absolute;inset:0"><div class="vin"></div><div class="lab" id="lab"></div></div><div class="vsh"></div></div>
- <h1 class="title" id="title"></h1>
+ <div class="headwrap"><div class="veil" id="veil"></div><h1 class="title" id="title"></h1></div>
  <div class="by" id="by"></div>
  <div class="needle"><button id="pb"><svg viewBox="0 0 24 24" id="pi"><path d="M7 4.5v15l12-7.5z"/></svg><span id="pt">Drop the needle</span></button></div>
  <div class="prog"><i id="pg"></i></div>
@@ -142,7 +148,7 @@ const rec={
  time(){const d=P();return d?d.time():lone.currentTime},dur(){const d=P();return d?d.dur():lone.duration||0},
  stop(){const d=P();if(d)d.stop(true);else lone.pause()}
 };
-function ended(){started=false;document.body.classList.remove('playing');$('pt').textContent='Play it again';$('pi').innerHTML='<path d="M7 4.5v15l12-7.5z"/>'}
+function ended(){started=false;cur=-1;els.forEach(e=>e.classList.remove('on','past'));place(0);document.body.classList.remove('playing');$('pt').textContent='Play it again';$('pi').innerHTML='<path d="M7 4.5v15l12-7.5z"/>'}
 $('pb').onclick=()=>{if(!started||!rec.on()){rec.play();document.body.classList.add('on')}else rec.toggle()};
 /* the words */
 let lines=[],els=[],cur=-1;
@@ -155,9 +161,9 @@ if(LYR[K])fetch(LYR[K]).then(r=>r.json()).then(d=>{lines=d.lines||[];let prev=''
   $('notes').insertAdjacentHTML('beforeend',`<div class="card chart fold" data-fold data-tap="${d.chart.tap||'Unfold the chart'}"><div class="k">${d.chart.k||'The chart'}</div><div class="body"><pre>${d.chart.title?esc(d.chart.title)+'\n'+esc(d.credits&&d.credits.by||'')+'\n\n':''}${body}</pre>${d.credits&&d.credits.pub?'<div class="pub">'+esc(d.credits.pub)+'</div>':''}</div><div class="tap"><i></i><span>${d.chart.tap||'Unfold the chart'}</span></div></div>`);$('down').hidden=false}
  lines.forEach((l,i)=>{if(prev&&l.s!==prev)h+='<div class="ln gap"></div>';prev=l.s;h+=`<div class="ln" data-i="${i}">${l.w}</div>`});
  if(!lines.length){$('words').innerHTML='<div class="wait">'+(d.wait||'The words are folded up below.')+'</div>';$('words').style.height='120px';return}
- track.innerHTML=h;els=[...track.querySelectorAll('.ln[data-i]')];place(0)}).catch(()=>noWords());
+ track.innerHTML=h;els=[...track.querySelectorAll('.ln[data-i]')];place(0);layout()}).catch(()=>noWords());
 else noWords();
-function noWords(){$('words').innerHTML='<div class="wait">The words for this one are on their way.<br>For now, just listen.</div>';$('words').style.height='120px'}
+function noWords(){$('words').innerHTML='<div class="wait">The words for this one are on their way.<br>For now, just listen.</div>';$('words').style.height='120px';setTimeout(layout,0)}
 function place(i){const el=els[i];if(!el)return;const h=$('words').clientHeight;track.style.transform=`translateY(${h*.32-el.offsetTop-el.offsetHeight/2}px)`}
 const fmt=s=>{s=Math.max(0,s|0);return (s/60|0)+':'+String(s%60).padStart(2,'0')};
 let wasOn=false,lastKey='';
@@ -184,7 +190,7 @@ fetch('songs.json').then(r=>r.json()).then(M=>{const m=M[K];if(!m)return;
  /* each song's world, hand picked from its cover */
  const w=m.w;if(!w)return;
  const bg=`radial-gradient(70% 60% at 0% 32%,${w.glow},transparent 70%),radial-gradient(70% 60% at 100% 66%,${w.glow2},transparent 70%),radial-gradient(130% 55% at 50% 112%,${w.floor},transparent 72%),radial-gradient(150% 120% at 50% 40%,transparent 48%,${w.edge}),${w.room}`;
- if(w.ink==='light')document.documentElement.classList.add('night');
+ document.documentElement.style.setProperty('--room',w.room);if(w.ink==='light')document.documentElement.classList.add('night');
  if(window.parent!==window){try{parent.postMessage({room:'tint',bg},'*')}catch(e){}}
  else{const w=$('walls');w.style.background=bg;w.classList.add('on')}
  /* one breath per bar; when the tempo runs fast, one breath every two bars, so it stays calm */
@@ -195,6 +201,14 @@ const br=$('breath');let idle0=performance.now();
  if(on){const ph=(rec.time()%PERIOD)/PERIOD;v=.25+.75*(.5-.5*Math.cos(ph*2*Math.PI))}
  else{const ph=((performance.now()-idle0)/1000%9)/9;v=.12+.2*(.5-.5*Math.cos(ph*2*Math.PI))}
  br.style.opacity=v.toFixed(3);requestAnimationFrame(breathe)})();
+
+/* ---------- layout: title on one line, words on the glossy floor ---------- */
+function fitTitle(){const t=$('title');t.classList.remove('wrap');t.style.fontSize='';let fs=parseFloat(getComputedStyle(t).fontSize);const max=t.parentNode.clientWidth;
+ while(t.scrollWidth>max&&fs>18){fs-=1;t.style.fontSize=fs+'px'}if(t.scrollWidth>max){t.style.fontSize='';t.classList.add('wrap')}}
+function floorY(){const S=Math.min(innerWidth,innerHeight*(innerWidth>=900?.72:.6));return S*(1-.16)}
+function fitWords(){const w=$('words');w.style.marginTop='';const top=w.getBoundingClientRect().top+scrollY,f=floorY()+10;if(top<f)w.style.marginTop=(8+f-top)+'px'}
+function layout(){fitTitle();fitWords();if(els.length)place(Math.max(cur,0))}
+addEventListener('resize',layout);document.fonts&&document.fonts.ready.then(layout);setTimeout(layout,60);
 $('back').onclick=()=>{rec.stop();try{window.parent.postMessage({room:'leave'},'*')}catch(e){}};
 }
 </script>
