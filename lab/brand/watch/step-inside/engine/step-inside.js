@@ -3,7 +3,7 @@
    Film keys: ground ('hills' or 'desert'); city {base,lights,sky, u,at,y,zoom}: a real city photo on the walls (base = dark city, lights = its lights only, sky = alpha mask above the skyline); rooms {name:{effect values}}; shots [[startSeconds,'room'],...] so the world follows the edit cut by cut.
    Room keys: tint [r,g,b] + tintA, curtain shafts ember pendant monitor wave glint rings pulse.
    Effect keys: fire stars streak orb flood bloom dark spirit land melt snow dust fly moon sun dawn hush night wind sweep label.
-   Plates: film key plates {name:{base,lights,sky,u,at,y,zoom}} for several real photos (seasons); room key plate:'name' crossfades the walls. fog (banks drifting low on the walls), slow (floating things hang in the air, for slow-down moments).
+   Plates: film key plates {name:{base,lights,sky,u,at,y,zoom}} for several real photos (seasons); room key plate:'name' crossfades the walls (film key xfade sets the crossfade in seconds, default 1.1). fog (banks drifting low on the walls), slow (floating things hang in the air, for slow-down moments).
    City keys (need film key city): city (how much of the wall is the city), dusk (sunset sky behind the towers), lit (how many of its lights are on). Also panes (window light thrown on the wall), bokeh (soft city lights drifting on the walls).
    Film key vertical:true for a 9:16 film. Film key words:'words.json' puts the lyrics on the walls word by word; room key type picks the lettering (sand mist wave wood neon stars warm). Words on/off button; ?words=0.
    Cue values: number, or [from,to] ramped over the cue window, or [from,to,rampStart,rampEnd,curve] (curve: power or "s" for smooth). */
@@ -83,7 +83,7 @@ function paintPlate(o,alpha){const W=cityCv.width,H=cityCv.height,iw=o.base.natu
 function drawCity(){if(!CY){cityCv.style.opacity=0;return}
  const nowT=performance.now();
  if(cur.plate&&PL[cur.plate]&&cur.plate!==plNow){plFrom=xf<.5?plFrom:plNow;plNow=cur.plate;xf=0;xfT=nowT}
- if(xf<1)xf=Math.min(1,(nowT-xfT)/1100); // about a second between seasons, in real time even on a slow phone
+ if(xf<1)xf=Math.min(1,(nowT-xfT)/(C.xfade?C.xfade*1000:1100)); // about a second between seasons (film key xfade: seconds, for slower section changes), in real time even on a slow phone
  const A=PL[plNow];if(!ok(A.base)){cityCv.style.opacity=0;return}
  cityCv.style.opacity=(cur.city*(1-.45*cur.hush)).toFixed(3);
  cityCv.style.transform=`scale(1.06) translate(${(-mx*14).toFixed(1)}px,${(-my*10).toFixed(1)}px)`;

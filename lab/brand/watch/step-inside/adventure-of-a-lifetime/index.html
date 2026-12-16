@@ -13,7 +13,7 @@
 <script>
 /* Adventure of a Lifetime (Marco Palos, written with Mary Carr). Final music video v13, Dec 15 2026: a lifetime of adventures together, cut to the song.
    The film is vertical (9:16): it stands tall in the middle, the world fills the walls.
-   One room per place, following the edit cut by cut (112 shots, plates are real stills from the trips):
+   One room per section of the song (plates are real stills from the trips):
    desert (Zabriskie), ocean (Catalina harbor), jungle (Costa Rica), falls (Burney Falls), forest (Thomas Dambo's trolls), night (the stars photo).
    The lyrics live on the walls word by word (words.json, timed from the master), lettered for each place:
    one typeface (Jost); each place shows in color and motion: sand drifting in the desert, mist rising at the falls, riding the swell at sea, dropping into place with the trolls, neon at night, starlight on "stars aligned", warm on the porch. Verses sit small and close to the film; only the hooks go big.
@@ -32,31 +32,39 @@ window.SPHERE={
   night: {base:'night.jpg', u:.5,at:.5,y:.5, zoom:1.15}
  },
  base:{city:1,stars:0},
+ xfade:2.6,  // rooms change only at section breaks, with a slow crossfade
+ /* Calmer rooms (Dec 15 2026, Marco's note: the wall was chasing every cut). One room per section of the song,
+    the moments inside a section ride on light, color and motion only. The chorus always comes home to the desert. */
  rooms:{
-  desert:   {plate:'desert',type:'sand',dust:.18,tint:[240,190,140],tintA:.1},
-  ocean:    {plate:'ocean',type:'wave',glint:.35,tint:[120,190,230],tintA:.08},
-  jungle:   {plate:'jungle',type:'mist',fog:.25,fire:.35,tint:[110,170,100],tintA:.1},
-  falls:    {plate:'falls',type:'mist',fog:.55,tint:[190,225,235],tintA:.1},
-  forest:   {plate:'forest',type:'wood',dust:.1,tint:[160,185,110],tintA:.08},
-  cave:     {plate:'jungle',type:'mist',hush:.55,dark:.35},                 // inside the tunnel, before the light
-  stars:    {plate:'night',type:'stars',stars:1,night:.3},                  // "and now our stars aligned"
-  night:    {plate:'night',type:'neon',stars:.5,bokeh:.5,tint:[90,90,170],tintA:.1},
-  party:    {plate:'night',type:'neon',flash:.8,bulbs:.8},                  // the club, the coaster, the stadium: inside the room, on the beat
-  porch:    {plate:'desert',type:'warm',pendant:.8,hush:.2,tint:[255,170,100],tintA:.2},   // rocking chair with a front porch view
-  hush:     {plate:'forest',type:'warm',hush:.45,tint:[255,190,120],tintA:.12},           // I wanna grow old with you
-  promenade:{plate:'night',type:'warm',bulbs:1,fire:.6,bokeh:.7,tint:[255,180,110],tintA:.15} // the kiss on the Pixar Promenade
+  costa:    {plate:'jungle',type:'mist',fog:.4,fire:.3,tint:[110,170,100],tintA:.1},            // intro: Costa Rica, the jungle falls and the jet ski
+  road:     {plate:'desert',type:'sand',dust:.12,tint:[225,205,175],tintA:.06},                 // verse 1: the desert by day
+  trolls:   {plate:'forest',type:'wood',dust:.1,tint:[160,185,110],tintA:.08},                  // pre 1: the tunnel, the troll stairs, the stars
+  chorus:   {plate:'desert',type:'sand',dust:.18,tint:[245,175,120],tintA:.14},                 // every chorus: the badlands at golden hour
+  sea:      {plate:'ocean',type:'wave',glint:.35,tint:[120,190,230],tintA:.08},                 // verse 2: the memories, airport lines for an ocean view
+  falls:    {plate:'falls',type:'mist',fog:.5,tint:[190,225,235],tintA:.1},                     // pre 2: I feel alive again, then the porch light comes on
+  sky:      {plate:'night',type:'stars',stars:.7,night:.3,tint:[90,90,170],tintA:.1},           // bridge: the whoas under the stars
+  promenade:{plate:'night',type:'warm',bulbs:1,fire:.6,bokeh:.7,tint:[255,180,110],tintA:.15}   // outro: the kiss on the Pixar Promenade, where it lands
  },
- shots:[[0.0,'desert'],[3.13,'ocean'],[6.03,'jungle'],[11.77,'falls'],[20.4,'ocean'],[23.13,'desert'],[29.07,'ocean'],[31.93,'falls'],[34.8,'desert'],[37.7,'forest'],[40.57,'falls'],[43.43,'desert'],[46.77,'cave'],[49.93,'ocean'],[52.8,'forest'],[53.8,'stars'],[54.53,'forest'],[57.83,'desert'],[65.77,'ocean'],[66.5,'desert'],[67.93,'forest'],[68.67,'jungle'],[69.37,'desert'],[70.8,'jungle'],[72.23,'desert'],[79.43,'falls'],[80.67,'night'],[81.83,'ocean'],[84.48,'night'],[88.98,'falls'],[92.27,'desert'],[96.0,'ocean'],[98.8,'forest'],[103.83,'falls'],[109.73,'forest'],[116.5,'ocean'],[119.13,'jungle'],[121.4,'porch'],[124.7,'hush'],[126.7,'desert'],[134.13,'party'],[135.6,'desert'],[139.9,'ocean'],[141.33,'desert'],[142.8,'falls'],[144.23,'desert'],[146.4,'ocean'],[147.1,'desert'],[153.0,'party'],[154.0,'desert'],[156.8,'ocean'],[160.7,'desert'],[162.23,'forest'],[162.93,'ocean'],[163.67,'forest'],[164.4,'night'],[166.53,'ocean'],[167.27,'night'],[167.97,'desert'],[170.87,'falls'],[171.6,'jungle'],[173.03,'party'],[173.73,'jungle'],[174.47,'ocean'],[175.17,'falls'],[175.9,'night'],[177.33,'forest'],[178.07,'ocean'],[179.5,'night'],[180.2,'ocean'],[181.63,'desert'],[184.17,'party'],[184.5,'forest'],[184.87,'falls'],[185.23,'promenade']],
+ shots:[[0,'costa'],[23.13,'road'],[46.76,'trolls'],[57.84,'chorus'],[81.84,'sea'],[104.46,'falls'],[126.72,'chorus'],[149.34,'sky'],[161.14,'chorus'],[184.16,'promenade']],
  cues:[
-  {at:[57.84,80.67],set:{pulse:.45}},      // chorus 1
+  {at:[20.4,23.13],set:{glint:.3}},                          // the jet ski: spray glints on the jungle walls
+  {at:[46.76,50.6],set:{dark:[.5,0,49.4,50.5]}},             // the tunnel: the room dims, then opens on the other side
+  {at:[49.93,50.35],set:{bloom:.22}},
+  {at:[53.8,55.94],set:{stars:[0,.9,53.8,54.8],night:.35,type:'stars'}}, // and now our stars aligned
+  {at:[57.84,80.67],set:{pulse:.45}},                         // chorus 1
   {at:[80.668,80.9],set:{bloom:.32}},{at:[81.022,81.25],set:{bloom:.32}},{at:[81.387,81.62],set:{bloom:.38}}, // 4 · 3 · 2
-  {at:[103.86,109.7],set:{fog:.8}},        // I feel alive again: the falls mist swells
-  {at:[126.7,149.63],set:{pulse:.45}},     // chorus 2
-  {at:[158.7,160.7],set:{slow:.9}},        // the hair flip: everything floating hangs
-  {at:[160.7,184.16],set:{pulse:.6}},      // final chorus: the recap, the room changes on every beat
-  {at:[184.162,184.4],set:{bloom:.32}},{at:[184.516,184.75],set:{bloom:.32}},{at:[184.87,185.1],set:{bloom:.35}},{at:[185.236,185.6],set:{bloom:.4}} // the last count
+  {at:[95.94,98.82],set:{bokeh:.45}},                         // as we dance all night
+  {at:[104.46,109.72],set:{fog:.8}},                          // I feel alive again: the falls mist swells
+  {at:[121.82,124.68],set:{pendant:.8,fire:.45,tintA:.16}},   // rocking chair with a front porch view: the porch light comes on
+  {at:[124.68,126.72],set:{hush:.5,pendant:.6,fire:.4}},      // I wanna grow old with you: the room hushes
+  {at:[126.72,149.34],set:{pulse:.45}},                       // chorus 2
+  {at:[134.13,135.6],set:{flash:.5}},                         // the club shot: a color wash on the beat, inside the desert room
+  {at:[151,154.94],set:{stars:[.7,1]}},                       // the whoas: the stars brighten
+  {at:[158.7,160.7],set:{slow:.9}},                           // the hair flip: everything floating hangs
+  {at:[161.14,184.16],set:{pulse:.45,night:[0,.35],tintA:[.14,.22]}}, // final chorus: same room, the light slides toward dusk
+  {at:[184.162,184.4],set:{bloom:.25}},{at:[184.516,184.75],set:{bloom:.25}},{at:[184.87,185.1],set:{bloom:.28}} // the last count, then it holds
  ],
- end:{plate:'night',type:'warm',bulbs:1,fire:.5,bokeh:.6},
+ end:{plate:'night',type:'warm',bulbs:1,fire:.6,bokeh:.7,tint:[255,180,110],tintA:.15}, // stays in the promenade room after the last frame
  buzz:[80.67,184.16]
 };
 </script>
