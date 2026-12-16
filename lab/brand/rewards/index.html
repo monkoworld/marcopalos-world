@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Last note and first badge</title>
+<meta name="claude:search" content="Phone mockup of a music listening moment: the last bars of a song play on a turning vinyl record in a warm song-coloured room, the record slows to a stop at the last note, a public listen counter ticks up and an embroidered patch badge presses in. A follow-up screen deals out the other collectible badges and shows a locked door. Like an achievement unlock in a game, set in a record room.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600&family=Archivo+Narrow:wght@500;700&family=Yellowtail&family=Courier+Prime:wght@700&family=Old+Standard+TT:wght@700&display=swap">
+<style>
+body{margin:0}
+@font-face{font-family:Jost;font-weight:300;font-display:swap;src:url(../../../fonts/jost-300.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(../../../fonts/jost-400.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:500;font-display:swap;src:url(../../../fonts/jost-500.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#efe7e1,#17110e);--ink:light-dark(#2a2220,#efe4dc);--mute:light-dark(#7a6a63,#a8968c);--hand:Caveat,'Bradley Hand','Segoe Print',cursive}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Jost,'Century Gothic',Futura,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,360px);gap:clamp(24px,4vw,56px);justify-content:center;align-items:start;padding:24px max(5vw,16px,env(safe-area-inset-right,0px)) 48px max(5vw,16px,env(safe-area-inset-left,0px))}
+@media(max-width:780px){.wrap{grid-template-columns:minmax(0,420px)}}
+/* keys: same family as keys.css on the site */
+.kc{display:inline-flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 20px;margin-bottom:4px;border:0;border-radius:4px;font:500 12px/1 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#2b3133;background:linear-gradient(180deg,#fbfcfb,#eef1ef);box-shadow:inset 0 1px 0 #fff,0 4px 0 #b7bfbc,0 5px 5px -1px rgba(0,0,0,.3);transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.kc:active,.kc[aria-pressed=true]{transform:translateY(3px);box-shadow:inset 0 1px 0 #fff,0 1px 0 #b7bfbc,0 1px 2px rgba(0,0,0,.3)}
+.kc[aria-pressed=true]{background:linear-gradient(180deg,#fffaf2,#f6efe4)}
+.kc:focus-visible{outline:2px solid #0c7f87;outline-offset:3px}
+.kc.sm{height:34px;padding:0 13px;font-size:10.5px;letter-spacing:.16em;gap:8px}
+.kc.sm::before,.kc.go::before{content:"";width:5px;height:5px;border-radius:50%;background:#c8cecb;box-shadow:inset 0 1px 1px rgba(0,0,0,.25)}
+.kc.sm[aria-pressed=true]::before,.kc.go::before{background:#ffb46a;box-shadow:0 0 7px 2px rgba(255,180,106,.8)}
+.kc.go{color:#f6efe4;background:linear-gradient(180deg,#2f3638,#1d2223);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 0 #0b0e0f,0 6px 8px -2px rgba(0,0,0,.45)}
+.kc.go:active{box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 0 #0b0e0f}
+.kc.glass{color:inherit;background:rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.3),0 3px 0 rgba(0,0,0,.08),0 8px 16px -8px rgba(0,0,0,.35)}
+.kc.glass::before{display:none}
+
+/* mockup strip */
+.mk{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.mk p{width:100%;font-size:13px;color:var(--mute)}
+
+/* the phone */
+.ph{--room:#dcab95;--glow:#b4502f;--glow2:#e9c2ad;--floor:#5c281a;--thread:#f0c06a;--pink:#2a1c17;
+  position:relative;width:100%;height:min(820px,calc(100svh - 120px));min-height:640px;border-radius:34px;overflow:hidden;color:var(--pink);
+  background:linear-gradient(180deg,var(--glow2) 0%,var(--room) 46%,color-mix(in srgb,var(--room) 70%,var(--floor)) 100%);
+  box-shadow:0 0 0 9px #111,0 0 0 10px #333,0 40px 70px -30px rgba(40,20,10,.6);transition:background 1.2s ease}
+@media(max-width:480px){.ph{border-radius:22px;box-shadow:0 0 0 1px rgba(0,0,0,.15),0 20px 40px -24px rgba(40,20,10,.5)}}
+.ph.night{--room:#22283f;--glow:#6f7fb8;--glow2:#39405f;--floor:#0b0e1c;--thread:#f3e2b0;--pink:#efe8da}
+.lt{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 36% at 50% 30%,color-mix(in srgb,var(--glow) 40%,transparent),transparent 72%)}
+.br{position:absolute;inset:0;pointer-events:none;opacity:.35;background:radial-gradient(46% 30% at 50% 32%,rgba(255,226,180,.7),transparent 72%);animation:br 9s ease-in-out infinite alternate}
+@keyframes br{to{opacity:.8;transform:scale(1.06)}}
+.ph.ex .br{animation:ex 3.4s ease-out both}
+@keyframes ex{0%{opacity:.4;transform:scale(1)}40%{opacity:1;transform:scale(1.18)}100%{opacity:.5;transform:scale(1.02)}}
+.ph.night .br{background:radial-gradient(40% 26% at 70% 14%,rgba(243,226,176,.35),transparent 72%)}
+
+.v{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:22px 22px 26px;transition:opacity .8s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.v2{opacity:0;transform:translateY(40px);pointer-events:none;overflow-y:auto;overscroll-behavior:contain;padding-bottom:70px}
+.ph.rv .v1{opacity:0;transform:translateY(-40px) scale(.97);pointer-events:none}
+.ph.rv .v2{opacity:1;transform:none;pointer-events:auto}
+
+.top{width:100%;display:flex;justify-content:space-between;align-items:center;font:500 10.5px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
+.rec{position:relative;width:min(48%,190px);aspect-ratio:1;margin-top:clamp(14px,4svh,40px);border-radius:50%;filter:drop-shadow(0 22px 20px rgba(0,0,0,.3));transition:width 1.4s cubic-bezier(.2,.7,.2,1),margin 1.4s}
+.ph.end .rec,.ph.end h1,.ph.end .by{opacity:0;transform:translateY(-14px) scale(.94);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.vin,.vsh,.lab{position:absolute;border-radius:50%}
+.vin{inset:0;background:url(../vinyl.webp) center/100% 100% no-repeat}
+.vsh{inset:0;background:url(../vinyl-sheen.webp) center/100% 100% no-repeat;mix-blend-mode:screen}
+.lab{inset:33.2%;background:url(../../../music/slow-down.jpg) center/cover;box-shadow:0 0 0 2px rgba(0,0,0,.25)}
+.lab:after{content:"";position:absolute;left:46.5%;top:46.5%;width:7%;height:7%;border-radius:50%;background:#f7f8f7}
+h1{margin-top:16px;font-weight:300;font-size:clamp(26px,7vw,34px);letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;line-height:1.1;text-align:center;transition:font-size 1.2s,margin 1.2s}
+
+.by{margin-top:6px;font:500 10px/1 Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase;opacity:.6}
+.hd{font-family:var(--hand);font-size:30px;line-height:1.2;text-align:center}
+.hl{font:300 19px/1.3 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;text-align:center}
+.ant{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(52% 32% at 50% 27%,rgba(255,236,204,.9),transparent 72%);transition:opacity .9s linear}
+.ph.night .ant{background:radial-gradient(52% 32% at 50% 27%,rgba(243,226,176,.4),transparent 72%)}
+.pr .lk{position:absolute;top:50%;left:99%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff6e6;box-shadow:0 0 0 1.5px var(--pink),0 0 10px 3px rgba(255,236,204,.9);opacity:0;transition:opacity 1.4s}
+.ph.end .ant{opacity:0!important;transition:opacity 2.4s ease}
+.ph.near .pr .lk{opacity:1;animation:pulse 2.4s ease-in-out infinite}
+.ph.end .pr .lk{animation:none}
+@keyframes pulse{50%{box-shadow:0 0 0 1.5px var(--pink),0 0 18px 7px rgba(255,236,204,.95)}}
+.sing{margin-top:clamp(16px,4svh,34px);opacity:.45;transition:opacity .8s}
+.ph.end .sing{display:none}
+.pr{position:relative;width:86%;height:2px;margin-top:22px;background:color-mix(in srgb,var(--pink) 14%,transparent);border-radius:2px}
+.pr i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--pink);opacity:.8;border-radius:2px}
+.tm{display:flex;justify-content:space-between;width:86%;margin-top:8px;font:500 10.5px/1 Jost,sans-serif;letter-spacing:.16em;font-variant-numeric:tabular-nums;opacity:.6}
+.ph.end .pr,.ph.end .tm{opacity:0;transition:opacity .8s}
+.tease{display:flex;flex-direction:column;align-items:center;margin-top:10px;opacity:0;transform:translateY(14px);transition:opacity 1.8s cubic-bezier(.2,.7,.2,1),transform 2s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.ph.near .tease{opacity:1;transform:none}.ph.end .tease{opacity:0;transition-duration:.6s}
+.orb{position:relative;width:92px;height:92px;animation:float 6s ease-in-out infinite}
+.orb::before{content:"";position:absolute;inset:-48px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,214,.95),rgba(255,226,186,.45) 38%,transparent 70%);animation:aura 5s ease-in-out infinite alternate}
+.ph.night .orb::before{background:radial-gradient(circle,rgba(243,226,176,.45),rgba(243,226,176,.12) 45%,transparent 70%)}
+.orb .tb{position:absolute;inset:0}.orb .tb svg{width:100%;height:100%;display:block}
+.orb .haze{filter:grayscale(1) blur(2.5px);opacity:.75}
+.orb .clear{opacity:0}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes aura{from{opacity:.55;transform:scale(.92)}to{opacity:1;transform:scale(1.08)}}
+.tease .hd{margin-top:14px;font-size:24px;line-height:1.1;text-align:center}
+.tease small{display:block;margin-top:6px;font:500 10.5px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.6;font-variant-numeric:tabular-nums;text-align:center}
+.hold{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;text-align:center;background:radial-gradient(75% 60% at 50% 42%,color-mix(in srgb,#fff3e2 55%,transparent),color-mix(in srgb,var(--glow2) 60%,transparent) 55%,color-mix(in srgb,var(--room) 70%,transparent));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity 1.1s cubic-bezier(.2,.7,.2,1)}
+.ph.hold-on .hold{opacity:1;pointer-events:auto}
+.hold .orb{width:120px;height:120px;transform:translateY(16px);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.ph.hold-on .hold .orb{transform:none}
+.hold .sub2{margin-top:10px;font-size:16px;opacity:.85}
+.hold p{margin-top:14px;font:500 11px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;opacity:.7;font-variant-numeric:tabular-nums}
+.hold .ks2{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:26px}
+.top button{all:unset;cursor:pointer;padding:6px 0}
+.go1{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:12px}
+.go1 small{font-size:13px;opacity:.65}
+.ph.playing .go1,.ph.end .go1{display:none}
+
+/* the moment: the record steps aside, the badge takes its place, a note slides up */
+:root{--acc:#2a9d9b}
+.bd,.bdr{position:absolute;left:-6%;width:112%;aspect-ratio:1;object-fit:cover;pointer-events:none;opacity:.3;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.55),#000 30%,transparent 92%);mask-image:linear-gradient(180deg,rgba(0,0,0,.55),#000 30%,transparent 92%)}
+.bd{top:-8%;filter:blur(2.5px)}
+.ph.night .bd{opacity:.42}
+.mo{position:absolute;left:0;right:0;top:44px;bottom:0;display:flex;flex-direction:column;align-items:center;padding:0 18px 18px;pointer-events:none}
+.ph.end .mo{pointer-events:auto}
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:6px}
+.hero .aura{position:absolute;left:50%;top:70px;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,204,.85),rgba(255,226,186,.3) 55%,transparent);opacity:0;pointer-events:none}
+.ph.night .hero .aura{background:radial-gradient(closest-side,rgba(243,226,176,.35),transparent)}
+.ph.c1 .hero .aura{opacity:1;animation:aura 6s ease-in-out 1.2s infinite alternate;transition:opacity 1.6s}
+.bslot{position:relative;width:150px;height:150px}
+.badge{position:absolute;inset:0;opacity:0;filter:drop-shadow(0 18px 16px rgba(0,0,0,.28))}
+.ph.c1 .badge{animation:press 1.4s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes press{0%{opacity:0;filter:blur(6px) drop-shadow(0 18px 16px rgba(0,0,0,.28));transform:translateY(14px) scale(.96)}100%{opacity:1;filter:blur(0) drop-shadow(0 18px 16px rgba(0,0,0,.28));transform:none}}
+.htitle{margin-top:12px;font-weight:300;font-size:26px;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;line-height:1.15;text-align:center;opacity:0;transform:translateY(6px);transition:opacity 1.2s .5s,transform 1.4s .5s cubic-bezier(.2,.7,.2,1)}
+.hby{margin-top:8px;font:500 10.5px/1 Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase;opacity:0;transition:opacity 1.2s .8s}
+.ph.c1 .htitle{opacity:1;transform:none}.ph.c1 .hby{opacity:.62}
+.rule{width:min(300px,76%);height:1px;margin-top:16px;background:color-mix(in srgb,var(--pink) 18%,transparent);opacity:0;transition:opacity 1s .9s}
+.ph.c1 .rule{opacity:1}
+.paper{position:relative;display:grid;width:100%;margin-top:auto;padding:24px 22px 20px;color:#1f2324;background:linear-gradient(178deg,#fffdf8,#fbf6ec);border-radius:2px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 30px 48px -30px rgba(60,40,10,.5);transform:translateY(110%) rotate(-.6deg);opacity:0;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity .9s}
+.ph.c2 .paper{transform:rotate(-.6deg);opacity:1}
+.paper::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none;border-radius:2px}
+.st{grid-area:1/1;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .7s cubic-bezier(.2,.7,.2,1),visibility 0s .7s}
+.mo[data-step=earn] .st-earn,.mo[data-step=email] .st-email,.mo[data-step=where] .st-where,.mo[data-step=saved] .st-saved{opacity:1;visibility:visible;transition:opacity .9s .2s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.k{font:500 10.5px/1.4 Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:color-mix(in srgb,var(--acc) 75%,#6a5a40)}
+.tw{margin-top:12px;font-family:'Courier Prime','Courier New',monospace;font-size:14px;line-height:1.6}
+.cl{margin-top:14px;font:500 10px/1.4 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#5f6869;font-variant-numeric:tabular-nums}
+.cl b{font-weight:500}
+.acts{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:22px;opacity:0;transition:opacity 1s}
+.ph.c3 .acts,.st-email .acts,.st-saved .acts{opacity:1}
+.ink{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 26px;border:0;border-radius:24px;background:#1f2324;color:#fff;font:500 12px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 22px -12px rgba(0,0,0,.6)}
+.ink::before{content:"";width:6px;height:6px;border-radius:50%;background:#ffb46a;box-shadow:0 0 8px 2px rgba(255,180,106,.8)}
+.ink:focus-visible,.tap:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.taps{display:flex;gap:22px;justify-content:center;flex-wrap:wrap}
+.tap{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:6px 2px;font:500 10px/1 Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#5f6869}
+.tap i{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent)}
+.tap.pulse i{animation:tapp 2.2s ease-in-out infinite}
+@keyframes tapp{50%{transform:scale(1.5)}}
+.st form{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:18px}
+.st input{width:100%;height:40px;padding:0 2px;border:0;border-bottom:1px solid rgba(31,35,36,.35);background:transparent;font:16px 'Courier Prime','Courier New',monospace;color:#1f2324;border-radius:0}
+.st input:focus{outline:none;border-bottom-color:var(--acc)}
+.st input::placeholder{color:rgba(31,35,36,.4)}
+.homes{margin-top:10px}
+.home{all:unset;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;width:100%;padding:13px 0;border-top:1px solid rgba(31,35,36,.1)}
+.home:last-child{border-bottom:1px solid rgba(31,35,36,.1)}
+.home i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent);transform:translateY(-1px)}
+.home b{font:500 11px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.home span{flex-basis:100%;margin-top:6px;padding-left:19px;font-family:'Courier Prime','Courier New',monospace;font-size:13px;color:#5f6869}
+.home:hover b,.home:focus-visible b{color:var(--acc)}
+.sig{margin-top:10px;font-family:var(--hand);font-size:26px;color:#8a4b3d}
+
+/* arriving from a friend's link */
+.v3{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;padding:0 18px 18px;opacity:0;pointer-events:none;transition:opacity 1.2s cubic-bezier(.2,.7,.2,1);background:linear-gradient(180deg,var(--glow2) 0%,var(--room) 46%,color-mix(in srgb,var(--room) 70%,var(--floor)) 100%)}
+.ph.arr .v3{opacity:1;pointer-events:auto}
+.v3 .bd{opacity:.3}
+.v3 .hero{margin-top:54px}
+.v3 .bslot{width:170px;height:170px}
+.ph.arr .v3 .badge{animation:press 1.5s .5s cubic-bezier(.2,.7,.2,1) forwards}
+.ph.arr .v3 .aura{opacity:1;animation:aura 6s ease-in-out 1.2s infinite alternate;transition:opacity 1.6s}
+.ph.arr .v3 .htitle{opacity:1;transform:none;transition-delay:1s}.ph.arr .v3 .hby{opacity:.62;transition-delay:1.3s}.ph.arr .v3 .rule{opacity:1;transition-delay:1.4s}
+.ph.arr .v3 .paper{transform:rotate(.5deg);opacity:1;transition-delay:1.6s}
+.v3 .st{opacity:1;visibility:visible}
+.memo{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px;border-radius:4px;background:rgba(31,35,36,.05);box-shadow:inset 0 0 0 1px rgba(31,35,36,.08)}
+.memo button{all:unset;cursor:pointer;flex:none;width:36px;height:36px;border-radius:50%;background:#1f2324;display:grid;place-items:center}
+.memo button svg{width:12px;height:12px;fill:#fff;margin-left:2px}
+.memo .wv{flex:1;display:flex;align-items:center;gap:2px;height:24px}
+.memo .wv i{flex:1;background:color-mix(in srgb,var(--acc) 70%,#6a5a40);border-radius:1px;opacity:.55}
+.memo small{font:500 10px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#5f6869;font-variant-numeric:tabular-nums}
+
+/* the reveal */
+.v2 .hd{margin-top:8px}
+.v2 .sub{margin-top:4px;font-size:14px;opacity:.7;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px;width:100%;margin-top:18px}
+.pt{position:relative;text-align:center}
+.pt svg,.pt b,.pt span{opacity:0}
+.ph.rv .pt svg{animation:haze 1.1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.4s + var(--i)*.24s)}
+.ph.rv .pt b,.ph.rv .pt span{animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.7s + var(--i)*.24s)}
+@keyframes haze{from{opacity:0;filter:blur(5px);transform:translateY(8px) scale(.97)}to{opacity:var(--o,1);filter:blur(0);transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:var(--t,1);transform:none}}
+.pt.got::before{content:"";position:absolute;left:50%;top:0;width:96px;height:96px;margin-left:-48px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,180,.75),transparent 70%);opacity:0;animation:glow 9s ease-in-out infinite alternate;animation-delay:1.4s;pointer-events:none}
+@keyframes glow{0%{opacity:0;transform:scale(.9)}50%{opacity:.9;transform:scale(1.08)}100%{opacity:.5;transform:scale(1)}}
+.pt svg{position:relative}
+@keyframes deal{to{opacity:1;transform:translateY(0) rotate(var(--r,0deg)) scale(1)}}
+.pt svg{width:76%;height:auto;display:block;margin:0 auto}
+.pt.lk svg{--o:.4}.pt.lk svg{filter:grayscale(1)}.ph.rv .pt.lk svg{animation-name:hazelk}
+@keyframes hazelk{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:.4;transform:none}}
+.pt b{display:block;margin-top:6px;font:500 9.5px/1.25 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.pt span{display:block;margin-top:3px;font-size:12.5px;line-height:1.3;--t:.72}
+.pt.got b::after{content:" ✓";color:var(--glow)}
+.stk{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:22px;font-size:14px;opacity:0;transition:opacity 1.4s ease 2.6s}
+.ph.rv .stk{opacity:.85}
+.stk svg{width:30px;height:30px;flex:none}
+.door{display:flex;gap:14px;align-items:center;width:100%;margin-top:18px;padding:14px;border-radius:6px;background:color-mix(in srgb,#fff 26%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,#fff 40%,transparent);opacity:0;transition:opacity 1.4s ease 3.1s}
+.ph.night .door{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.ph.rv .door{opacity:1}
+.door svg{width:46px;height:68px;flex:none}
+.door b{display:block;font:500 11px/1.2 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase}
+.door p{font-size:13.5px;line-height:1.4;opacity:.78;margin-top:4px}
+.save{margin-top:18px;text-align:center;font-size:13.5px;opacity:0;transition:opacity 1.4s ease 3.6s}
+.ph.rv .save{opacity:.85}
+.save form{display:flex;gap:8px;margin-top:10px;justify-content:center}
+.save input{height:40px;width:190px;padding:0 12px;border:0;border-radius:4px;font:16px Jost,sans-serif;background:rgba(255,255,255,.75);color:#2a2220}
+.hint{position:absolute;left:0;right:0;bottom:0;padding:34px 0 14px;background:linear-gradient(transparent,color-mix(in srgb,var(--room) 70%,var(--floor)) 70%);display:flex;flex-direction:column;align-items:center;gap:2px;font:500 9.5px/1 Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity 1s}
+.ph.rv.h .hint{opacity:.75}
+.hint svg{width:18px;height:18px;animation:nod 2.4s ease-in-out infinite}
+@keyframes nod{50%{transform:translateY(4px)}}
+.toast{position:absolute;left:50%;bottom:20px;translate:-50% 0;padding:8px 14px;border-radius:4px;background:rgba(20,14,12,.82);color:#fff;font-size:13px;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1}
+
+/* notes for Marco */
+.nt h2{font-weight:400;font-size:26px;line-height:1.15}
+.nt ol{margin-top:14px;padding-left:20px;display:grid;gap:10px;font-size:15px;line-height:1.5}
+.nt li span{color:var(--mute)}
+.nt .q{margin-top:18px;padding:14px 16px;border-radius:6px;background:light-dark(#fff8f1,#241a15);font-size:15px}
+@media(prefers-reduced-motion:reduce){.orb,.orb::before,.br,.hint svg{animation:none}.ph.c2 .badge{animation:none;opacity:1}.ph.rv .pt svg,.ph.rv .pt b,.ph.rv .pt span{animation:none;opacity:1}.pt.got::before{animation:none}}
+</style>
+
+<div class="wrap">
+ <section>
+  <div class="mk" role="group" aria-label="Mockup scenario">
+   <button class="kc sm" data-s="ever" aria-pressed="true">First ever</button>
+   <button class="kc sm" data-s="today" aria-pressed="false">First today</button>
+   <button class="kc sm" data-s="night" aria-pressed="false">Night Owl</button>
+   <button class="kc sm" id="friend">Open a friend's link</button>
+   <p>Mockup controls. Counts other than 0 to 1 are sample numbers.</p>
+  </div>
+
+  <div class="ph" id="ph">
+   <img class="bd" src="../../../music/slow-down.jpg" alt=""><div class="lt"></div><div class="br"></div><div class="ant" id="ant"></div>
+   <div class="v v1">
+    <div class="top"><button id="leave">← Records</button><span id="clk">Slow Down</span></div>
+    <div class="rec" id="rec"><div class="vin"></div><div class="lab"></div><div class="vsh"></div></div>
+    <h1>Slow Down</h1>
+    <div class="by">Marco Palos</div>
+    <div class="hd sing">sax solo</div>
+    <div class="pr"><i id="bar"></i><i class="lk" aria-hidden="true"></i></div>
+    <div class="tm"><span id="cur">4:32</span><span>4:44</span></div>
+    <div class="tease"><small id="tl">Unlocks at the last note · 0:15</small></div>
+    <div class="go1">
+     <button class="kc go" id="drop">Drop the needle · last bars</button>
+     <button class="kc sm" id="watch">Just watch, no sound</button>
+     <small>Starts 17 seconds before the last note. Try ← Records while it plays.</small>
+    </div>
+    <div class="mo" id="mo" data-step="earn">
+     <div class="hero"><div class="aura"></div><div class="bslot"><div class="badge" id="badge"></div></div><div class="htitle" id="bn">First Listener</div><div class="hby" id="hby">No. 1 · Slow Down</div><div class="rule"></div></div>
+     <div class="paper">
+      <div class="st st-earn">
+       <div class="k" id="msg">You stayed to the last note</div>
+       <p class="tw" id="bp"></p>
+       <div class="cl"><b id="n">0</b> <span id="nl">listens since launch</span></div>
+       <div class="acts"><button class="ink" id="keep">Keep this badge</button><div class="taps"><button class="tap" id="more"><i></i>What else can I earn</button><button class="tap" id="again"><i></i>Play it again</button></div></div>
+      </div>
+      <div class="st st-email">
+       <div class="k">Keep your badges</div>
+       <p class="tw">Leave your email and your collection follows you to any device. The more badges you save, the more of this place opens up to you.</p>
+       <form id="ef"><input id="em2" type="email" placeholder="your@email.com" aria-label="Email" autocomplete="email"><button class="ink">Continue</button></form>
+       <div class="acts"><div class="taps"><button class="tap" id="notnow"><i></i>Not now</button></div><div class="cl" style="margin-top:0">No password. Just a link when you need it.</div></div>
+      </div>
+      <div class="st st-where">
+       <div class="k">Where should they live?</div>
+       <p class="tw">Pick a home for your collection. You can move it anytime.</p>
+       <div class="homes" id="homes"></div>
+      </div>
+      <div class="st st-saved">
+       <div class="k" id="savedto">Filed in your guitar case</div>
+       <p class="tw">Every badge you save opens up a little more of this place. Keep exploring. There's more tucked away in here than it looks.</p>
+       <div class="sig">~Marco</div>
+       <div class="acts"><button class="ink" id="explore">Keep exploring</button><div class="taps"><button class="tap" id="again2"><i></i>Play it again</button></div></div>
+      </div>
+     </div>
+    </div>
+   </div>
+
+   <div class="v v2" id="v2">
+    <div class="top" style="opacity:.6"><span>Your collection</span><span>1 of 6</span></div>
+    <div class="hl" style="margin-top:10px;font-size:20px">Here's what you can collect</div>
+    <div class="sub">Badges come from listening. Take your time.</div>
+    <div class="grid" id="grid"></div>
+    <div class="stk" id="stk"></div>
+    <div class="door">
+     <svg viewBox="0 0 46 68" aria-hidden="true"><rect x="1" y="1" width="44" height="66" rx="2" fill="#f4ece2" stroke="#7d5a45" stroke-width="2"/><rect x="7" y="7" width="32" height="24" fill="none" stroke="#c7ad97" stroke-width="1.5"/><rect x="7" y="36" width="32" height="25" fill="none" stroke="#c7ad97" stroke-width="1.5"/><circle cx="37" cy="36" r="2.4" fill="#b8894d"/><path d="M23 40a3 3 0 1 1 0 .1zM21.8 42.5h2.4l1 6h-4.4z" fill="#5a3f30"/></svg>
+     <div><b>The Back Porch</b><p>Locked for now. Keys open the doors you'll find around here.</p></div>
+    </div>
+    <div class="save" id="savebox">This phone will remember you.<br>Want your badges on every device?
+     <form id="sv"><input id="em" type="email" placeholder="your email" aria-label="Email"><button class="kc sm">Send link</button></form>
+    </div>
+
+   </div>
+<div class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>swipe down to go back</div>
+   <div class="v3" id="v3">
+    <img class="bd" src="../../../music/slow-down.jpg" alt="">
+    <div class="hero"><div class="aura"></div><div class="bslot"><div class="badge" id="gbadge"></div></div><div class="htitle" id="gt">Jessica sent you</div><div class="hby">Welcome to my world</div><div class="rule"></div></div>
+    <div class="paper"><div class="st">
+     <div class="k">Something just for you</div>
+     <p class="tw" id="gp">Jessica thought you'd like it here, so you're on the guest list. Here's something not everyone gets to hear.</p>
+     <div class="memo"><button id="memo" aria-label="Play voice memo"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></button><div class="wv" id="wv"></div><small>0:42</small></div>
+     <div class="acts" style="opacity:1"><button class="ink" id="enter">Start listening</button><div class="taps"><button class="tap" id="who"><i></i>Who's Marco?</button></div></div>
+    </div></div>
+   </div>
+   <div class="toast" id="toast"></div>
+   <div class="hold" role="dialog" aria-label="Almost there"><div class="hl" style="font-size:30px;letter-spacing:.2em">You're close</div><div class="sub2">Something unlocks at the last note.</div><p id="hl">0:07 left</p><div class="ks2"><button class="kc go" id="stay">Stay for it</button><button class="kc sm glass" id="go">Leave anyway</button></div></div>
+  </div>
+ </section>
+
+ <aside class="nt">
+  <h2>The last note, then the first badge</h2>
+  <ol>
+   <li>The listen counts at the <b>last note</b> (4:41.6 in Slow Down), <span>before the 3 seconds of ring-out, so the tail never stops a listen from counting. The ring-out still plays under the moment.</span></li>
+   <li>Near the end, a quiet heads-up: <span>15 seconds out, the last note on the bar starts to glow, "Unlocks at the last note · 0:12" fades in under it, and the room's light slowly builds toward the moment.</span></li>
+   <li>Leaving in the last 30 seconds? <span>One gentle "You're close. Something unlocks at the last note. 0:07 left." Stay for it, or leave anyway. Once per song, never a wall.</span></li>
+   <li>The record coasts to a stop, the room takes one slow breath, <span>the public counter ticks, then the badge comes up out of the haze. No flashes, no bounce.</span></li>
+   <li>At the last note the record steps aside and an announcement card rises into its place, <span>glowing in the room's light: the count, the line, and the badge (a record, a hotel key, a coaster... whatever was earned).</span></li>
+   <li>"Open a friend's link" shows what a friend sees: <span>"Jessica sent you", their own Guest List ticket badge, and a voice memo not everyone gets. Jessica earns her Plus One once that friend listens to a song all the way through.</span></li>
+   <li>"Keep this badge" saves it: <span>email first (the more you save, the more of the site opens up), then pick where your collection lives: guitar case, road case, record sleeve or jacket. The badge lands on it.</span></li>
+   <li>The first badge opens the reveal: six badges come up one at a time, straight and still, <span>yours lit, the rest waiting. Then badge → patch → key, and the locked Back Porch door.</span></li>
+   <li>Email shows up once, quietly, at the bottom. <span>A returning phone never sees it again after saving.</span></li>
+   <li>One gesture hint on screen at a time. <span>Here: swipe down to go back.</span></li>
+  </ol>
+  <div class="q">Badges: your four picks (45, coaster, key tag, stamp) made with human limits. Names and words are drafts for you to design over. Tap the three scenarios up top to see each first badge.</div>
+ </aside>
+</div>
+
+<audio id="au" src="slow-down-end.mp3" preload="auto"></audio>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <filter id="b-paper" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="4" seed="2"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .18 0 0 0 .6 -.22"/></filter>
+ <filter id="b-fiber" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
+ <filter id="b-spread" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".9"/></filter>
+ <filter id="b-skip" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="13" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 0 0 0 2.15" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+ <filter id="b-skip2" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="17" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.9 0 0 0 1.88" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+ <filter id="b-rub" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" seed="21" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4 0 0 0 2.6" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+ <filter id="b-soft"><feDropShadow dx=".4" dy="2.6" stdDeviation="2.2" flood-opacity=".28"/></filter>
+</defs></svg>
+<script src="badges.js"></script>
+
+<script>{
+const $=id=>document.getElementById(id),ph=$('ph'),au=$('au'),rec=$('rec');
+const OFF=252,LEN=284.4,LAST=29.6,START=12.6,NEAR=15;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+/* a woven patch: stitched rim, words around the ring, a picture in the middle */
+let pid=0;
+function patch(c){const id='p'+(pid++);return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="${id}g" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="${c.a}"/><stop offset="1" stop-color="${c.b}"/></radialGradient><path id="${id}r" d="M60 60m-41 0a41 41 0 1 1 82 0a41 41 0 1 1 -82 0"/></defs>
+<circle cx="60" cy="60" r="57" fill="${c.rim}"/><circle cx="60" cy="60" r="53" fill="none" stroke="${c.th}" stroke-width="1.6" stroke-dasharray="3 2.2"/>
+<circle cx="60" cy="60" r="49" fill="url(#${id}g)"/><circle cx="60" cy="60" r="33" fill="none" stroke="${c.th}" stroke-width="1" stroke-dasharray="2 2" opacity=".7"/>
+<text font-family="Jost,sans-serif" font-weight="500" font-size="8.6" letter-spacing="2.4" fill="${c.th}"><textPath href="#${id}r" startOffset="50%" text-anchor="middle">${c.ring}</textPath></text>
+<g transform="translate(60 60)" fill="none" stroke="${c.th}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${c.ic}</g></svg>`}
+const IC={
+ ever:'<circle r="17" fill="#141414" stroke="none"/><circle r="12" stroke="#2c2c2c" stroke-width="1"/><circle r="6.5" fill="#f0c06a" stroke="none"/><text y="3.6" text-anchor="middle" font-family="Jost,sans-serif" font-size="10" font-weight="500" fill="#3a1a10" stroke="none">1</text>',
+ today:'<path d="M-18 8h36"/><path d="M-11 8a11 11 0 0 1 22 0"/><path d="M0-14v-5M-12-9l-3-3M12-9l3-3M-17 1h-4M17 1h4"/>',
+ night:'<circle cx="-7" cy="-1" r="6.5"/><circle cx="7" cy="-1" r="6.5"/><circle cx="-7" cy="-1" r="2" fill="currentColor"/><circle cx="7" cy="-1" r="2" fill="currentColor"/><path d="M-2 7l2 3 2-3"/><path d="M-13-8l-3-7 7 3M13-8l3-7-7 3"/>',
+ rep:'<path d="M-12 -4a13 13 0 0 1 23-5"/><path d="M12 4a13 13 0 0 1-23 5"/><path d="M11-15v6h-6M-11 15v-6h6"/>',
+ album:'<rect x="-16" y="-10" width="22" height="22" rx="1"/><rect x="-10" y="-14" width="22" height="22" rx="1" fill="rgba(0,0,0,.15)"/><circle cx="10" cy="2" r="9"/>',
+ since:'<rect x="-17" y="-11" width="34" height="23" rx="2"/><path d="M-17-9l17 12 17-12"/>'
+};
+const SC={
+ ever:{c:{a:'#e6b9a2',b:'#a45a3e',rim:'#5c281a',th:'#f0c06a',ring:'FIRST LISTENER · SLOW DOWN ·',ic:IC.ever},n:[0,1],nl:'listen since launch',msg:'You stayed to the last note',bn:'First Listener · No. 1',bp:'Nobody heard Slow Down all the way through before you. Only one of these exists.'},
+ today:{c:{a:'#f3d9a6',b:'#d07a3e',rim:'#6b2b12',th:'#fff4dc',ring:'FIRST OF THE DAY · DEC 16 ·',ic:IC.today},n:[37,38],nl:'listens since launch',msg:'You stayed to the last note',bn:'First of the Day',bp:'First one in today. At midnight it\'s up for grabs again.'},
+ night:{c:{a:'#4a5687',b:'#1a1f36',rim:'#0b0e1c',th:'#f3e2b0',ring:'NIGHT OWL · 1:12 AM ·',ic:IC.night},n:[212,213],nl:'listens since launch',msg:'Hello, my night owl',bn:'Night Owl',bp:'Listening between midnight and 4 am. Welcome to the night owl crew.'}
+};
+const ALL=[
+ {k:'ever',name:'First Listener',how:'First to finish a song. The rarest.',c:{a:'#e6b9a2',b:'#a45a3e',rim:'#5c281a',th:'#f0c06a',ring:'FIRST LISTENER ·',ic:IC.ever}},
+ {k:'today',name:'First of the Day',how:'First one in. Resets at midnight.',c:{a:'#f3d9a6',b:'#d07a3e',rim:'#6b2b12',th:'#fff4dc',ring:'FIRST OF THE DAY ·',ic:IC.today}},
+ {k:'night',name:'Night Owl',how:'Midnight to 4 am.',c:{a:'#4a5687',b:'#1a1f36',rim:'#0b0e1c',th:'#f3e2b0',ring:'NIGHT OWL ·',ic:IC.night}},
+ {k:'rep',name:'On Repeat',how:'Keep coming back to one song.',c:{a:'#b8dcd6',b:'#2f7d6e',rim:'#0b2a2c',th:'#e9fffa',ring:'ON REPEAT ·',ic:IC.rep}},
+ {k:'album',name:'Full Album',how:'Every song, to the last note.',c:{a:'#d9c2e6',b:'#5a3f7a',rim:'#22163a',th:'#f2c6dd',ring:'FULL ALBUM ·',ic:IC.album}},
+ {k:'since',name:'Supporter Since',how:'On my list already? It knows your year.',c:{a:'#e9e1cf',b:'#8f7a52',rim:'#3a2e1a',th:'#fff6e0',ring:'SUPPORTER SINCE ·',ic:IC.since}}
+];
+const STK=`${BADGE.ever()}<span>→</span><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 4h18l2 12-11 10L4 16z" fill="#7d5a45" stroke="#f0c06a" stroke-dasharray="2 1.5"/></svg><span>→</span><svg viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="#b8894d" stroke-width="2.4"><circle cx="9" cy="15" r="5.5"/><path d="M14.5 15H27M23 15v5M19 15v3"/></svg><span>Badges stack into patches. Patches turn into keys.</span>`;
+let sc='ever',t=START,mode=null,ang=0,vel=0,lt=0,timers=[];
+function paint(){const s=SC[sc];ph.classList.toggle('night',sc==='night');$('badge').innerHTML=BADGE[sc]();$('bn').textContent=s.bn.split(' · ')[0];$('hby').textContent={ever:'No. 1 · Slow Down',today:'Dec 16 · Slow Down',night:'1:12 am · Slow Down'}[sc];$('bp').textContent=s.bp;$('msg').textContent=s.msg;$('n').textContent=s.n[0];$('nl').textContent=s.nl}
+function reset(){$('mo').dataset.step='earn';timers.forEach(clearTimeout);timers=[];au.pause();mode=null;t=START;vel=0;ph.className='ph'+(sc==='night'?' night':'');paint();ui()}
+const left=()=>'0:'+String(Math.max(0,Math.ceil(LAST-t))).padStart(2,'0');
+function near(){const r=LAST-t;if(r<=NEAR){ph.classList.add('near');$('tl').textContent='Unlocks at the last note · '+left();}$('ant').style.opacity=Math.max(0,Math.min(1,1-r/NEAR)).toFixed(2);$('hl').textContent=left()+' left'}
+function ui(){$('bar').style.width=((OFF+t)/LEN*100).toFixed(2)+'%';$('cur').textContent=fmt(OFF+t)}
+function later(f,ms){timers.push(setTimeout(f,ms))}
+function start(sound){reset();ph.classList.add('playing');vel=200;mode=sound?'au':'sim';
+ if(sound){au.currentTime=START;au.volume=1;const p=au.play();if(p)p.catch(()=>{mode='sim'})}lt=performance.now();loop()}
+function count(a,b){const el=$('n');let i=0;const st=performance.now();const f=now=>{const p=Math.min(1,(now-st)/700);el.textContent=Math.round(a+(b-a)*p);if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function moment(){const s=SC[sc];ph.classList.add('end','ex');
+ later(()=>ph.classList.add('c1'),250);
+ later(()=>{ph.classList.add('c2');count(s.n[0],s.n[1])},1300);
+ later(()=>ph.classList.add('c3'),2600)}
+function loop(){const now=performance.now(),dt=(now-lt)/1000;lt=now;
+ if(mode){if(mode==='au'&&!au.paused)t=au.currentTime;else t+=dt;
+  if(t<LAST){ui();near()}else if(!ph.classList.contains('end')){t=LAST;ui();ph.classList.remove('hold-on');moment()}
+  if(ph.classList.contains('end'))vel*=Math.pow(.42,dt)}
+ ang=(ang+vel*dt)%360;rec.style.transform=`rotate(${ang.toFixed(1)}deg)`;
+ if(mode||vel>1)requestAnimationFrame(loop)}
+function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+$('drop').onclick=()=>start(true);$('watch').onclick=()=>start(false);
+$('again').onclick=()=>start(mode==='au');
+$('leave').onclick=()=>{const on=mode&&!ph.classList.contains('end');if(on&&LAST-t<=30){ph.classList.add('hold-on')}else toast('Mockup: back to the records')};
+$('stay').onclick=()=>ph.classList.remove('hold-on');
+$('go').onclick=()=>{reset();toast('Mockup: back to the records')};
+const HOMES={guitar:{name:'Guitar case',sub:'stickers, peeled and pressed'},road:{name:'Road case',sub:'tour stickers, city by city'},sleeve:{name:'Record sleeve',sub:'stamped like liner notes'},jacket:{name:'Jacket',sub:'patches, sewn on'}};
+$('homes').innerHTML=Object.entries(HOMES).map(([k,h])=>`<button class="home" data-h="${k}"><i></i><b>${h.name}</b><span>${h.sub}</span></button>`).join('');
+const step=v=>$('mo').dataset.step=v;
+let home=null;
+$('keep').onclick=()=>step('email');
+$('notnow').onclick=()=>step('earn');
+$('ef').addEventListener('submit',e=>{e.preventDefault();const v=$('em2').value.trim();if(!/.+@.+\..+/.test(v)){toast('Mockup: type any email to continue');return}step('where')});
+document.querySelectorAll('.home').forEach(b=>b.onclick=()=>{home=b.dataset.h;const h=HOMES[home];
+ $('savedto').textContent='Filed in your '+h.name.toLowerCase();
+ $('savebox').textContent='Saved to your '+h.name.toLowerCase()+'. Keep exploring.';
+ step('saved')});
+$('again2').onclick=()=>start(mode==='au');
+
+/* a friend's link: who sent you, your guest badge, a gift */
+$('wv').innerHTML=Array.from({length:34},(_,k)=>`<i style="height:${(30+Math.abs(Math.sin(k*1.7))*60+(k%5)*4)|0}%"></i>`).join('');
+$('friend').onclick=()=>{sc='ever';document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed','false'));reset();$('gbadge').innerHTML=BADGE.guest('Jessica');ph.classList.remove('arr');void ph.offsetWidth;ph.classList.add('arr')};
+$('memo').onclick=()=>toast("Mockup: Marco's voice memo plays here");
+$('who').onclick=()=>toast('Mockup: a short hello from Marco');
+$('enter').onclick=()=>{ph.classList.remove('arr');toast('Your guest badge is in your collection')};
+$('explore').onclick=()=>$('more').onclick();
+$('more').onclick=()=>{
+ $('grid').innerHTML=ALL.map((b,i)=>`<div class="pt ${b.k===sc?'got':'lk'}" style="--i:${i}">${BADGE[b.k]()}<b>${b.name}</b><span>${b.how}</span></div>`).join('');
+ $('stk').innerHTML=STK;$('v2').scrollTop=0;ph.classList.add('rv');later(()=>ph.classList.add('h'),4400)};
+function back(){ph.classList.remove('rv','h')}
+let y0=null;const v2=$('v2');
+v2.addEventListener('pointerdown',e=>{y0=v2.scrollTop<=0?e.clientY:null});
+v2.addEventListener('pointerup',e=>{if(y0!=null&&e.clientY-y0>70)back();y0=null});
+v2.addEventListener('touchstart',e=>{y0=v2.scrollTop<=0?e.touches[0].clientY:null},{passive:true});
+v2.addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>70)back();y0=null});
+v2.addEventListener('wheel',e=>{if(v2.scrollTop<=0&&e.deltaY<-40)back()},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')back()});
+$('sv').addEventListener('submit',e=>{e.preventDefault();toast('Mockup: a sign-in link would go to that inbox')});
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sc=b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));reset()});
+paint();ui();
+}</script>
