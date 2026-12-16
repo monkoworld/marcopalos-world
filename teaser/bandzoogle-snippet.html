@@ -284,8 +284,8 @@ const poster=new Image();poster.crossOrigin='anonymous';poster.src='https://monk
 /* touch: ripples where you touch, a trail when you drag */
 const pos=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:1-(e.clientY-r.top)/r.height}};
 const touch=()=>{startTone();if(!touched){touched=true;$('mpT_cc').classList.remove('on')}};
-pane.addEventListener('pointerdown',e=>{const p=pos(e);drop(p.x,p.y,3.2,2.6);surface(p.x,1-p.y);last=p;touch();lastT=performance.now();waterSound('down');pane.setPointerCapture?.(e.pointerId)});
-pane.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons){const p=pos(e);if(!last||Math.hypot(p.x-last.x,p.y-last.y)>.025){const now=performance.now(),dd=last?Math.hypot(p.x-last.x,p.y-last.y):0,spd=Math.min(1,dd/Math.max(.016,(now-lastT)/1000)/2.5);lastT=now;drop(p.x,p.y,2.4,e.buttons?1.3:.7);last=p;if(e.buttons||e.pointerType!=='mouse')waterSound('move',spd)}touch()}});
+pane.addEventListener('pointerdown',e=>{const p=pos(e);drop(p.x,p.y,3.2,2.6);surface(p.x,1-p.y);last=p;touch();pane.setPointerCapture?.(e.pointerId)});
+pane.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons){const p=pos(e);if(!last||Math.hypot(p.x-last.x,p.y-last.y)>.025){drop(p.x,p.y,2.4,e.buttons?1.3:.7);last=p}touch()}});
 ['pointerup','pointercancel','pointerleave'].forEach(t=>pane.addEventListener(t,()=>last=null));
 /* a first few drops on their own so people see the water is alive */
 function ghost(){if(touched)return;[[.5,.62,0],[.32,.4,650],[.7,.36,1150]].forEach(([x,y,d])=>setTimeout(()=>{if(!touched)drop(x,y,3.4,2.4)},d));setTimeout(()=>{if(!touched)$('mpT_cc').classList.add('on')},3200)}
@@ -294,9 +294,9 @@ size(true);addEventListener('resize',()=>size(false));addEventListener('orientat
 requestAnimationFrame(frame);setTimeout(ghost,2600);vid.play?.().catch(()=>{});
 
 /* room tone, made live, starts on first touch */
-let AC=null,master=null,wet=null,WB=null,lastS=0,lastT=0,soundOn=false,userMuted=false;const snd=$('mpT_snd');
+let AC=null,master=null,soundOn=false,userMuted=false;const snd=$('mpT_snd');
 function buildTone(){
- AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0;master.connect(AC.destination);wet=AC.createGain();wet.gain.value=0;wet.connect(AC.destination);WB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);{const d=WB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=0;master.connect(AC.destination);
  const len=AC.sampleRate*4,buf=AC.createBuffer(2,len,AC.sampleRate);
  for(let ch=0;ch<2;ch++){const d=buf.getChannelData(ch);let b=0;for(let i=0;i<len;i++){const w=Math.random()*2-1;b=(b+.02*w)/1.02;d[i]=b*3.2}}
  const n=AC.createBufferSource();n.buffer=buf;n.loop=true;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=380;
@@ -306,20 +306,9 @@ function buildTone(){
  const hum=AC.createOscillator();hum.frequency.value=55;const g3=AC.createGain();g3.gain.value=.012;hum.connect(g3);g3.connect(master);hum.start();n.start();air.start();
 }
 function setSound(on){soundOn=on;snd.setAttribute('aria-pressed',on);snd.setAttribute('aria-label',on?'Room sound on':'Room sound off');
- try{if(on){if(!AC)buildTone();AC.resume();master.gain.cancelScheduledValues(AC.currentTime);master.gain.setTargetAtTime(.16,AC.currentTime,1.2);wet.gain.setTargetAtTime(1,AC.currentTime,.02)}else if(AC){master.gain.setTargetAtTime(0,AC.currentTime,.3);wet.gain.setTargetAtTime(0,AC.currentTime,.1)}}catch(e){}}
+ try{if(on){if(!AC)buildTone();AC.resume();master.gain.cancelScheduledValues(AC.currentTime);master.gain.setTargetAtTime(.16,AC.currentTime,1.2)}else if(AC){master.gain.setTargetAtTime(0,AC.currentTime,.3)}}catch(e){}}
 function startTone(){if(!soundOn&&!userMuted)setSound(true)}
 snd.onclick=()=>{userMuted=soundOn;setSound(!soundOn)};
-/* fingers through water: a soft swish that follows the hand, with little bubbles */
-function plink(t,v){const o=AC.createOscillator();o.type='sine';const f=420+Math.random()*900;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*(1.8+Math.random()*.8),t+.05+Math.random()*.04);
- const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.09);o.connect(g);g.connect(wet);o.start(t);o.stop(t+.12)}
-function swish(t,spd,len){const n=AC.createBufferSource();n.buffer=WB;n.playbackRate.value=.7+Math.random()*.5;
- const bp=AC.createBiquadFilter();bp.type='bandpass';bp.Q.value=.9;bp.frequency.setValueAtTime(600+spd*2200,t);bp.frequency.exponentialRampToValueAtTime(320,t+len);
- const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;
- const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05+spd*.22,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+len);
- n.connect(bp);bp.connect(lp);lp.connect(g);g.connect(wet);n.start(t,Math.random()*1.4,len+.05)}
-function waterSound(kind,spd){if(!AC||!soundOn||!wet)return;const t=AC.currentTime;
- if(kind==='down'){swish(t,.5,.5);const k=3+Math.random()*4|0;for(let i=0;i<k;i++)plink(t+.02+i*.035+Math.random()*.04,.035+Math.random()*.03);return}
- if(t-lastS<.07)return;lastS=t;swish(t,spd,.28+spd*.25);if(Math.random()<.25+spd*.6)plink(t+Math.random()*.08,.02+spd*.04)}
 
 /* loading line */
 let shown=0,target=97;const set=v=>{hz.style.clipPath=`inset(0 ${50-v/2}%)`};
