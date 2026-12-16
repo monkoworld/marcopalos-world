@@ -207,13 +207,13 @@ window.__shellWake=reveal;setTimeout(reveal,4600);
 {
 /* each world: its film, a question to ask Marco for the letter, and the room its door opens onto */
 const WORLDS=[
- {c:'the dreamer',n:8,ask:'What did you dream about becoming, before anyone was listening?',door:['story/','Read the journals']},
- {c:'the wanderer',n:9,ask:'Where were you the last time you felt completely lost, in a good way?',door:['story/','Read the journals']},
+ {c:'the dreamer',n:8,ask:'What did you dream about becoming, before anyone was listening?',door:['story/','Take the walk']},
+ {c:'the wanderer',n:9,ask:'Where were you the last time you felt completely lost, in a good way?',door:['story/','Take the walk']},
  {c:'the adventurer',n:10,ask:'What is the adventure of a lifetime to you?',door:['music/','Hear the songs']},
  {c:'the musician',n:11,ask:'When did you first know music was yours?',door:['music/','Hear the songs']},
  {c:'the maker',n:12,ask:'What happens in the room when a song is being made?',door:['watch/','Watch the sessions']},
  {c:'the road',n:13,ask:'What does the road give you that home cannot?',door:['shows/','See where I am playing']},
- {c:'the seeker',n:14,ask:'What are you still looking for?',door:['story/','Read the journals']}
+ {c:'the seeker',n:14,ask:'What are you still looking for?',door:['story/','Take the walk']}
 ];
 const W=document.getElementById('world');
 function deckH(){try{if(parent!==window){const d=parent.document.getElementById('deck');if(d)return Math.max(0,parent.innerHeight-d.getBoundingClientRect().top)}}catch(e){}return 30}

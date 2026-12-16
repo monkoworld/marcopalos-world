@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3efe8">
+<title>Story · Marco Palos</title>
+<meta name="description" content="Chapter 1, restless calm. A walk through the moments behind Marco Palos's songs.">
+<link rel="icon" href="../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(../../../fonts/jost-400.woff2) format('woff2')}
+@font-face{font-family:Jost;font-weight:500;font-display:swap;src:url(../../../fonts/jost-500.woff2) format('woff2')}
+@font-face{font-family:Jost;font-style:italic;font-weight:400;font-display:swap;src:url(../../../fonts/jost-400.woff2) format('woff2')}
+
+/* the room's colors crossfade between moments, same as the song rooms and the Shows map */
+@property --room{syntax:'<color>';inherits:true;initial-value:#f3efe8}
+@property --glow{syntax:'<color>';inherits:true;initial-value:#ffd9a8}
+@property --glow2{syntax:'<color>';inherits:true;initial-value:#ffffff}
+@property --floor{syntax:'<color>';inherits:true;initial-value:#ffffff}
+@property --edge{syntax:'<color>';inherits:true;initial-value:#8a9596}
+@property --tx{syntax:'<color>';inherits:true;initial-value:#141617}
+:root{--room:#f3efe8;--glow:#ffd9a8;--glow2:#ffffff;--floor:#ffffff;--edge:#8a9596;--tx:#141617;--tq:#2bc4b6;--dock:0px;color-scheme:light;
+  transition:--room 1.6s ease,--glow 1.6s ease,--glow2 1.6s ease,--floor 1.6s ease,--edge 1.6s ease,--tx 1.6s ease}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--room)}
+body{color:var(--tx);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body.inshell{--dock:118px}
+
+/* ---- the room: soft walls, top light, drifting shadows, breathing glow ---- */
+.stage{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.roomlight{position:absolute;inset:0;
+  background:radial-gradient(60% 40% at 50% 18%,color-mix(in srgb,var(--glow2) 70%,transparent),transparent 72%),
+    radial-gradient(120% 70% at 50% 108%,color-mix(in srgb,var(--glow) 34%,transparent),transparent 70%),
+    radial-gradient(140% 120% at 50% 50%,transparent 55%,color-mix(in srgb,var(--edge) 38%,transparent))}
+.drift{position:absolute;inset:0;overflow:hidden;opacity:.18}
+.drift i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(closest-side,var(--edge),transparent);filter:blur(24px)}
+.drift i:nth-child(1){left:-20vmax;top:-10vmax;animation:drA 26s ease-in-out infinite alternate}
+.drift i:nth-child(2){right:-25vmax;bottom:-20vmax;animation:drB 32s ease-in-out infinite alternate}
+@keyframes drA{to{transform:translate(18vw,12vh) scale(1.2)}}@keyframes drB{to{transform:translate(-22vw,-10vh) scale(.85)}}
+
+/* each moment is a layer; the next one fades up over the last */
+.layer{position:absolute;inset:0;opacity:0;visibility:hidden}
+.layer canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.layer .wash{opacity:.5}
+.scr{position:absolute;overflow:hidden;border-radius:6px;box-shadow:0 0 0 1px color-mix(in srgb,var(--glow2) 40%,transparent),0 30px 80px -24px color-mix(in srgb,var(--edge) 80%,transparent)}
+.scr img,.scr video{width:100%;height:100%;object-fit:cover;display:block}
+.breath{position:absolute;inset:0;opacity:.25;mix-blend-mode:screen;background:radial-gradient(46% 38% at 50% 58%,color-mix(in srgb,var(--glow) 55%,transparent),transparent 72%);animation:breathe 4.2s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.6}}
+.sky{position:absolute;inset:0 0 auto;height:66%;background:linear-gradient(var(--room) 0%,color-mix(in srgb,var(--room) 82%,transparent) 42%,color-mix(in srgb,var(--room) 35%,transparent) 70%,transparent)}
+
+/* ---- the words live in the sky ---- */
+main{position:relative;z-index:1}
+.scene{position:relative}
+.beat{min-height:72svh;display:flex;flex-direction:column;padding-top:12svh;padding-bottom:4svh;padding-left:max(10vw,46px,calc(env(safe-area-inset-left,0px) + 42px));padding-right:max(8vw,20px,env(safe-area-inset-right,0px))}
+.say{font-size:clamp(23px,5.9vw,32px);line-height:1.5;margin:0;max-width:18em;font-weight:400;color:var(--tx);text-shadow:0 1px 14px color-mix(in srgb,var(--room) 70%,transparent)}
+.say em{font-style:italic}
+.lyric{font-style:italic;font-weight:400;font-size:clamp(23px,5.9vw,36px);line-height:1.42;margin:0;color:var(--tx);text-shadow:0 1px 14px color-mix(in srgb,var(--room) 70%,transparent)}
+.lyric span{display:block}
+.place{font:500 15px/1.3 Jost,sans-serif;margin:0 0 20px;color:color-mix(in srgb,var(--tx) 72%,transparent)}
+.place b{font-weight:500;color:color-mix(in srgb,var(--glow) 22%,var(--edge))}
+.sign{font:500 34px/1 Caveat,cursive;margin-top:16px;color:var(--tx)}
+.hero{min-height:100svh;padding-top:13svh}
+.hero>*{opacity:0;transform:translateY(10px);transition:opacity 1.6s cubic-bezier(.4,0,.2,1),transform 1.6s cubic-bezier(.4,0,.2,1)}
+.hero.on>*{opacity:1;transform:none}
+.hero.on>:nth-child(2){transition-delay:.35s}.hero.on>:nth-child(3){transition-delay:1.1s}
+.hero h1{font:400 clamp(46px,12vw,84px)/1.04 Jost,system-ui,sans-serif;letter-spacing:-.01em;margin:6px 0 0;color:var(--tx)}
+.hero h1 em{display:block;font-size:.6em;font-style:normal;color:color-mix(in srgb,var(--glow) 30%,var(--edge));margin-top:6px}
+.kick{font:500 14px/1 Jost,sans-serif;letter-spacing:.04em;color:color-mix(in srgb,var(--tx) 75%,transparent)}
+.go{margin-top:30px;display:flex;align-items:center;gap:10px;font:500 15px Jost,sans-serif;color:var(--tx)}
+.go i{width:22px;height:34px;border:1.5px solid color-mix(in srgb,var(--tx) 70%,transparent);border-radius:12px;position:relative}
+.go i::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:var(--tq);animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(9px);opacity:.3}}
+
+/* the trail: turquoise line that fills as you walk, a warm light breathing at its head */
+.trail{position:fixed;z-index:5;top:0;bottom:var(--dock);left:calc(env(safe-area-inset-left,0px) + 20px);width:2px;background:color-mix(in srgb,var(--tx) 14%,transparent);pointer-events:none}
+.trail b{position:absolute;left:0;top:0;width:2px;height:0;background:var(--tq)}
+.trail b::after{content:"";position:absolute;left:-5px;bottom:-6px;width:12px;height:12px;border-radius:50%;background:var(--glow2);box-shadow:0 0 0 4px color-mix(in srgb,var(--glow) 30%,transparent),0 0 18px 6px color-mix(in srgb,var(--glow) 60%,transparent);animation:head 4.2s ease-in-out infinite}
+@keyframes head{50%{opacity:.55}}
+
+.end{justify-content:center;padding-top:0;padding-bottom:calc(var(--dock) + 6svh)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;border:1.5px solid color-mix(in srgb,var(--tx) 55%,transparent);color:var(--tx);text-decoration:none;font:500 15px Jost,sans-serif;background:color-mix(in srgb,var(--floor) 45%,transparent);transition:background .4s}
+.links a:hover{background:color-mix(in srgb,var(--floor) 80%,transparent)}
+.links a:focus-visible{outline:2px solid var(--tq);outline-offset:3px}
+.js .beat:not(.hero)>*{opacity:0;will-change:opacity}
+@media (prefers-reduced-motion:reduce){
+  :root{transition:none}.js .beat:not(.hero)>*{opacity:1}.hero>*{opacity:1;transform:none;transition:none}
+  .go i::after,.trail b::after,.breath,.drift i{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="stage" aria-hidden="true">
+  <div class="roomlight"></div>
+  <div class="drift"><i></i><i></i></div>
+  <div id="layers"></div>
+  <div class="breath" id="breath"></div>
+  <div class="sky"></div>
+</div>
+<div class="trail" aria-hidden="true"><b id="trail"></b></div>
+
+<main>
+<section class="scene" data-m="m/sunrise.jpg" data-a="1.778" data-tone="light">
+  <div class="beat hero" id="hero">
+    <div class="kick">Marco Palos · Story</div>
+    <h1>Chapter 1<em>restless calm</em></h1>
+    <div class="go"><i></i>Take a walk</div>
+  </div>
+  <div class="beat"><p class="place rv">first light · <b>a letter</b></p>
+    <p class="say rv">Many parts of Chapter 1 were written years before 2020.</p></div>
+  <div class="beat"><p class="say rv">But it wasn't until the world was forced to stop and slow down that I pulled away from chasing a finish line that never came.</p></div>
+  <div class="beat"><p class="say rv">I started to rediscover time in a different way... and appreciate life in a different way.</p></div>
+  <div class="beat"><p class="say rv">I spent a lot of time in my head. When I finally quieted the rest of the world, the songs started coming out of me, and I started saying the things I wanted to say.</p></div>
+  <div class="beat"><p class="say rv">Some of it may have stayed at the surface, but it was the beginning of opening up my soul to everything that goes through my mind day to day.</p></div>
+  <div class="beat"><p class="say rv">When I'm not on stage as the high energy bandleader of Phat Cat Swinger, I'm someone who sits in my thoughts and my own silence. This album is the yin to the band's yang.</p></div>
+  <div class="beat"><p class="say rv">Songs I started in 2017 and 2018 finally got their words. With the help of a couple of collaborations, I finished songs I thought would live on my hard drive forever.</p></div>
+  <div class="beat"><p class="say rv">I couldn't write them again if I tried. They came to me at the perfect time, when they were meant to.</p></div>
+  <div class="beat"><p class="say rv">That's the beauty of putting an album out, even years later.</p></div>
+  <div class="beat"><p class="say rv">Here I am, making time to finish what I started, because I feel a strong pull toward Chapter 2... and toward finding people who are like me and want to connect, with me or with the music.</p>
+    <div class="sign rv">~ Marco</div></div>
+</section>
+
+<section class="scene" data-m="m/falls.jpg" data-a="1.778" data-song="slow-down">
+  <div class="beat"><p class="place rv">the falls · <b>where it started</b></p>
+    <p class="say rv">It wasn't just one song. Many songs started coming out of me, at different times.</p></div>
+  <div class="beat"><p class="say rv">But if I had to pinpoint the moment I believed I could actually make an album, it was <em>Slow Down</em>. That's the song that started it.</p></div>
+</section>
+
+<section class="scene" data-m="m/dream.mp4" data-p="m/dream.jpg" data-a="1.778" data-song="apwdk">
+  <div class="beat"><p class="place rv">the dream · <b>A Place We Don't Know</b></p>
+    <p class="say rv">The first one I released was <em>A Place We Don't Know</em>, on the recommendation of my mentors... the people I trusted enough to share my songs with in their earliest stages.</p></div>
+  <div class="beat"><p class="say rv">One of my mentors said it reminded them of Jeff Buckley... but that it also had its own unique place in the world.</p></div>
+  <div class="beat"><p class="say rv">Nothing else being put out sounded like it, and it felt like it had a real chance to connect.</p></div>
+  <div class="beat"><p class="say rv">That, plus the beautiful string arrangement. I reached out to my friend Tyler Vrooman to collaborate on the strings.</p></div>
+  <div class="beat"><p class="say rv">We did two to start, and it inspired me so much that I went on to write more arrangements for the live versions of these songs.</p></div>
+</section>
+
+<section class="scene" data-m="m/osc.jpg" data-a="1" data-nomir="1" data-song="one-step-closer">
+  <div class="beat"><p class="place rv">the first step · <b>one step closer</b></p>
+    <p class="say rv">During the pandemic I made time to talk with a lot of my friends, and so many of us were in the same place... feeling lost, without purpose.</p></div>
+  <div class="beat"><p class="say rv">In those conversations I kept thinking to myself: every day we keep moving forward, we're one step closer to home.</p></div>
+  <div class="beat"><p class="say rv">Whether that home was a new life ahead of us, a new normal, or a new anything. All we had to do was keep holding on. Another day, so we could be one step closer.</p></div>
+</section>
+
+<section class="scene" data-m="m/path.mp4" data-p="m/path.jpg" data-rate=".6" data-a="1.778" data-song="slow-down">
+  <div class="beat"><p class="place rv">the path · <b>Slow Down</b></p>
+    <p class="say rv">I felt an obligation to take care of everyone in the band. Then one day I realized everyone was going to be fine, and I needed to start looking out for myself and my family.</p></div>
+  <div class="beat"><p class="say rv">I finally let go of the need to push for something that clearly wasn't going to happen... no live performances were allowed anywhere.</p></div>
+  <div class="beat"><p class="lyric rv"><span>There'll always be another mountain</span><span>Life's not always about conquering</span><span>Every minute, every second, every day</span><span>Just plant your feet and stay</span></p></div>
+  <div class="beat"><p class="lyric rv"><span>The world will find its way</span><span>to keep on spinning without you</span><span>So just breathe...</span></p>
+    <p class="say rv" style="margin-top:24px">I was speaking those lines to myself, saying them enough times that I might believe them.</p></div>
+</section>
+
+<section class="scene" data-m="m/sunlake.jpg" data-a="1.778" data-tone="sun">
+  <div class="beat"><p class="place rv">the frozen lake · <b>Slow Down</b></p>
+    <p class="lyric rv"><span>Slow down</span><span>What's your hurry?</span><span>Breathe it in</span><span>Let it go</span><span>You've got more than you've been seeing</span><span>Just slow down, look around you</span><span>The sun's breaking through,</span><span>Feel its glow</span></p></div>
+  <div class="beat"><p class="say rv">I made a point to go outside and not get stuck inside. Every day I'd find the sun and feel its warmth, and that warmth kept me going.</p></div>
+  <div class="beat"><p class="say rv">I went out and discovered nature, which is why the music video features so much of the Adirondacks, a place I explored to no end.</p></div>
+  <div class="beat"><p class="say rv">It healed me and inspired me, and brought me to a place of constant love, peace and calm... even a calm surrender.</p></div>
+</section>
+
+<section class="scene" data-m="m/fog.jpg" data-a="1.778" data-still="1" data-tone="mist">
+  <div class="beat end"><p class="place rv">into the fog</p>
+    <p class="say rv">The trail keeps going. The rest of this walk opens soon.</p>
+    <div class="links rv"><a href="../home/">Back home</a><a href="../music/">Listen to Chapter 1</a></div></div>
+</section>
+</main>
+
+<script>
+(function(){
+'use strict';
+document.documentElement.classList.add('js');
+if(window.parent!==window)document.body.classList.add('inshell');
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function clamp(v){return Math.min(1,Math.max(0,v))}
+function ease(t){return t*t*(3-2*t)}
+function lerp(a,b,t){return a+(b-a)*t}
+var off=document.createElement('canvas'),oc=off.getContext('2d');
+var W=innerWidth,H=innerHeight,DOCK=0;
+
+/* ---- room colors: the song moments take their song room's colors (lab/brand/song/songs.json);
+   the letter, the sun on the lake and the fog get light of their own ---- */
+var TONES={
+  light:{room:'#f3efe8',glow:'#ffd9a8',glow2:'#ffffff',floor:'#ffffff',edge:'#6f8f8c',ink:'dark'},   /* first light: the white room, warm sun */
+  sun:{room:'#f2dcc0',glow:'#e9965c',glow2:'#fde4b8',floor:'#fbeedd',edge:'#5c281a',ink:'dark'},     /* sun breaking through on the frozen lake */
+  mist:{room:'#e6eeed',glow:'#2bc4b6',glow2:'#ffffff',floor:'#f6f9f8',edge:'#10414a',ink:'dark'}};   /* into the fog */
+var SONGS={ /* same as songs.json, used until it loads */
+  'slow-down':{room:'#dcab95',glow:'#b4502f',glow2:'#e9c2ad',floor:'#5c281a',edge:'#341810',ink:'dark'},
+  'apwdk':{room:'#bdebee',glow:'#55d3de',glow2:'#f2f7f7',floor:'#1f9aaa',edge:'#0e5f6a',ink:'dark'},
+  'one-step-closer':{room:'#ecca9c',glow:'#f0bc33',glow2:'#d4572e',floor:'#8c1c0b',edge:'#470e05',ink:'dark'}};
+fetch('../song/songs.json').then(function(r){return r.json()}).then(function(j){
+  for(var k in SONGS)if(j[k]&&j[k].w)SONGS[k]=j[k].w;toneNow='';
+}).catch(function(){});
+function toneOf(o){return o.song?SONGS[o.song]:TONES[o.tone]}
+var toneNow='';
+function setTone(t){var id=JSON.stringify(t);if(id===toneNow)return;toneNow=id;var r=document.documentElement.style;
+  r.setProperty('--room',t.room);r.setProperty('--glow',t.glow);r.setProperty('--glow2',t.glow2);r.setProperty('--floor',t.floor);r.setProperty('--edge',t.edge);
+  r.setProperty('--tx',t.ink==='light'?'#f3efe8':'#141617');
+  var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.room}
+
+/* ---- one layer per moment on the fixed stage ---- */
+var holder=document.getElementById('layers');
+var scenes=[].map.call(document.querySelectorAll('.scene'),function(s){
+  var L=document.createElement('div');L.className='layer';
+  var wash=document.createElement('canvas');wash.className='wash';
+  var mir=document.createElement('canvas');
+  var scr=document.createElement('div');scr.className='scr';
+  var src=s.dataset.m,isV=/\.mp4$/.test(src),rate=+(s.dataset.rate||1);
+  var m=document.createElement(isV?'video':'img');
+  if(isV){m.muted=true;m.loop=true;m.playsInline=true;m.preload='metadata';m.poster=s.dataset.p||'';m.setAttribute('muted','');m.setAttribute('playsinline','');m.src=src;m.defaultPlaybackRate=rate;
+    m.addEventListener('play',function(){m.playbackRate=rate})}
+  else{m.src=src;m.alt='';m.decoding='async'}
+  scr.appendChild(m);L.appendChild(wash);L.appendChild(mir);L.appendChild(scr);holder.appendChild(L);
+  var o={s:s,L:L,wash:wash,mir:mir,scr:scr,m:m,isV:isV,a:+s.dataset.a,song:s.dataset.song,tone:s.dataset.tone,
+    still:!!s.dataset.still,nomir:!!s.dataset.nomir,box:null,dirty:true,on:false,op:-1,pp:-1};
+  m.addEventListener(isV?'loadeddata':'load',function(){o.dirty=true});
+  if(!isV)m.addEventListener('error',function(){setTimeout(function(){m.src=src+'?r='+Date.now()},1500)},{once:true});
+  return o;
+});
+
+function sizeAll(){
+  W=innerWidth;H=innerHeight;DOCK=parseFloat(getComputedStyle(document.body).getPropertyValue('--dock'))||0;
+  var ww=32,wh=Math.max(8,Math.round(32*H/W)),k=Math.min(1,devicePixelRatio||1)*.5;
+  scenes.forEach(function(o){o.wash.width=ww;o.wash.height=wh;o.mir.width=Math.round(W*k);o.mir.height=Math.round(H*k);o.k=k;o.dirty=true;o.pp=-1});
+}
+function ready(o){return o.isV?o.m.readyState>=2:(o.m.complete&&o.m.naturalWidth>0)}
+function dims(o){return o.isV?[o.m.videoWidth,o.m.videoHeight]:[o.m.naturalWidth,o.m.naturalHeight]}
+function crop(mw,mh,bw,bh){var s=Math.max(bw/mw,bh/mh),sw=bw/s,sh=bh/s;return[(mw-sw)/2,(mh-sh)/2,sw,sh]}
+
+/* the screen sits low in the room, then grows until the moment fills it */
+function layout(o,p){
+  /* keep the screen clear of the deck at the bottom of the shell */
+  var A=H-DOCK,port=W<H*1.1,sq=o.a<1.2;
+  var w0=Math.min(W*(sq?.62:.88),A*(sq?.34:.4)*o.a),h0=w0/o.a;
+  var cy=A*(port?.7:.64);
+  var e=o.still?0:ease(clamp((p-.05)*1.5));
+  var bw=lerp(w0,W,e),bh=lerp(h0,H,e),bx=(W-bw)/2,by=lerp(cy-h0/2,0,e);
+  var st=o.scr.style;st.left=bx+'px';st.top=by+'px';st.width=bw+'px';st.height=bh+'px';st.borderRadius=(6*(1-e))+'px';
+  o.box=[bx,by,bw,bh];
+  if(o.still)st.opacity=0;
+}
+
+function mirror(ctx,m,c,dx,dy,dw,dh,fx,fy,dir){
+  if(dw<2||dh<2)return;
+  off.width=Math.ceil(dw);off.height=Math.ceil(dh);
+  oc.setTransform(fx?-1:1,0,0,fy?-1:1,fx?off.width:0,fy?off.height:0);
+  oc.drawImage(m,c[0],c[1],c[2],c[3],0,0,off.width,off.height);
+  oc.setTransform(1,0,0,1,0,0);
+  oc.globalCompositeOperation='destination-in';
+  var g=dir==='up'?oc.createLinearGradient(0,off.height,0,0):dir==='down'?oc.createLinearGradient(0,0,0,off.height):dir==='left'?oc.createLinearGradient(off.width,0,0,0):oc.createLinearGradient(0,0,off.width,0);
+  g.addColorStop(0,'rgba(0,0,0,.75)');g.addColorStop(.55,'rgba(0,0,0,.22)');g.addColorStop(1,'rgba(0,0,0,0)');
+  oc.fillStyle=g;oc.fillRect(0,0,off.width,off.height);
+  oc.globalCompositeOperation='source-over';
+  ctx.drawImage(off,dx,dy);
+}
+
+/* the world spilling past the screen: a soft wash of the moment in its song's colors, plus mirrored edges melting out */
+function draw(o){
+  if(!ready(o)||!o.box)return;
+  var d=dims(o),mw=d[0],mh=d[1];if(!mw)return;
+  var t=toneOf(o);
+  var wc=o.wash.getContext('2d'),ww=o.wash.width,wh=o.wash.height;
+  wc.globalAlpha=1;wc.globalCompositeOperation='source-over';
+  var c0=crop(mw,mh,ww,wh);wc.drawImage(o.m,c0[0],c0[1],c0[2],c0[3],0,0,ww,wh);
+  var g=wc.createLinearGradient(0,0,0,wh);
+  g.addColorStop(0,t.room);g.addColorStop(.5,t.glow);g.addColorStop(1,t.edge);
+  wc.globalAlpha=o.still?.7:.45;wc.globalCompositeOperation=o.still?'source-over':'soft-light';wc.fillStyle=g;wc.fillRect(0,0,ww,wh);
+  wc.globalCompositeOperation='source-over';wc.globalAlpha=1;
+  var mc=o.mir.getContext('2d'),k=o.k;
+  mc.clearRect(0,0,o.mir.width,o.mir.height);
+  if(o.still||o.nomir)return;
+  var bx=o.box[0],by=o.box[1],bw=o.box[2],bh=o.box[3];
+  if(bx>2&&by<2&&bh>=H-2)return;
+  var c=crop(mw,mh,bw,bh),h,w,cc;
+  if(by>2){h=Math.min(bh*.3,by);cc=[c[0],c[1],c[2],c[3]*h/bh];mirror(mc,o.m,cc,bx*k,(by-h)*k,bw*k,h*k,false,true,'up')}
+  var below=H-(by+bh);
+  if(below>2){h=Math.min(bh*.3,below);cc=[c[0],c[1]+c[3]*(1-h/bh),c[2],c[3]*h/bh];mirror(mc,o.m,cc,bx*k,(by+bh)*k,bw*k,h*k,false,true,'down')}
+  if(bx>2){w=Math.min(bw,bx);
+    mirror(mc,o.m,[c[0],c[1],c[2]*w/bw,c[3]],(bx-w)*k,by*k,w*k,bh*k,true,false,'left');
+    mirror(mc,o.m,[c[0]+c[2]*(1-w/bw),c[1],c[2]*w/bw,c[3]],(bx+bw)*k,by*k,w*k,bh*k,true,false,'right')}
+}
+
+/* words fade in as they rise into the sky and fade out as they leave it */
+var lines=[].slice.call(document.querySelectorAll('.beat:not(.hero)>*'));
+function fadeWords(){
+  lines.forEach(function(el){
+    if(calm){el.style.opacity=1;return}
+    var r=el.getBoundingClientRect();
+    if(r.bottom<-50||r.top>H+50){if(el.style.opacity!=='0')el.style.opacity=0;return}
+    var t=r.top/H,b=r.bottom/H;
+    el.style.opacity=(clamp((.62-b)/.14)*clamp((t+.12)/.16)).toFixed(3);
+  });
+}
+
+/* the room breathes on its own; with a song on the deck it breathes with the record */
+function deckOf(){try{return window.parent!==window&&window.parent.deck}catch(e){return null}}
+var br=document.getElementById('breath');
+
+var trail=document.getElementById('trail'),n=0;
+function tick(){
+  n++;
+  var max=document.documentElement.scrollHeight-H;
+  trail.style.height=(max>0?scrollY/max*100:0)+'%';
+  fadeWords();
+  /* the next moment fades up over the last one as its words arrive; the room's colors follow */
+  var top=0;
+  scenes.forEach(function(o,i){
+    var r=o.s.getBoundingClientRect();
+    var op=i===0?1:(calm?(r.top<H*.5?1:0):clamp((H*.8-r.top)/(H*.55)));
+    if(r.bottom<0)op=0;
+    if(op>.5)top=i;
+    o.vis=op>0&&r.bottom>0;
+    o.cur=op;
+  });
+  scenes.forEach(function(o,i){
+    /* a layer fully covered by the one above it can rest */
+    var covered=i<scenes.length-1&&scenes[i+1].cur>=1&&scenes[i+1].s.getBoundingClientRect().top<=0;
+    var show=o.vis&&!covered;
+    if(show!==o.on){o.on=show;o.L.style.visibility=show?'visible':'hidden';if(o.isV){if(show){o.m.preload='auto';var p=o.m.play();if(p&&p.catch)p.catch(function(){})}else o.m.pause()}}
+    if(!show)return;
+    if(o.op!==o.cur){o.op=o.cur;o.L.style.opacity=ease(o.cur).toFixed(3)}
+    var r=o.s.getBoundingClientRect();
+    var pp=calm?0:clamp(-r.top/Math.max(1,r.height-H));
+    if(o.pp!==pp){o.pp=pp;layout(o,pp);o.dirty=true}
+    if(o.dirty||(o.isV&&!o.m.paused&&n%2===0)){draw(o);o.dirty=false}
+  });
+  setTone(toneOf(scenes[top]));
+  var d=deckOf();
+  if(!calm&&d&&d.on&&d.on()&&!d.paused()){br.style.animation='none';br.style.opacity=(.2+Math.min(1,d.level()*1.6)*.6).toFixed(2)}
+  else if(br.style.animation==='none'){br.style.animation='';br.style.opacity=''}
+  requestAnimationFrame(tick);
+}
+sizeAll();
+addEventListener('resize',sizeAll);
+setTone(toneOf(scenes[0]));
+requestAnimationFrame(tick);
+/* the title eases up once the room is in */
+setTimeout(function(){document.getElementById('hero').classList.add('on')},calm?0:250);
+})();
+</script>
+</body></html>
