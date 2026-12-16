@@ -156,6 +156,34 @@ function ticket(o){const i='t'+(u++),q=R(o.seed),{paper,ink1,ink2}=o;
   <text x="129" y="140" text-anchor="middle" font-family="Caveat,cursive" font-size="9" fill="#2c4fa8" opacity=".8" transform="rotate(-4 129 140)">${o.note}</text>
  </g></svg>`}
 
+
+/* where the collection lives: close-up "photos" of real surfaces, with room for the badge */
+function homeArt(kind){const i='h'+(u++);
+ const A={
+ guitar:`<defs><radialGradient id="${i}g" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#4a3226"/><stop offset="1" stop-color="#1e140f"/></radialGradient></defs>
+  <rect width="200" height="140" fill="url(#${i}g)"/><rect width="200" height="140" filter="url(#b-paper)" opacity=".9"/>
+  <path d="M-10 128C40 112 70 120 110 104S180 70 214 74" fill="none" stroke="#120c09" stroke-width="16"/>
+  <path d="M-10 120C40 104 70 112 110 96S180 62 214 66" fill="none" stroke="#c9a15a" stroke-width="1.4" stroke-dasharray="3 3" opacity=".7"/>
+  <g transform="translate(150 24)"><rect width="34" height="20" rx="3" fill="#b9bdc0"/><rect x="2" y="2" width="30" height="7" rx="2" fill="#e9ecee"/><circle cx="17" cy="14" r="3" fill="#7d8285"/></g>
+  <ellipse cx="60" cy="40" rx="60" ry="24" fill="#fff" opacity=".05"/>`,
+ road:`<rect width="200" height="140" fill="#1b1b1d"/><rect width="200" height="140" filter="url(#b-paper)" opacity="1"/>
+  <rect x="0" y="0" width="200" height="16" fill="#9fa4a8"/><rect x="0" y="3" width="200" height="3" fill="#e3e6e8" opacity=".8"/><rect x="0" y="12" width="200" height="4" fill="#6d7276"/>
+  <rect x="0" y="0" width="16" height="140" fill="#9fa4a8"/><rect x="3" y="0" width="3" height="140" fill="#e3e6e8" opacity=".7"/><rect x="12" y="0" width="4" height="140" fill="#6d7276"/>
+  <path d="M0 0H34A10 10 0 0 1 34 20Q20 20 20 34A10 10 0 0 1 0 34Z" fill="#c8ccce"/><circle cx="12" cy="12" r="7" fill="#e7e9ea"/><circle cx="10" cy="10" r="2.5" fill="#fff"/>
+  ${[50,90,130,170].map(x=>`<circle cx="${x}" cy="8" r="1.8" fill="#4f5458"/>`).join('')}${[50,90,130].map(y=>`<circle cx="8" cy="${y}" r="1.8" fill="#4f5458"/>`).join('')}
+  <rect x="140" y="108" width="40" height="18" rx="2" fill="#bfc3c6"/><rect x="146" y="113" width="28" height="8" rx="1" fill="#8c9195"/>`,
+ sleeve:`<rect width="200" height="140" fill="#e9dcc2"/><rect width="200" height="140" filter="url(#b-paper)" opacity=".7"/>
+  <path d="M120 -30A70 70 0 1 1 120 170A70 70 0 1 1 120 -30Z" fill="none" stroke="#b8a37c" stroke-width="10" opacity=".22"/>
+  <rect x="0" y="0" width="200" height="10" fill="#141414"/><rect x="0" y="10" width="200" height="2" fill="#c7b38c"/>
+  <path d="M14 116H96M14 124H70" stroke="#a48d66" stroke-width="1.4"/><text x="14" y="108" font-family="'Archivo Narrow',sans-serif" font-weight="700" font-size="7" letter-spacing="1.4" fill="#8a7450">LINER NOTES</text>`,
+ jacket:`<defs><pattern id="${i}d" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="4" height="4" fill="#3f5f87"/><path d="M0 1H4" stroke="#55779f" stroke-width="1.2"/><path d="M0 3H4" stroke="#33506f" stroke-width=".8"/></pattern></defs>
+  <rect width="200" height="140" fill="url(#${i}d)"/><rect width="200" height="140" filter="url(#b-paper)" opacity=".6"/>
+  <path d="M150 -5V145" stroke="#2c4566" stroke-width="5"/><path d="M144 -5V145M156 -5V145" stroke="#d98a3a" stroke-width="1.1" stroke-dasharray="3 2.4"/>
+  <circle cx="172" cy="40" r="7" fill="#b88a45"/><circle cx="172" cy="40" r="4" fill="#d9b06a"/><circle cx="172" cy="100" r="7" fill="#b88a45"/><circle cx="172" cy="100" r="4" fill="#d9b06a"/>
+  <path d="M0 22H130" stroke="#d98a3a" stroke-width="1.1" stroke-dasharray="3 2.4" opacity=".8"/>`};
+ return `<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${A[kind]}</svg>`}
+window.HOME={art:homeArt,at:{guitar:[22,18],road:[36,24],sleeve:[30,22],jacket:[16,28]}};
+
 /* the six badges */
 window.BADGE={
  ever:()=>rec({paper:'#efe2c8',ink1:'#b4532f',ink2:'#3b1b10',off:[1.4,-.9],reg:'.9 -.6',top:'FIRST LISTENER',bottom:'SLOW DOWN',rim:'MARCO PALOS · CHAPTER ONE · No. 1',side:'A',runout:'slow down... breathe it in',roAt:'30%',mat:'MP-001-A',seed:3}),
