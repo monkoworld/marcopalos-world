@@ -8,7 +8,7 @@
 <title>Watch · Marco Palos</title>
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com">
+
 <style>
 @font-face{font-family:Jost;font-weight:300;font-display:swap;src:url(fonts/jost-300.woff2) format('woff2')}
 @font-face{font-family:Jost;font-weight:400;font-display:swap;src:url(fonts/jost-400.woff2) format('woff2')}
@@ -52,20 +52,20 @@
 <script src="lab/brand/wall.js"></script>
 <script>
 {
-/* v = YouTube id, f = our own video file + p poster (for films not on YouTube), s = vertical short, sp = Step inside page (full film on our own player; only songs with a full video Marco has approved) */
+/* every film lives in our world: f = our own video file + p poster (no YouTube anywhere), s = vertical short, sp = Step inside page (full film on our own player; only songs with a full video Marco has approved) */
 const LISTS=[
  /* Only songs from Marco's catalogue that have a full, finished video. Check with Marco before adding any song. */
  {n:'Music videos',items:[
-  {v:'wHAVo3HyZuI',t:'Forever Wild',k:'Music video · 2024 · ✦ Step inside',sp:'lab/brand/watch/step-inside/forever-wild/'},
+  {f:'lab/brand/watch/step-inside/forever-wild/forever-wild.mp4',p:'lab/brand/watch/step-inside/forever-wild/forever-wild.jpg',t:'Forever Wild',k:'Music video · 2024 · ✦ Step inside',sp:'lab/brand/watch/step-inside/forever-wild/'},
   {f:'lab/brand/watch/films/slow-down.mp4',p:'lab/brand/watch/films/slow-down.jpg',t:'Slow Down',k:'Lyric video · the Adirondacks · ✦ Step inside',sp:'lab/brand/watch/step-inside/slow-down/'},
-  {v:'udkdHX3H47o',t:"A Place We Don't Know",k:'Animated lyric video · ✦ Step inside',sp:'lab/brand/watch/step-inside/a-place-we-dont-know/'},
+  {f:'lab/brand/watch/step-inside/apwdk.mp4',p:'lab/brand/watch/step-inside/apwdk.jpg',t:"A Place We Don't Know",k:'Animated lyric video · ✦ Step inside',sp:'lab/brand/watch/step-inside/a-place-we-dont-know/'},
   {f:'lab/brand/watch/films/adventure-of-a-lifetime.mp4',p:'lab/brand/watch/films/adventure-of-a-lifetime.jpg',s:1,t:'Adventure of a Lifetime',k:'Music video · a lifetime of adventures · ✦ Step inside',sp:'lab/brand/watch/step-inside/adventure-of-a-lifetime/'},
   {f:'lab/brand/watch/films/a-million-to-one.mp4',p:'lab/brand/watch/films/a-million-to-one.jpg',t:'A Million To One',k:'Lyric video · with special appearances · ✦ Step inside',sp:'lab/brand/watch/step-inside/a-million-to-one/'}
  ]}
 ];
 const ALL=[],FIRST=[];LISTS.forEach((l,li)=>{FIRST.push(ALL.length);l.items.forEach(x=>ALL.push(Object.assign({r:li},x)))});
 const $=id=>document.getElementById(id),V=$('void'),scr=$('screen');
-const img=v=>'https://i.ytimg.com/vi/'+v+'/hqdefault.jpg',thumb=x=>x.p||img(x.v);
+const thumb=x=>x.p;
 let playing=-1,placeT=0;
 let W=null;W=MovieWall({void:V,start:0,aimTop:'#tp',items:ALL.map(x=>({a:x.s?9/16:16/9,html:`<img class="spill" src="${thumb(x)}" alt="" aria-hidden="true" loading="lazy" draggable="false"><img class="pic" src="${thumb(x)}" alt="" loading="lazy" draggable="false"><div class="cap">${x.t}<small>${x.k}</small></div>`})),
  onFace(i){const r=ALL[i].r;[...$('reels').children].forEach((b,j)=>b.setAttribute('aria-current',j===r));label()},
@@ -86,8 +86,7 @@ function start(i){if(playing>=0)stop(true);playing=i;const x=ALL[i];W.into(i);
   const shell=window.top!==window.self;let to=x.sp+'?back='+encodeURIComponent(shell?'../../../#watch':'../../');
   if(shell&&window.top.__film){setTimeout(()=>{window.top.__film(new URL(x.sp+'?back=../../../%23watch&shell=1',document.baseURI).href);stop(true)},950);return}
   setTimeout(()=>{try{(shell?window.top:window).location.href=new URL(to,document.baseURI).href}catch(e){location.href=to}},950);return}
- if(x.f)scr.innerHTML=`<video src="${x.f}" poster="${x.p||''}" controls autoplay playsinline style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>`;else
- scr.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${x.v}?autoplay=1&playsinline=1&rel=0&modestbranding=1&iv_load_policy=3" title="${x.t}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+ scr.innerHTML=`<video src="${x.f}" poster="${x.p||''}" controls autoplay playsinline style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video>`;
  clearTimeout(placeT);placeT=setTimeout(()=>{scr.classList.add('on')},900);follow();
  title(x.t,x.k+' · swipe to step back',true);label()}
 function stop(fromWall){if(playing<0)return;const i=playing;playing=-1;clearTimeout(placeT);scr.classList.remove('on');setTimeout(()=>{if(playing<0)scr.innerHTML=''},450);
