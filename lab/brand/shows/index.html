@@ -169,6 +169,7 @@ body{color:var(--tx)}
 .card.mini .acts{margin-top:10px}
 .card{cursor:default}
 .card .more{display:block;text-align:center;margin:8px 0 -4px;font:500 9.5px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:color-mix(in srgb,var(--tx) 50%,transparent);cursor:pointer}
+.run{margin-top:5px;font:500 11.5px/1.3 Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:color-mix(in srgb,var(--tx) 30%,#e0702f)}
 </style>
 <link rel="stylesheet" href="../keys.css">
 </head>
@@ -303,7 +304,7 @@ function build(SHOWS,GEO,us){
     var a=D(x.s),b=x.e?D(x.e):null,sib=cities[x.c].filter(function(y){return y!==x});
     card.innerHTML='<div class="row"><div class="date"><div class="mo">'+M[a.getMonth()]+'</div><div class="dy">'+a.getDate()+'</div>'+
       '<div class="to">'+(b?'TO '+(b.getMonth()!==a.getMonth()?M[b.getMonth()]+' ':'')+b.getDate():W[a.getDay()])+'</div></div>'+
-      '<div class="what"><div class="city">'+esc(x.c)+'</div><div class="nm">'+esc(x.n)+(x.v?' · '+esc(x.v):'')+'</div><div class="dt">'+esc(x.t)+'</div>'+
+      '<div class="what"><div class="city">'+esc(x.c)+'</div><div class="nm">'+esc(x.n)+(x.v?' · '+esc(x.v):'')+'</div>'+(b?'<div class="run">'+(Math.round((b-a)/864e5)+1)+' nights · '+M[a.getMonth()]+' '+a.getDate()+' to '+M[b.getMonth()]+' '+b.getDate()+'</div>':'')+'<div class="dt">'+esc(x.t)+'</div>'+
       (x.x?'<div class="x">'+esc(x.x)+'</div>':'')+
       (sib.length?'<div class="also">'+sib.map(function(y){var d=D(y.s);return '<button type="button" class="kc sm bare" data-i="'+y.i+'">ALSO '+M[d.getMonth()]+' '+d.getDate()+'</button>'}).join('')+'</div>':'')+
       '</div></div>'+goingRow(x)+
