@@ -136,6 +136,18 @@ body{color:var(--tx)}
 .out{z-index:3;border-color:color-mix(in srgb,var(--tx) 18%,transparent);background:color-mix(in srgb,var(--floor) 80%,transparent);color:var(--tx)}
 .hint{z-index:2;color:color-mix(in srgb,var(--tx) 45%,transparent)}
 .tag{display:inline-block;margin-top:6px;font-size:10.5px;letter-spacing:.24em;color:color-mix(in srgb,var(--tx) 55%,transparent);text-transform:uppercase}
+/* fireflies: one little light per person who tapped I'm going, drifting around that city */
+.ff{fill:#fff6b0;filter:drop-shadow(0 0 2px #ffd23a) drop-shadow(0 0 5px #ffb000);opacity:0;animation:ffly var(--d,7s) ease-in-out var(--l,0s) infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ffly{0%{opacity:0;transform:translate(0,0)}20%{opacity:.95}45%{opacity:.25;transform:translate(var(--x1),var(--y1))}70%{opacity:1}100%{opacity:0;transform:translate(var(--x2),var(--y2))}}
+.ff.new{animation:ffnew 1.6s ease-out forwards,ffly var(--d,7s) ease-in-out 1.6s infinite}
+@keyframes ffnew{0%{opacity:1;transform:scale(3)}100%{opacity:1;transform:none}}
+.going{display:flex;align-items:center;gap:10px;margin-top:12px}
+.going button{height:36px;padding:0 14px 0 11px;display:flex;align-items:center;gap:8px;border-radius:18px;border:1px solid color-mix(in srgb,var(--tx) 22%,transparent);background:transparent;color:var(--tx);font:500 11px Jost,sans-serif;letter-spacing:.16em;cursor:pointer}
+.going button i{width:8px;height:8px;border-radius:50%;background:#ffe36a;box-shadow:0 0 6px 2px #ffc21a}
+.going button[aria-pressed=true]{background:color-mix(in srgb,#ffe36a 30%,transparent);border-color:#e0b020}
+.going span{font-size:11px;letter-spacing:.16em;color:color-mix(in srgb,var(--tx) 62%,transparent);text-transform:uppercase}
+@media(orientation:landscape) and (max-height:520px){.going{margin-top:6px}.going button{height:32px}}
+@media(prefers-reduced-motion:reduce){.ff,.ff.new{animation:none;opacity:.85}}
 </style>
 </head>
 <body>
@@ -272,7 +284,7 @@ function build(SHOWS,GEO,us){
       '<div class="what"><div class="city">'+esc(x.c)+'</div><div class="nm">'+esc(x.n)+(x.v?' · '+esc(x.v):'')+'</div><div class="dt">'+esc(x.t)+'</div>'+
       (x.x?'<div class="x">'+esc(x.x)+'</div>':'')+
       (sib.length?'<div class="also">'+sib.map(function(y){var d=D(y.s);return '<button type="button" data-i="'+y.i+'">ALSO '+M[d.getMonth()]+' '+d.getDate()+'</button>'}).join('')+'</div>':'')+
-      '</div></div>'+
+      '</div></div>'+goingRow(x)+
       '<div class="acts"><a class="go" href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.b||'Details')+'</a>'+
       '<a class="ic" href="https://maps.apple.com/?q='+encodeURIComponent((x.v?x.v+', ':'')+x.c)+'" target="_blank" rel="noopener" aria-label="Directions">'+PIN+'</a>'+
       '<button type="button" class="ic" id="cal" aria-label="Add to calendar">'+CAL+'</button></div>'+
@@ -284,7 +296,7 @@ function build(SHOWS,GEO,us){
       (calm?svg:svg.transition().duration(1300).ease(d3.easeCubicInOut)).call(zoom.transform,t)}}
   function shortOf(x){var d=D(x.s);return M[d.getMonth()]+' '+d.getDate()+' · '+x.c.replace(/, ..$/,'').toUpperCase()}
   card.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
-    if(b.id==='prev')stepBy(-1);else if(b.id==='next')stepBy(1);else if(b.dataset.i)show(+b.dataset.i,true);else if(b.id==='cal')ics(up[curI])});
+    if(b.id==='going'){imGoing(up[curI]);return}if(b.id==='prev')stepBy(-1);else if(b.id==='next')stepBy(1);else if(b.dataset.i)show(+b.dataset.i,true);else if(b.id==='cal')ics(up[curI])});
   /* walk the tour: swipe the card up for the next date, down for the one before (left and right still work too) */
   function stepBy(d){var j=curI+d;if(j<0||j>=up.length)return;anim=d>0?'up':'dn';show(j,true);anim=null}
   var sx=null,sy=null;card.addEventListener('pointerdown',function(e){sx=e.clientX;sy=e.clientY});
@@ -301,6 +313,48 @@ function build(SHOWS,GEO,us){
     var t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Marco Palos//Shows//EN','BEGIN:VEVENT','UID:'+x.s+'-'+x.c.replace(/\W/g,'')+'@marcopalos','DTSTAMP:'+f(new Date())+'T000000Z','DTSTART;VALUE=DATE:'+f(s),'DTEND;VALUE=DATE:'+f(en),'SUMMARY:Marco Palos · '+x.n,'LOCATION:'+((x.v?x.v+', ':'')+x.c).replace(/,/g,'\\,'),'DESCRIPTION:'+x.t+'\\n'+x.u,'END:VEVENT','END:VCALENDAR'].join('\r\n');
     var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='marco-palos-'+x.s+'.ics';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)}
 
+
+  /* ---- I'm going: real counts from the free Firestore database.
+     Each browser gets a silent anonymous ID (no login, no name) on its first tap.
+     The database rules only let that ID count once per show, so the number stays honest. ---- */
+  var FS='https://firestore.googleapis.com/v1/projects/marcopalos-world/databases/(default)/documents',FK='AIzaSyCqBZ9v_a5ygt6fgPSoXYfq0yYzSyUmjAs';
+  var DOCS='projects/marcopalos-world/databases/(default)/documents';
+  var gid=function(x){return (x.s+'-'+x.c).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,64)};
+  var GO={},mine={},busy=false;try{mine=JSON.parse(localStorage.getItem('mpw-going')||'{}')}catch(e){}
+  function keep(){try{localStorage.setItem('mpw-going',JSON.stringify(mine))}catch(e){}}
+  function who(){var w=null;try{w=JSON.parse(localStorage.getItem('mpw-id')||'null')}catch(e){}
+    var save=function(j){w={r:j.refreshToken||j.refresh_token,u:j.localId||j.user_id,t:j.idToken||j.id_token,x:Date.now()+50*60e3};
+      try{localStorage.setItem('mpw-id',JSON.stringify({r:w.r,u:w.u}))}catch(e){}return w};
+    if(w&&w.r)return fetch('https://securetoken.googleapis.com/v1/token?key='+FK,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+        body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(w.r)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(save);
+    return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FK,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:'{"returnSecureToken":true}'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(save)}
+  function goingRow(x){var n=GO[gid(x)]||0,me=!!mine[gid(x)];
+    return '<div class="going"><button type="button" id="going" aria-pressed="'+me+'"><i></i>'+(me?'YOU\'RE GOING':'I\'M GOING')+'</button>'+
+      '<span>'+(n?n+(n===1?' firefly':' fireflies'):'be the first light')+'</span></div>'}
+  function ffDraw(newC){lt.each(function(c){var g=d3.select(this),n=cities[c].reduce(function(s,x){return s+(GO[gid(x)]||0)},0),show=Math.min(n,24);
+    var have=g.selectAll('.ff').size();g.selectAll('.ff').filter(function(d,k){return k>=show}).remove();
+    for(var k=have;k<show;k++){var a=Math.random()*6.283,r=this.__r*(.5+Math.random()*.9),R=function(){return (Math.random()*24-12).toFixed(1)+'px'};
+      g.insert('circle','.core').attr('class','ff'+(c===newC&&k===show-1?' new':'')).attr('r',1.7+Math.random()*.9)
+        .attr('cx',Math.cos(a)*r).attr('cy',Math.sin(a)*r)
+        .attr('style','--d:'+(5+Math.random()*5).toFixed(1)+'s;--l:'+(-Math.random()*8).toFixed(1)+'s;--x1:'+R()+';--y1:'+R()+';--x2:'+R()+';--y2:'+R())}})}
+  function ffLoad(){fetch(FS+'/going?pageSize=300&key='+FK).then(function(r){return r.ok?r.json():{}}).then(function(j){
+      (j.documents||[]).forEach(function(d){GO[d.name.split('/').pop()]=+((d.fields&&d.fields.n&&d.fields.n.integerValue)||0)});
+      ffDraw();if(up[curI])refreshGoing()}).catch(function(){})}
+  function refreshGoing(){var row=card.querySelector('.going');if(row)row.outerHTML=goingRow(up[curI])}
+  function imGoing(x){var id=gid(x);if(mine[id]||busy)return;busy=true;mine[id]=1;keep();
+    GO[id]=(GO[id]||0)+1;refreshGoing();ffDraw(x.c);
+    var undo=function(stillMine){GO[id]--;if(!stillMine){delete mine[id];keep()}refreshGoing();ffDraw()};
+    var me=null;who().then(function(w){me=w;
+      return fetch(FS+':commit'+'?key='+FK,{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+w.t},
+        body:JSON.stringify({writes:[
+          {update:{name:DOCS+'/going/'+id+'/who/'+w.u,fields:{}},currentDocument:{exists:false}},
+          {transform:{document:DOCS+'/going/'+id,fieldTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]}}]})})
+    }).then(function(r){busy=false;if(r.ok)return;
+        /* this browser already counted for this show: keep the glow, drop the extra */
+        if(r.status===403&&me)return fetch(FS+'/going/'+id+'/who/'+me.u,{headers:{'Authorization':'Bearer '+me.t}}).then(function(q){undo(q.ok)});
+        undo(false)})
+      .catch(function(){busy=false;undo(false)})}
   /* hint fades once someone moves the map */
   var hintEl=document.getElementById('hint'),moved=0;function hint(){if(++moved>8)hintEl.style.opacity=0}
   function placeHint(){hintEl.style.bottom=(innerWidth>=900?20:card.offsetHeight+parseFloat(getComputedStyle(document.body).getPropertyValue('--dock'))+20)+'px'}
@@ -308,7 +362,7 @@ function build(SHOWS,GEO,us){
   /* open: the whole tour, the next show already lit and waiting */
   if(!up.length){card.innerHTML='<div class="city">New dates coming soon</div>';card.classList.add('on');return}
   d3.select(lt.filter(function(c){return c===up[0].c}).node()).classed('next',true);
-  show(0,false);placeHint();placeOut();fitTo(allPts,6,0);K0=K;zoom.scaleExtent([K0*.75,Math.max(14,K0*14)]);moved=0;outBtn(); /* you can always pinch back out past the whole country */
+  show(0,false);ffLoad();placeHint();placeOut();fitTo(allPts,6,0);K0=K;zoom.scaleExtent([K0*.75,Math.max(14,K0*14)]);moved=0;outBtn(); /* you can always pinch back out past the whole country */
   requestAnimationFrame(function(){document.getElementById('map').classList.add('on')});
   addEventListener('resize',function(){placeHint();placeOut();var k=K;fitTo(allPts,6,0);K0=K;zoom.scaleExtent([K0*.75,Math.max(14,K0*14)]);if(k>K0*1.35)show(curI,true)});
 }
