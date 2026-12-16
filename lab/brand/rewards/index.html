@@ -156,7 +156,20 @@ h1{margin-top:16px;font-weight:300;font-size:clamp(26px,7vw,34px);letter-spacing
 .home i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent);transform:translateY(-1px)}
 .home b{font:500 11px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
 .home span{flex-basis:100%;margin-top:6px;padding-left:19px;font-family:'Courier Prime','Courier New',monospace;font-size:13px;color:#5f6869}
-.home:hover b,.home:focus-visible b{color:var(--acc)}
+.home:hover b,.home:focus-visible b,.home.sel b{color:var(--acc)}
+.home.sel i{animation:tapp 2.2s ease-in-out infinite}
+.home:not(.sel) i{opacity:.55}
+.vars{position:absolute;inset:0;pointer-events:none}
+.vars>div{position:absolute;inset:0;opacity:0;transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1);transform:scale(.97)}
+.vars svg{width:100%;height:100%;display:block;overflow:visible}
+.vars .v-sticker svg{filter:url(#v-sticker)}.vars .v-stencil svg{filter:url(#v-stencil)}.vars .v-stamp svg{filter:url(#v-stamp)}.vars .v-patch svg{filter:url(#v-patch)}
+.vars .v-stamp{transform:scale(.97) rotate(-4deg)}
+.mo[data-pick] .badge{opacity:0!important;transition:opacity .8s}
+.mo[data-pick=guitar] .v-sticker,.mo[data-pick=road] .v-stencil,.mo[data-pick=sleeve] .v-stamp,.mo[data-pick=jacket] .v-patch{opacity:1;transform:none}
+.mo[data-pick=sleeve] .v-stamp{transform:rotate(-4deg)}
+.ph.night .vars .v-stamp svg{filter:url(#v-stamp) invert(.85)}
+.keepit{margin-top:18px;align-self:center;opacity:.35;pointer-events:none;transition:opacity .6s}
+.mo[data-pick] .keepit{opacity:1;pointer-events:auto}
 .sig{margin-top:10px;font-family:var(--hand);font-size:26px;color:#8a4b3d}
 
 /* arriving from a friend's link */
@@ -252,7 +265,7 @@ h1{margin-top:16px;font-weight:300;font-size:clamp(26px,7vw,34px);letter-spacing
      <small>Starts 17 seconds before the last note. Try ← Records while it plays.</small>
     </div>
     <div class="mo" id="mo" data-step="earn">
-     <div class="hero"><div class="aura"></div><div class="bslot"><div class="badge" id="badge"></div></div><div class="htitle" id="bn">First Listener</div><div class="hby" id="hby">No. 1 · Slow Down</div><div class="rule"></div></div>
+     <div class="hero"><div class="aura"></div><div class="bslot"><div class="badge" id="badge"></div><div class="vars" id="vars"></div></div><div class="htitle" id="bn">First Listener</div><div class="hby" id="hby">No. 1 · Slow Down</div><div class="rule"></div></div>
      <div class="paper">
       <div class="st st-earn">
        <div class="k" id="msg">You stayed to the last note</div>
@@ -268,11 +281,12 @@ h1{margin-top:16px;font-weight:300;font-size:clamp(26px,7vw,34px);letter-spacing
       </div>
       <div class="st st-where">
        <div class="k">Where should they live?</div>
-       <p class="tw">Pick a home for your collection. You can move it anytime.</p>
+       <p class="tw">Pick a home for your collection. Tap one to see how your badge looks there. You can move it anytime.</p>
        <div class="homes" id="homes"></div>
+       <button class="ink keepit" id="keepit">Keep it here</button>
       </div>
       <div class="st st-saved">
-       <div class="k" id="savedto">Filed in your guitar case</div>
+       <div class="k" id="savedto">As a sticker on your guitar case</div>
        <p class="tw">Every badge you save opens up a little more of this place. Keep exploring. There's more tucked away in here than it looks.</p>
        <div class="sig">~Marco</div>
        <div class="acts"><button class="ink" id="explore">Keep exploring</button><div class="taps"><button class="tap" id="again2"><i></i>Play it again</button></div></div>
@@ -340,6 +354,11 @@ h1{margin-top:16px;font-weight:300;font-size:clamp(26px,7vw,34px);letter-spacing
  <filter id="b-skip2" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="17" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.9 0 0 0 1.88" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
  <filter id="b-rub" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="3" seed="21" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -4 0 0 0 2.6" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
  <filter id="b-soft"><feDropShadow dx=".4" dy="2.6" stdDeviation="2.2" flood-opacity=".28"/></filter>
+ <!-- how the badge looks in each home: die-cut sticker, spray stencil, rubber stamp, sewn patch -->
+ <filter id="v-sticker" x="-12%" y="-12%" width="124%" height="124%"><feMorphology in="SourceAlpha" operator="dilate" radius="7" result="d"/><feFlood flood-color="#fbfaf6"/><feComposite in2="d" operator="in" result="w"/><feGaussianBlur in="d" stdDeviation="3" result="sb"/><feOffset in="sb" dx="1" dy="4" result="so"/><feFlood flood-color="#000" flood-opacity=".3"/><feComposite in2="so" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="v-stencil" x="-12%" y="-12%" width="124%" height="124%"><feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 .98  0 0 0 0 .97  0 0 0 0 .93  -.9 -1.6 -.4 1.4 0" result="w"/><feComponentTransfer in="w" result="t"><feFuncA type="discrete" tableValues="0 0 1 1"/></feComponentTransfer><feGaussianBlur in="t" stdDeviation="2.6" result="spray"/><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 0 0 0 2" result="m"/><feComposite in="t" in2="m" operator="in" result="tk"/><feComponentTransfer in="spray" result="sp"><feFuncA type="linear" slope=".5"/></feComponentTransfer><feMorphology in="t" operator="dilate" radius="10" result="bd"/><feGaussianBlur in="bd" stdDeviation="9" result="bb"/><feFlood flood-color="#1b1b1d" flood-opacity=".55"/><feComposite in2="bb" operator="in" result="under"/><feMerge><feMergeNode in="under"/><feMergeNode in="sp"/><feMergeNode in="tk"/></feMerge></filter>
+ <filter id="v-stamp" x="-8%" y="-8%" width="116%" height="116%"><feColorMatrix in="SourceGraphic" type="matrix" values=".3 .59 .11 0 0  .3 .59 .11 0 0  .3 .59 .11 0 0  0 0 0 1 0" result="g"/><feConvolveMatrix in="g" order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true" result="e"/><feColorMatrix in="e" type="matrix" values="0 0 0 0 .55  0 0 0 0 .17  0 0 0 0 .1  3 3 3 0 -.25" result="ink"/><feMorphology in="ink" operator="dilate" radius=".6" result="inkd"/><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="9" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 0 0 0 2" result="m"/><feComposite in="inkd" in2="m" operator="in" result="sk"/><feTurbulence type="fractalNoise" baseFrequency="1.8" numOctaves="1" seed="3" result="n2"/><feDisplacementMap in="sk" in2="n2" scale="1.4"/></filter>
+ <filter id="v-patch" x="-14%" y="-14%" width="128%" height="128%"><feMorphology in="SourceAlpha" operator="dilate" radius="8" result="d"/><feTurbulence type="fractalNoise" baseFrequency="2.4 .35" numOctaves="2" seed="6" result="tw"/><feColorMatrix in="tw" values="0 0 0 0 .16  0 0 0 0 .2  0 0 0 0 .32  0 0 0 .55 .55" result="thread"/><feComposite in="thread" in2="d" operator="in" result="rim"/><feDisplacementMap in="rim" in2="tw" scale="2.4" result="rimd"/><feTurbulence type="fractalNoise" baseFrequency="1.2" numOctaves="2" seed="2" result="f"/><feColorMatrix in="f" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .18 0" result="fx"/><feComposite in="fx" in2="SourceAlpha" operator="in" result="weave"/><feGaussianBlur in="d" stdDeviation="3" result="sb"/><feOffset in="sb" dy="3" result="so"/><feFlood flood-color="#000" flood-opacity=".28"/><feComposite in2="so" operator="in" result="sh"/><feMerge><feMergeNode in="sh"/><feMergeNode in="rimd"/><feMergeNode in="SourceGraphic"/><feMergeNode in="weave"/></feMerge></filter>
 </defs></svg>
 <script src="badges.js"></script>
 
@@ -378,7 +397,7 @@ const ALL=[
 const STK=`${BADGE.ever()}<span>→</span><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M6 4h18l2 12-11 10L4 16z" fill="#7d5a45" stroke="#f0c06a" stroke-dasharray="2 1.5"/></svg><span>→</span><svg viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="#b8894d" stroke-width="2.4"><circle cx="9" cy="15" r="5.5"/><path d="M14.5 15H27M23 15v5M19 15v3"/></svg><span>Badges stack into patches. Patches turn into keys.</span>`;
 let sc='ever',t=START,mode=null,ang=0,vel=0,lt=0,timers=[];
 function paint(){const s=SC[sc];ph.classList.toggle('night',sc==='night');$('badge').innerHTML=BADGE[sc]();$('bn').textContent=s.bn.split(' · ')[0];$('hby').textContent={ever:'No. 1 · Slow Down',today:'Dec 16 · Slow Down',night:'1:12 am · Slow Down'}[sc];$('bp').textContent=s.bp;$('msg').textContent=s.msg;$('n').textContent=s.n[0];$('nl').textContent=s.nl}
-function reset(){$('mo').dataset.step='earn';timers.forEach(clearTimeout);timers=[];au.pause();mode=null;t=START;vel=0;ph.className='ph'+(sc==='night'?' night':'');paint();ui()}
+function reset(){$('mo').dataset.step='earn';delete $('mo').dataset.pick;home=null;document.querySelectorAll('.home').forEach(x=>x.classList.remove('sel'));timers.forEach(clearTimeout);timers=[];au.pause();mode=null;t=START;vel=0;ph.className='ph'+(sc==='night'?' night':'');paint();ui()}
 const left=()=>'0:'+String(Math.max(0,Math.ceil(LAST-t))).padStart(2,'0');
 function near(){const r=LAST-t;if(r<=NEAR){ph.classList.add('near');$('tl').textContent='Unlocks at the last note · '+left();}$('ant').style.opacity=Math.max(0,Math.min(1,1-r/NEAR)).toFixed(2);$('hl').textContent=left()+' left'}
 function ui(){$('bar').style.width=((OFF+t)/LEN*100).toFixed(2)+'%';$('cur').textContent=fmt(OFF+t)}
@@ -402,17 +421,21 @@ $('again').onclick=()=>start(mode==='au');
 $('leave').onclick=()=>{const on=mode&&!ph.classList.contains('end');if(on&&LAST-t<=30){ph.classList.add('hold-on')}else toast('Mockup: back to the records')};
 $('stay').onclick=()=>ph.classList.remove('hold-on');
 $('go').onclick=()=>{reset();toast('Mockup: back to the records')};
-const HOMES={guitar:{name:'Guitar case',sub:'stickers, peeled and pressed'},road:{name:'Road case',sub:'tour stickers, city by city'},sleeve:{name:'Record sleeve',sub:'stamped like liner notes'},jacket:{name:'Jacket',sub:'patches, sewn on'}};
+const HOMES={guitar:{name:'Guitar case',sub:'a die-cut sticker, pressed on',as:'As a sticker on your guitar case'},road:{name:'Road case',sub:'sprayed through a stencil',as:'Stenciled on your road case'},sleeve:{name:'Record sleeve',sub:'rubber-stamped like liner notes',as:'Stamped on your record sleeve'},jacket:{name:'Jacket',sub:'an embroidered patch, sewn on',as:'Sewn on your jacket'}};
 $('homes').innerHTML=Object.entries(HOMES).map(([k,h])=>`<button class="home" data-h="${k}"><i></i><b>${h.name}</b><span>${h.sub}</span></button>`).join('');
 const step=v=>$('mo').dataset.step=v;
 let home=null;
-$('keep').onclick=()=>step('email');
+$('keep').onclick=()=>{drawVars();step('email')};
 $('notnow').onclick=()=>step('earn');
 $('ef').addEventListener('submit',e=>{e.preventDefault();const v=$('em2').value.trim();if(!/.+@.+\..+/.test(v)){toast('Mockup: type any email to continue');return}step('where')});
-document.querySelectorAll('.home').forEach(b=>b.onclick=()=>{home=b.dataset.h;const h=HOMES[home];
- $('savedto').textContent='Filed in your '+h.name.toLowerCase();
+const HBY={ever:'No. 1 · Slow Down',today:'Dec 16 · Slow Down',night:'1:12 am · Slow Down'};
+const drawVars=()=>{$('vars').innerHTML=['sticker','stencil','stamp','patch'].map(v=>`<div class="v-${v}">${BADGE[sc]()}</div>`).join('')};
+document.querySelectorAll('.home').forEach(b=>b.onclick=()=>{home=b.dataset.h;$('mo').dataset.pick=home;
+ document.querySelectorAll('.home').forEach(x=>x.classList.toggle('sel',x===b));$('hby').textContent=HOMES[home].as});
+$('keepit').onclick=()=>{if(!home)return;const h=HOMES[home];
+ $('savedto').textContent=h.as;
  $('savebox').textContent='Saved to your '+h.name.toLowerCase()+'. Keep exploring.';
- step('saved')});
+ step('saved')};
 $('again2').onclick=()=>start(mode==='au');
 
 /* a friend's link: who sent you, your guest badge, a gift */
