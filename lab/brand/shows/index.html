@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <!-- LAB: Shows as a map you roam. Data comes from the live Shows page (shows/index.html), so dates live in one place. -->
-<meta name="theme-color" content="#0d1416">
+<meta name="theme-color" content="#f6f7f6">
 <title>Shows · Marco Palos</title>
 <style>
 @font-face{font-family:Jost;font-weight:300;font-display:swap;src:url(../../../fonts/jost-300.woff2) format('woff2')}
@@ -90,9 +90,56 @@ body.inshell{--dock:118px}
   .hint{display:none}
 }
 @media(prefers-reduced-motion:reduce){.lt.next .halo{animation:none}#map,.card{transition:none}}
+
+/* ===== the map lives inside a song room: the color is the light, and it changes with the place (or the song on the deck) ===== */
+@property --room{syntax:'<color>';inherits:true;initial-value:#f6f7f6}
+@property --glow{syntax:'<color>';inherits:true;initial-value:#ffd9a8}
+@property --glow2{syntax:'<color>';inherits:true;initial-value:#ffffff}
+@property --floor{syntax:'<color>';inherits:true;initial-value:#ffffff}
+@property --edge{syntax:'<color>';inherits:true;initial-value:#8a9596}
+@property --tx{syntax:'<color>';inherits:true;initial-value:#141617}
+:root{--room:#f6f7f6;--glow:#ffd9a8;--glow2:#ffffff;--floor:#ffffff;--edge:#8a9596;--tx:#141617;color-scheme:light;
+  transition:--room 1.6s ease,--glow 1.6s ease,--glow2 1.6s ease,--floor 1.6s ease,--edge 1.6s ease,--tx 1.6s ease}
+html,body{background:var(--room)}
+body{color:var(--tx)}
+.roomlight{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(60% 40% at 50% 18%,color-mix(in srgb,var(--glow2) 70%,transparent),transparent 72%),
+    radial-gradient(120% 70% at 50% 108%,color-mix(in srgb,var(--glow) 34%,transparent),transparent 70%),
+    radial-gradient(140% 120% at 50% 50%,transparent 55%,color-mix(in srgb,var(--edge) 38%,transparent))}
+.breath{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.25;background:radial-gradient(46% 38% at 50% 42%,color-mix(in srgb,var(--glow) 55%,transparent),transparent 72%);animation:breathe 4.2s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.6}}
+.drift{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;opacity:.18}
+.drift i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(closest-side,var(--edge),transparent);filter:blur(24px)}
+.drift i:nth-child(1){left:-20vmax;top:-10vmax;animation:drA 26s ease-in-out infinite alternate}
+.drift i:nth-child(2){right:-25vmax;bottom:-20vmax;animation:drB 32s ease-in-out infinite alternate}
+@keyframes drA{to{transform:translate(18vw,12vh) scale(1.2)}}@keyframes drB{to{transform:translate(-22vw,-10vh) scale(.85)}}
+#map{z-index:1}
+.st{fill:color-mix(in srgb,var(--floor) 72%,transparent);stroke:color-mix(in srgb,var(--edge) 45%,transparent);stroke-width:.8}
+.road{fill:none;stroke:#12a5ae;stroke-width:2.2;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.8}
+.road.lead{stroke:#ffb46a;stroke-width:2.6;opacity:.95}
+.lt .halo{fill:var(--glow);opacity:.32}
+.lt .core{fill:#fff;stroke:color-mix(in srgb,var(--glow) 80%,#000 10%);stroke-width:2}
+.lt.sel .core{fill:var(--glow2);stroke:#ffb46a;stroke-width:2.5}
+.lt text{fill:var(--tx);stroke:var(--room);opacity:0}
+.lt.sel text{fill:var(--tx)}
+.top{z-index:2;background:linear-gradient(180deg,color-mix(in srgb,var(--room) 92%,transparent) 55%,transparent)}
+.sub{color:color-mix(in srgb,var(--tx) 60%,#12a5ae)}
+.chip{border-color:color-mix(in srgb,var(--tx) 18%,transparent);background:color-mix(in srgb,var(--floor) 70%,transparent);color:var(--tx)}
+.chip[aria-pressed=true]{background:var(--tx);border-color:var(--tx);color:var(--room)}
+.card{z-index:3;background:color-mix(in srgb,var(--floor) 82%,transparent);border-color:color-mix(in srgb,var(--tx) 12%,transparent);box-shadow:0 24px 60px -20px color-mix(in srgb,var(--edge) 70%,transparent);color:var(--tx)}
+.card:before{background:color-mix(in srgb,var(--tx) 25%,transparent)}
+.nm{color:color-mix(in srgb,var(--tx) 85%,transparent)}.dt,.to,.step,.step button{color:color-mix(in srgb,var(--tx) 62%,transparent)}
+.x{color:color-mix(in srgb,var(--tx) 55%,#0c7f87)}
+.mo{color:color-mix(in srgb,var(--tx) 30%,#e0702f)}
+.also button,.ic{border-color:color-mix(in srgb,var(--tx) 20%,transparent);color:var(--tx)}
+.go{background:var(--tx);color:var(--room);box-shadow:inset 0 -2px 0 #ffb46a}
+.out{z-index:3;border-color:color-mix(in srgb,var(--tx) 18%,transparent);background:color-mix(in srgb,var(--floor) 80%,transparent);color:var(--tx)}
+.hint{z-index:2;color:color-mix(in srgb,var(--tx) 45%,transparent)}
+.tag{display:inline-block;margin-top:6px;font-size:10.5px;letter-spacing:.24em;color:color-mix(in srgb,var(--tx) 55%,transparent);text-transform:uppercase}
 </style>
 </head>
 <body>
+<div class="roomlight"></div><div class="drift"><i></i><i></i></div><div class="breath" id="breath"></div>
 <svg id="map" role="application" aria-label="Map of upcoming shows. Drag to move around, pinch or scroll to zoom, tap a light to open a show."></svg>
 <header class="top">
   <div class="brand">MARCO PALOS</div>
@@ -180,6 +227,32 @@ function build(SHOWS,GEO,us){
   out.addEventListener('click',whole);
   function placeOut(){out.style.top=(side()?(innerHeight-parseFloat(getComputedStyle(document.body).getPropertyValue('--dock'))-50):document.querySelector('.top').offsetHeight+4)+'px';if(side()){out.style.right='auto';out.style.left='14px'}else{out.style.left='';out.style.right='12px'}}
 
+
+  /* ---- the room's light: each part of the tour has its palette; a song on the deck takes over with its own ---- */
+  var TONES={
+    California:{room:'#f4dccd',glow:'#ff9a6b',glow2:'#fff1dc',floor:'#fbf1e8',edge:'#c96f5a',ink:'dark'},     // sunset coral
+    Nevada:{room:'#2a1f2e',glow:'#ffb46a',glow2:'#e46a86',floor:'#3a2b3c',edge:'#07050a',ink:'light'},         // marquee gold at night
+    Northwest:{room:'#d3e3da',glow:'#7fb7a0',glow2:'#f4f8f5',floor:'#eef5f0',edge:'#3d6b5c',ink:'dark'},      // evergreen and mist
+    Southeast:{room:'#ebe0c0',glow:'#d9a74a',glow2:'#a8cfc4',floor:'#f7f1df',edge:'#6f7f52',ink:'dark'},      // golden moss, river light
+    Other:{room:'#f6f7f6',glow:'#ffd9a8',glow2:'#ffffff',floor:'#ffffff',edge:'#8a9596',ink:'dark'}};
+  var SONGS=null,songKey=new URLSearchParams(location.search).get('song');
+  fetch('../song/songs.json').then(function(r){return r.json()}).then(function(j){SONGS=j;tone()}).catch(function(){});
+  function deckOf(){try{return window.parent!==window&&window.parent.deck}catch(e){return null}}
+  function playing(){if(songKey)return songKey;var d=deckOf();if(!d||!d.on())return null;var m=(d.src()||'').match(/audio\/([^/?#]+)\.m4a/);return m?decodeURIComponent(m[1]):null}
+  var toneNow='';
+  function tone(){var k=playing(),w=k&&SONGS&&(SONGS[k]||SONGS[k.replace(/-.*/,'')]);w=w&&w.w;
+    var t=w?{room:w.room,glow:w.glow,glow2:w.glow2,floor:w.floor,edge:w.edge,ink:w.ink}:(TONES[up[curI]&&up[curI].reg]||TONES.Other);
+    var id=JSON.stringify(t);if(id===toneNow)return;toneNow=id;var r=document.documentElement.style;
+    r.setProperty('--room',t.room);r.setProperty('--glow',t.glow);r.setProperty('--glow2',t.glow2);r.setProperty('--floor',t.floor);r.setProperty('--edge',t.edge);
+    r.setProperty('--tx',t.ink==='light'?'#f3efe8':'#141617');
+    var m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.room}
+  setInterval(tone,1000);
+  /* with a song on, the room breathes with the record instead of on its own */
+  var br=document.getElementById('breath');(function lv(){var d=deckOf();if(d&&d.on()&&!d.paused()){br.style.animation='none';br.style.opacity=(.2+Math.min(1,d.level()*1.6)*.6).toFixed(2)}else if(br.style.animation==='none'){br.style.animation='';br.style.opacity=''}requestAnimationFrame(lv)})();
+  /* the turquoise line is the road, city to city in date order; warm from here to the next show */
+  var road=world.insert('g','g:last-child');
+  var seq=up.map(function(x){return proj([GEO[x.c][1],GEO[x.c][0]])}).filter(function(p,i,a){return !i||p[0]!==a[i-1][0]||p[1]!==a[i-1][1]});
+  road.append('path').attr('class','road').attr('d',d3.line().curve(d3.curveCatmullRom.alpha(.5))(seq));
   /* regions */
   var regs=['All'];up.forEach(function(x){if(regs.indexOf(x.reg)<0)regs.push(x.reg)});
   var chips=d3.select('#chips').selectAll('button').data(regs).join('button').attr('class','chip').attr('type','button')
@@ -206,7 +279,7 @@ function build(SHOWS,GEO,us){
       '<div class="step"><button type="button" id="prev" aria-label="Earlier show"'+(i?'':' disabled')+'>&larr; '+(i?shortOf(up[i-1]):'')+'</button>'+
       '<span>'+(i+1)+' / '+up.length+'</span>'+
       '<button type="button" id="next" aria-label="Next show"'+(i<up.length-1?'':' disabled')+'>'+(i<up.length-1?shortOf(up[i+1]):'')+' &rarr;</button></div>';
-    card.classList.add('on');card.classList.remove('up','dn');if(anim&&!calm){void card.offsetWidth;card.classList.add(anim)}
+    tone();    card.classList.add('on');card.classList.remove('up','dn');if(anim&&!calm){void card.offsetWidth;card.classList.add(anim)}
     if(fly){var p=proj([GEO[x.c][1],GEO[x.c][0]]),f=frame(),k=Math.max(K,4.2),t=d3.zoomIdentity.translate((f.x0+f.x1)/2-p[0]*k,(f.y0+f.y1)/2-p[1]*k).scale(k);
       (calm?svg:svg.transition().duration(1300).ease(d3.easeCubicInOut)).call(zoom.transform,t)}}
   function shortOf(x){var d=D(x.s);return M[d.getMonth()]+' '+d.getDate()+' · '+x.c.replace(/, ..$/,'').toUpperCase()}
