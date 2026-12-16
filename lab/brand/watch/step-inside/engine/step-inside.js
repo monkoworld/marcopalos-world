@@ -17,9 +17,9 @@ document.body.insertAdjacentHTML('afterbegin',`<canvas id="world"></canvas><canv
 <div class="screen" id="screen"><video id="v" playsinline preload="auto" src="${C.video}" poster="${C.poster||''}"></video></div>
 <canvas id="over"></canvas><canvas id="fore"></canvas><div id="bloom"></div><div class="vig"></div><div id="dark"></div>
 <div class="lights">House lights down</div>
-<div class="ui"><div class="top"><a class="kc sm bare" href="${C.back||'../../'}">← Wall</a><button id="sound" class="kc sm bare">Sound on</button></div>
+<div class="ui"><div class="top"><a class="kc sm bare glass" href="${C.back||'../../'}">← Wall</a><button id="sound" class="kc sm bare glass">Sound on</button></div>
 <div class="turn">Turn your phone sideways to step all the way inside</div><div class="cue" id="cue"></div>
-<button class="go kc" id="go" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg><span>Play</span></button>
+<button class="go kc glass" id="go" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg><span>Play</span></button>
 <div class="bar" id="bar"><i id="pg"></i></div><div class="title"><b>${C.title||''}</b><span>${C.sub||'Step inside'}</span></div></div>`);
 const $=id=>document.getElementById(id),v=$('v'),SC=$('screen');
 if(C.vertical)document.body.classList.add('vert'); // 9:16 film: tall screen, walls left/right when wide, above/below on an upright phone
@@ -358,7 +358,7 @@ let WL=[],wOn=!!C.words,wIdx=-2,wLine=null,wKey='',wSide=0,wFrame=0;
 try{if(localStorage.getItem('si-words')==='0')wOn=false}catch(e){}
 if(Q.get('words')==='0')wOn=false;
 if(C.words){fetch(C.words).then(r=>r.json()).then(j=>{WL=j}).catch(()=>{});
- const b=document.createElement('button');b.id='wordsBtn';b.className='kc sm bare';b.textContent=wOn?'Words off':'Words on';
+ const b=document.createElement('button');b.id='wordsBtn';b.className='kc sm bare glass';b.textContent=wOn?'Words off':'Words on';
  document.querySelector('.top').insertBefore(b,$('sound'));
  b.onclick=()=>{wOn=!wOn;b.textContent=wOn?'Words off':'Words on';try{localStorage.setItem('si-words',wOn?'1':'0')}catch(e){};clearLine(true);wIdx=-2}}
 const WF={sand:1,mist:1,wave:1,wood:1,neon:1,stars:1,warm:1,paren:1}; // one typeface (Jost); each place shows in color and motion

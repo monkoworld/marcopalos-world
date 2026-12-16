@@ -14,9 +14,9 @@ document.body.insertAdjacentHTML('afterbegin',`<canvas id="world"></canvas><canv
 <div class="screen" id="screen"><video id="v" playsinline preload="auto" src="${C.video}" poster="${C.poster||''}"></video></div>
 <canvas id="over"></canvas><canvas id="fore"></canvas><div id="bloom"></div><div class="vig"></div><div id="dark"></div>
 <div class="lights">House lights down</div>
-<div class="ui"><div class="top"><a href="${C.back||'../../'}">← Wall</a><span class="who"><i></i><span id="count">14</span>&nbsp;watching</span><button id="sound">Sound on</button></div>
+<div class="ui"><div class="top"><a class="kc sm bare glass" href="${C.back||'../../'}">← Wall</a><button id="sound" class="kc sm bare glass">Sound on</button></div>
 <div class="turn">Turn your phone sideways for the full film</div><div class="cue" id="cue"></div>
-<button class="go" id="go" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg></button>
+<button class="go kc glass" id="go" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg><span>Play</span></button>
 <div class="bar" id="bar"><i id="pg"></i></div><div class="title"><b>${C.title||''}</b><span>${C.sub||'Step inside'}</span></div></div>`);
 const $=id=>document.getElementById(id),v=$('v'),SC=$('screen');
 const cv={},cx={};['world','near','land','spill','fx','over','fore'].forEach(k=>{cv[k]=$(k);cx[k]=cv[k].getContext('2d')});
@@ -124,8 +124,8 @@ const me={x:0,y:0,tx:0,ty:0,glow:0,label:0,ph:0};let meInit=false,lastPtr=-1e9;
 function outsideScreen(c,pad){if(c.x>scr.x-pad&&c.x<scr.x+scr.w+pad&&c.y>scr.y-pad&&c.y<scr.y+scr.h+pad){
  const dl=c.x-scr.x,dr=scr.x+scr.w-c.x,dt=c.y-scr.y,db=scr.y+scr.h-c.y,m=Math.min(dl,dr,dt,db);
  if(m===dl)c.tx=scr.x-pad-R()*60;else if(m===dr)c.tx=scr.x+scr.w+pad+R()*60;else if(m===dt)c.ty=scr.y-pad-R()*40;else c.ty=scr.y+scr.h+pad+R()*40}}
-setInterval(()=>{if(Q.get('crowd'))return;const n=crowdN+(R()<.5?-1:1);if(n>=8&&n<=22){crowdN=n;if(n-1>crowd.length){const c={ph:R()*6,sp:.15+R()*.25,glow:0};place(c);crowd.push(c)}else crowd.pop()}$('count').textContent=crowdN},9000);
-$('count').textContent=crowdN;
+setInterval(()=>{if(Q.get('crowd'))return;const n=crowdN+(R()<.5?-1:1);if(n>=8&&n<=22){crowdN=n;if(n-1>crowd.length){const c={ph:R()*6,sp:.15+R()*.25,glow:0};place(c);crowd.push(c)}else crowd.pop()}const ce=$('count');if(ce)ce.textContent=crowdN},9000);
+
 
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=(e.clientX/w-.5);my=(e.clientY/h-.5);me.tx=e.clientX;me.ty=e.clientY;lastPtr=performance.now()});
 addEventListener('deviceorientation',e=>{if(e.gamma!=null){mx=Math.max(-.5,Math.min(.5,e.gamma/60));my=Math.max(-.5,Math.min(.5,(e.beta-45)/80))}});
