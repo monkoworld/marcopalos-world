@@ -17,7 +17,7 @@ document.body.insertAdjacentHTML('afterbegin',`<canvas id="world"></canvas><canv
 <div class="screen" id="screen"><video id="v" playsinline preload="auto" src="${C.video}" poster="${C.poster||''}"></video></div>
 <canvas id="over"></canvas><canvas id="fore"></canvas><div id="bloom"></div><div class="vig"></div><div id="dark"></div>
 <div class="lights">House lights down</div>
-<div class="ui"><div class="top"><a href="${C.back||'../../'}">← Wall</a><span class="who"><i></i><span id="count">14</span>&nbsp;watching</span><button id="sound">Sound on</button></div>
+<div class="ui"><div class="top"><a href="${C.back||'../../'}">← Wall</a><button id="sound">Sound on</button></div>
 <div class="turn">Turn your phone sideways to step all the way inside</div><div class="cue" id="cue"></div>
 <button class="go" id="go" aria-label="Play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg></button>
 <div class="bar" id="bar"><i id="pg"></i></div><div class="title"><b>${C.title||''}</b><span>${C.sub||'Step inside'}</span></div></div>`);
@@ -185,8 +185,8 @@ const me={x:0,y:0,tx:0,ty:0,glow:0,label:0,ph:0};let meInit=false,lastPtr=-1e9;
 function outsideScreen(c,pad){if(c.x>scr.x-pad&&c.x<scr.x+scr.w+pad&&c.y>scr.y-pad&&c.y<scr.y+scr.h+pad){
  const dl=c.x-scr.x,dr=scr.x+scr.w-c.x,dt=c.y-scr.y,db=scr.y+scr.h-c.y,m=Math.min(dl,dr,dt,db);
  if(m===dl)c.tx=scr.x-pad-R()*60;else if(m===dr)c.tx=scr.x+scr.w+pad+R()*60;else if(m===dt)c.ty=scr.y-pad-R()*40;else c.ty=scr.y+scr.h+pad+R()*40}}
-setInterval(()=>{if(Q.get('crowd'))return;const n=crowdN+(R()<.5?-1:1);if(n>=8&&n<=22){crowdN=n;if(n-1>crowd.length){const c={ph:R()*6,sp:.15+R()*.25,glow:0};place(c);crowd.push(c)}else crowd.pop()}$('count').textContent=crowdN},9000);
-$('count').textContent=crowdN;
+setInterval(()=>{if(Q.get('crowd'))return;const n=crowdN+(R()<.5?-1:1);if(n>=8&&n<=22){crowdN=n;if(n-1>crowd.length){const c={ph:R()*6,sp:.15+R()*.25,glow:0};place(c);crowd.push(c)}else crowd.pop()}const ce=$('count');if(ce)ce.textContent=crowdN},9000);
+{const ce=$('count');if(ce)ce.textContent=crowdN}
 
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=(e.clientX/w-.5);my=(e.clientY/h-.5);me.tx=e.clientX;me.ty=e.clientY;lastPtr=performance.now()});
 addEventListener('deviceorientation',e=>{if(e.gamma!=null){mx=Math.max(-.5,Math.min(.5,e.gamma/60));my=Math.max(-.5,Math.min(.5,(e.beta-45)/80))}});
@@ -371,7 +371,9 @@ try{document.fonts.addEventListener('loadingdone',()=>{WC={};wKey=''})}catch(e){
 function wZones(loud){const g=Math.max(12,Math.min(w,h)*.025); // words hug the film so the eye never travels far; only the hooks reach out
  if(w>h*1.05){const room=scr.x-2*g,bw=Math.min(room,loud?Math.max(scr.w*1.25,300):Math.max(scr.w*.85,220)),top=loud?scr.y+scr.h*.12:scr.y+scr.h*.26,hh=loud?scr.h*.76:scr.h*.48;
   return{wide:true,z:[{x:scr.x-g-bw,y:top,w:bw,h:hh,al:'r'},{x:scr.x+scr.w+g,y:top,w:bw,h:hh,al:'l'}]}}
- return{wide:false,z:[{x:g,y:g*2.2,w:w-2*g,h:scr.y-g*3.2},{x:g,y:scr.y+scr.h+g,w:w-2*g,h:h-(scr.y+scr.h)-g*2}]}}
+ /* phone upright: keep the top words below the buttons and the bottom words above the title and progress bar */
+ const t0=Math.max(g*2.2,58),b0=Math.max(g*2,130);
+ return{wide:false,z:[{x:g,y:t0,w:w-2*g,h:Math.max(40,scr.y-g-t0)},{x:g,y:scr.y+scr.h+g,w:w-2*g,h:Math.max(40,h-(scr.y+scr.h)-g-b0)}]}}
 function clearLine(now){if(!wLine)return;const el=wLine.el;wLine=null;if(now){el.remove();return}el.classList.add('out');setTimeout(()=>el.remove(),1300)}
 function pack(words,zone,f,cap,extra,sty){ // biggest size where the words fit the zone in rows
  let fs=cap;for(let k=0;k<40;k++){const lh=fs*(f[2]?.98:1.1),rows=[];let row=[],rw=0;const gap=fs*.32;
