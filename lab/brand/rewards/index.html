@@ -150,21 +150,13 @@ h1{margin-top:16px;font-weight:300;font-size:clamp(26px,7vw,34px);letter-spacing
 .st input{width:100%;height:40px;padding:0 2px;border:0;border-bottom:1px solid rgba(31,35,36,.35);background:transparent;font:16px 'Courier Prime','Courier New',monospace;color:#1f2324;border-radius:0}
 .st input:focus{outline:none;border-bottom-color:var(--acc)}
 .st input::placeholder{color:rgba(31,35,36,.4)}
-.homes{margin-top:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
-.pic{position:relative;display:block;width:100%;aspect-ratio:10/7;overflow:hidden;border:5px solid #fff;box-shadow:0 1px 0 rgba(0,0,0,.05),0 12px 18px -12px rgba(60,40,10,.55)}
-.pic>svg{position:absolute;inset:0;width:100%;height:100%}
-.pic .on{position:absolute;width:44%;aspect-ratio:1}
-.pic .on svg{width:100%;height:100%;display:block}
-.home{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-.home b{margin-top:9px}
-.home:hover .pic,.home:focus-visible .pic{box-shadow:0 0 0 2px var(--acc),0 12px 18px -12px rgba(60,40,10,.55)}
-.home b{font:500 10.5px/1.2 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
-.home span{margin-top:4px;font-family:'Courier Prime','Courier New',monospace;font-size:12px;line-height:1.35;color:#5f6869}
+.homes{margin-top:10px}
+.home{all:unset;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px;width:100%;padding:13px 0;border-top:1px solid rgba(31,35,36,.1)}
+.home:last-child{border-bottom:1px solid rgba(31,35,36,.1)}
+.home i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent);transform:translateY(-1px)}
+.home b{font:500 11px/1 Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.home span{flex-basis:100%;margin-top:6px;padding-left:19px;font-family:'Courier Prime','Courier New',monospace;font-size:13px;color:#5f6869}
 .home:hover b,.home:focus-visible b{color:var(--acc)}
-.pic.big{margin-top:-4px;transform:rotate(.8deg)}
-.pic.big .on{width:40%;opacity:0;transform:translateY(-18px) scale(1.12)}
-.mo[data-step=saved] .pic.big .on{animation:land 1.2s .7s cubic-bezier(.2,.7,.2,1) forwards}
-@keyframes land{to{opacity:1;transform:none}}
 .sig{margin-top:10px;font-family:var(--hand);font-size:26px;color:#8a4b3d}
 
 /* arriving from a friend's link */
@@ -280,8 +272,7 @@ h1{margin-top:16px;font-weight:300;font-size:clamp(26px,7vw,34px);letter-spacing
        <div class="homes" id="homes"></div>
       </div>
       <div class="st st-saved">
-       <div class="pic big" id="shelf"></div>
-       <div class="k" id="savedto" style="margin-top:16px">Filed in your guitar case</div>
+       <div class="k" id="savedto">Filed in your guitar case</div>
        <p class="tw">Every badge you save opens up a little more of this place. Keep exploring. There's more tucked away in here than it looks.</p>
        <div class="sig">~Marco</div>
        <div class="acts"><button class="ink" id="explore">Keep exploring</button><div class="taps"><button class="tap" id="again2"><i></i>Play it again</button></div></div>
@@ -412,18 +403,16 @@ $('leave').onclick=()=>{const on=mode&&!ph.classList.contains('end');if(on&&LAST
 $('stay').onclick=()=>ph.classList.remove('hold-on');
 $('go').onclick=()=>{reset();toast('Mockup: back to the records')};
 const HOMES={guitar:{name:'Guitar case',sub:'stickers, peeled and pressed'},road:{name:'Road case',sub:'tour stickers, city by city'},sleeve:{name:'Record sleeve',sub:'stamped like liner notes'},jacket:{name:'Jacket',sub:'patches, sewn on'}};
-const pic=(k,land)=>`<span class="pic${land?' big':''}">${HOME.art(k)}<span class="on" style="left:${HOME.at[k][0]}%;top:${HOME.at[k][1]}%">${BADGE[sc]()}</span></span>`;
-const drawHomes=()=>{$('homes').innerHTML=Object.entries(HOMES).map(([k,h])=>`<button class="home" data-h="${k}">${pic(k)}<b>${h.name}</b><span>${h.sub}</span></button>`).join('');
- document.querySelectorAll('.home').forEach(b=>b.onclick=()=>pickHome(b.dataset.h))};
+$('homes').innerHTML=Object.entries(HOMES).map(([k,h])=>`<button class="home" data-h="${k}"><i></i><b>${h.name}</b><span>${h.sub}</span></button>`).join('');
 const step=v=>$('mo').dataset.step=v;
 let home=null;
 $('keep').onclick=()=>step('email');
 $('notnow').onclick=()=>step('earn');
-$('ef').addEventListener('submit',e=>{e.preventDefault();const v=$('em2').value.trim();if(!/.+@.+\..+/.test(v)){toast('Mockup: type any email to continue');return}drawHomes();step('where')});
-function pickHome(k){home=k;const h=HOMES[home];$('shelf').innerHTML=HOME.art(k)+`<span class="on" style="left:${HOME.at[k][0]}%;top:${HOME.at[k][1]}%">${BADGE[sc]()}</span>`;
+$('ef').addEventListener('submit',e=>{e.preventDefault();const v=$('em2').value.trim();if(!/.+@.+\..+/.test(v)){toast('Mockup: type any email to continue');return}step('where')});
+document.querySelectorAll('.home').forEach(b=>b.onclick=()=>{home=b.dataset.h;const h=HOMES[home];
  $('savedto').textContent='Filed in your '+h.name.toLowerCase();
  $('savebox').textContent='Saved to your '+h.name.toLowerCase()+'. Keep exploring.';
- step('saved')}
+ step('saved')});
 $('again2').onclick=()=>start(mode==='au');
 
 /* a friend's link: who sent you, your guest badge, a gift */
