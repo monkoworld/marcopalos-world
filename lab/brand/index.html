@@ -67,6 +67,20 @@ body.songing .spin{animation-duration:1.3s}
 .key.lock{transform:translateY(3px);color:var(--ink);background:linear-gradient(180deg,#fffaf2,#f6efe4);box-shadow:inset 0 1px 0 #fff,0 1px 0 var(--lip),0 1px 2px rgba(0,0,0,.35)}
 .key.lock .lamp{background:var(--amber);box-shadow:0 0 6px 1px rgba(255,180,106,.85)}
 .key:focus-visible,.spk:focus-visible{outline:2px solid var(--tqd);outline-offset:2px}
+/* now playing: the deck says the song's name, and pause and stop sit right beside it */
+.np{display:none;gap:5px}
+body.songon .np{display:flex}
+body.songon .win{cursor:pointer}
+body.songon .room-name{color:#ffd9a8}
+body.songon .room-name:before{content:"NOW PLAYING  ";color:#8a9596}
+/* while a song plays the reels slide right so its name has room */
+.reel,.tape{transition:left .6s cubic-bezier(.4,0,.2,1),right .6s cubic-bezier(.4,0,.2,1)}
+body.songon .reel.l{left:calc(100% - 66px)}body.songon .reel.r{left:calc(100% - 30px)}
+body.songon .tape{left:calc(100% - 53px);right:17px}
+body.songon .room-name{max-width:calc(100% - 82px)}
+@media(max-width:600px){body.songon .room-name:before{content:none}}
+.npb .pl{display:none}.npb.paused .pl{display:inline}.npb.paused .ps{display:none}
+.npb .pl,#nps rect{fill:currentColor;stroke:none}
 @media(min-width:701px){.dockwrap{padding-bottom:22px}.deck{max-width:480px}.beam{bottom:112px}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
 </style>
@@ -86,6 +100,7 @@ body.songing .spin{animation-duration:1.3s}
         <span class="tape"></span>
         <span class="reel r"><span class="pack" id="pr"></span><span class="drive"><span class="spin"><span class="hub"></span></span></span></span>
       </div>
+      <span class="np" id="np"><button class="spk npb" id="npp" type="button" aria-label="Pause the song"><svg viewBox="0 0 24 24"><path class="ps" d="M9 6v12M15 6v12"/><path class="pl" d="M8 5.5v13l10-6.5z"/></svg></button><button class="spk npb" id="nps" type="button" aria-label="Stop the song"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg></button></span>
       <button class="spk" id="spk" aria-pressed="false" aria-label="Room sound">
         <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="off" d="M16.5 9.5l5 5m0-5l-5 5"/></svg>
       </button>
@@ -109,7 +124,7 @@ var ROOMS={
   home:{path:'lab/brand/home/',alt:'',n:0,label:'Home'},
   music:{path:'lab/brand/music/',alt:'music/',n:112,label:'Listen'},
   watch:{path:'lab/brand/watch/',alt:'watch/',n:236,label:'Watch'},
-  shows:{path:'shows/',n:358,label:'Shows'},
+  shows:{path:'lab/brand/shows/',alt:'shows/',n:358,label:'Shows'},
   story:{path:'story/',n:471,label:'Story'}
 };
 var END=520;
@@ -223,28 +238,21 @@ function settle(k){k.classList.add('lock');
 function popUp(k){k.classList.remove('lock');if(calm)return;
   k.animate([{transform:LOCK,boxShadow:SH_LOCK},{transform:'translateY(-1.4px)',boxShadow:SH_REST,offset:.55},{transform:'translateY(.4px)',offset:.8},{transform:REST,boxShadow:SH_REST}],{duration:180,easing:'cubic-bezier(.2,.8,.3,1)'})}
 
-/* ---------- rooms change like a projector: old one washes out, new one warms up ---------- */
+/* ---------- rooms ease into each other: the old one settles back and dims while the new one fades up, no flash ---------- */
 function swapRoom(from,to,dir){
   var old=frames[from],nu=frameFor(to),deeper=dir>0;
-  var started=performance.now();
-  if(old&&!calm)old.animate([{transform:'scale(1)',opacity:1,filter:'brightness(1) sepia(0)'},{transform:deeper?'scale(1.07)':'scale(.94)',opacity:0,filter:'brightness(1.45) sepia(.35)'}],{duration:340,easing:'cubic-bezier(.4,0,.7,.4)',fill:'forwards'});
-  if(!calm){beam.animate([{opacity:0,transform:'scaleY(1)'},{opacity:1,transform:'scaleY(1.04)',offset:.3},{opacity:0,transform:'scaleY(1)'}],{duration:1000,easing:'ease-out'});
-    splice.animate([{opacity:0},{opacity:.62,offset:.25},{opacity:0}],{duration:120,delay:160,easing:'linear'})}
-  /* wait for a room that hasn't loaded yet, but never more than 1.6 s: the lamp glows while it threads */
+  if(old&&!calm)old.animate([{opacity:1,transform:'scale(1)'},{opacity:.88,transform:deeper?'scale(1.01)':'scale(.99)'}],{duration:300,easing:'ease-out',fill:'forwards'});
+  /* wait for a room that hasn't loaded yet, but never more than 1.6 s */
   var wait=Promise.race([nu.ready,new Promise(function(r){setTimeout(r,1600)})]);
   return wait.then(function(){
-    var gap=Math.max(0,(calm?0:170)-(performance.now()-started));
-    return new Promise(function(r){setTimeout(r,gap)});
-  }).then(function(){
-    nu.hidden=false;wake(to);syncTitle();
-    var finish=function(){if(old&&old!==nu){old.hidden=true;old.getAnimations().forEach(function(x){x.cancel()});sleep(from)}nu.getAnimations().forEach(function(x){x.cancel()});nu.style.opacity=1};
-    if(calm){nu.style.opacity=0;nu.animate([{opacity:0},{opacity:1}],{duration:220,fill:'forwards'}).onfinish=finish;return}
-    nu.animate([
-      {opacity:0,transform:(deeper?'scale(.965)':'scale(1.05)'),filter:'brightness(1.75) sepia(.45) saturate(.6) blur(6px)'},
-      {opacity:1,transform:(deeper?'scale(.985)':'scale(1.02)')+' translateY(-1.5px)',filter:'brightness(1.25) sepia(.22) saturate(.85) blur(2px)',offset:.28},
-      {transform:'scale(.995) translateY(1px)',filter:'brightness(1.06) sepia(.08) saturate(.96) blur(.4px)',offset:.55},
-      {opacity:1,transform:'scale(1) translateY(0)',filter:'brightness(1) sepia(0) saturate(1) blur(0)'}],
-      {duration:720,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'}).onfinish=finish;
+    nu.hidden=false;nu.style.zIndex=2;if(old)old.style.zIndex=1;wake(to);syncTitle();
+    var D=calm?240:950;
+    var finish=function(){if(old&&old!==nu){old.hidden=true;old.getAnimations().forEach(function(x){x.cancel()});old.style.zIndex='';sleep(from)}nu.getAnimations().forEach(function(x){x.cancel()});nu.style.opacity=1;nu.style.zIndex=''};
+    if(old&&!calm)old.animate([{opacity:.88},{opacity:0}],{duration:D,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+    var a=nu.animate(calm?[{opacity:0},{opacity:1}]:[
+      {opacity:0,transform:deeper?'scale(.985)':'scale(1.015)'},
+      {opacity:1,transform:'scale(1)'}],{duration:D,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+    return new Promise(function(r){a.onfinish=function(){finish();r()}});
   });
 }
 
@@ -267,8 +275,8 @@ function go(to,fromUser,fromRoom){
       settle(k);S.latch();
       setTimeout(function(){
         dir>0?S.play():S.rewind();
-        spinReels(dir,dir>0?900:720);setCounter(ROOMS[to].n,900);setPacks(ROOMS[to].n);
-        document.getElementById('rn').textContent=ROOMS[to].label;
+        spinReels(dir,dir>0?900:720);if(!songOn){setCounter(ROOMS[to].n,900);setPacks(ROOMS[to].n);
+        document.getElementById('rn').textContent=ROOMS[to].label}
         swapRoom(from,to,dir).then(function(){setTimeout(function(){busy=false;if(queued){var q=queued;queued=null;go(q[0],q[1])}},calm?0:200)});
       },calm?0:30);
     },Math.max(0,80-(performance.now()-downAt)));
@@ -300,7 +308,7 @@ function sgTo(v,secs){if(sg){var t=A.currentTime;sg.gain.cancelScheduledValues(t
 /* iPhone/iPad: a song routed through Web Audio plays fast and high when the phone's sample rate flips (other videos starting, swiping Home). Keep the song a plain audio element there. */
 var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function songLevel(){if(!songOn)return 0;if(!an){if(song.paused)return 0;var t=song.currentTime||0;return .32+.12*Math.sin(t*2.1)+.06*Math.sin(t*5.3)}an.getByteFrequencyData(anBuf);var s=0;for(var i=2;i<42;i++)s+=anBuf[i];return s/(40*255)}
-function songStop(quiet){if(!songOn)return;songOn=false;clearInterval(songT);document.body.classList.remove('songing');
+function songStop(quiet){if(!songOn)return;songOn=false;clearInterval(songT);document.body.classList.remove('songing','songon');
   if(!quiet)S.rewind();sgTo(0,.45);setTimeout(function(){if(!songOn)song.pause()},520);
   document.getElementById('rn').textContent=ROOMS[cur].label;setCounter(ROOMS[cur].n,500);setPacks(ROOMS[cur].n);
   try{if(!amb.paused)amb.volume=.55}catch(e){}}
@@ -310,7 +318,7 @@ function songPlay(o){audio();try{if(navigator.audioSession)navigator.audioSessio
   if(A&&!sg&&!IOS){try{var ms=A.createMediaElementSource(song);sg=A.createGain();an=A.createAnalyser();an.fftSize=256;an.smoothingTimeConstant=.82;anBuf=new Uint8Array(an.frequencyBinCount);ms.connect(sg);sg.connect(an);an.connect(A.destination)}catch(e){sg=null;an=null}}
   if(sg)sg.gain.value=0;else song.volume=0;
   var pr=song.play();if(pr&&pr.catch)pr.catch(function(){});
-  S.play();spinReels(1,900);document.body.classList.add('songing');document.getElementById('rn').textContent=o.title;
+  S.play();spinReels(1,900);document.body.classList.add('songing','songon');document.getElementById('rn').textContent=o.title;
   setTimeout(function(){if(songOn)sgTo(1,1.6)},380);
   try{if(!amb.paused)amb.volume=.12}catch(e){}
   songT=setInterval(function(){var t=Math.floor(song.currentTime||0),d=song.duration||1;setCounter(Math.min(999,t),300);
@@ -323,10 +331,29 @@ window.deck={play:songPlay,stop:function(q){songEnd=null;songPace(0);songStop(q)
   paused:function(){return songOn&&song.paused},src:function(){return songOn?song.src:''},dur:function(){return song.duration||0},level:songLevel,on:function(){return songOn},time:function(){return song.currentTime||0},pace:songPace};
 
 
+/* now-playing buttons: pause or play, stop; tap the song's name to go pick another track */
+(function(){var pp=document.getElementById('npp'),st=document.getElementById('nps'),win=document.querySelector('.win');
+  function sync(){var p=song.paused;pp.classList.toggle('paused',p);pp.setAttribute('aria-label',p?'Play the song':'Pause the song')}
+  song.addEventListener('play',sync);song.addEventListener('pause',sync);
+  pp.addEventListener('click',function(){tick();if(deck.paused())deck.resume();else deck.pause();sync()});
+  st.addEventListener('click',function(){tick();deck.stop()});
+  win.addEventListener('click',function(){if(deck.on()&&cur!=='music'){audio();go('music',true)}});
+})();
 /* a film steps inside as a layer over the whole site, so the record waits underneath */
-window.__film=function(url){window.__filmClose();var f=document.createElement('iframe');f.id='filmLayer';f.src=url;f.allow='autoplay; fullscreen; encrypted-media; accelerometer; gyroscope';f.setAttribute('allowfullscreen','');
-  f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483000;background:#000;opacity:0;transition:opacity .6s ease';document.body.appendChild(f);requestAnimationFrame(function(){f.style.opacity=1})};
-window.__filmClose=function(){var f=document.getElementById('filmLayer');if(!f)return;f.id='';try{[].forEach.call(f.contentDocument.querySelectorAll('video,audio'),function(v){v.pause()})}catch(e){}f.style.opacity=0;setTimeout(function(){f.remove()},600)};
+window.__film=function(url){window.__filmClose(true);
+  /* house lights go down first, then the film's world fades up out of the dark once it has loaded */
+  var veil=document.createElement('div');veil.id='filmVeil';veil.style.cssText='position:fixed;inset:0;z-index:2147482999;background:#0b0d0e;opacity:0;transition:opacity .8s cubic-bezier(.4,0,.2,1)';document.body.appendChild(veil);
+  var f=document.createElement('iframe');f.id='filmLayer';f.allow='autoplay; fullscreen; encrypted-media; accelerometer; gyroscope';f.setAttribute('allowfullscreen','');
+  f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483000;background:transparent;opacity:0;transition:opacity 1.2s cubic-bezier(.4,0,.2,1)';
+  var shown=false,up=function(){if(shown||!f.isConnected)return;shown=true;f.style.opacity=1};
+  f.addEventListener('load',function(){setTimeout(up,350)},{once:true});setTimeout(up,3500);
+  requestAnimationFrame(function(){veil.style.opacity=1;setTimeout(function(){f.src=url;document.body.appendChild(f)},calm?0:500)})};
+window.__filmClose=function(now){var f=document.getElementById('filmLayer'),veil=document.getElementById('filmVeil');if(f){f.id='';try{[].forEach.call(f.contentDocument.querySelectorAll('video,audio'),function(v){v.pause()})}catch(e){}}
+  if(veil)veil.id='';
+  if(now){if(f)f.remove();if(veil)veil.remove();return}
+  /* the world fades back to dark, then the house lights come up on the wall */
+  if(f){f.style.transition='opacity .9s cubic-bezier(.4,0,.2,1)';f.style.opacity=0}
+  setTimeout(function(){if(f)f.remove();if(veil){veil.style.transition='opacity 1s cubic-bezier(.4,0,.2,1)';veil.style.opacity=0;setTimeout(function(){veil.remove()},1050)}},f?900:0)};
 /* the record plays on as you move between rooms. A film with sound takes over; when it's done, the record picks back up */
 (function(){var held=null;
   function vids(win,out){try{[].forEach.call(win.document.querySelectorAll('video'),function(v){out.push(v)});for(var i=0;i<win.frames.length;i++)vids(win.frames[i],out)}catch(e){}return out}
