@@ -1,3 +1,4 @@
+@import url(../../../keys.css);
 /* Step inside engine styles. Shared by every film page. */
 :root{--ink:#f3efe8;--bg:#060a14}
 *{box-sizing:border-box;margin:0}
@@ -33,9 +34,9 @@ body.playing.idle .ui{opacity:0}
 .title{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom,0px));text-align:center;pointer-events:none}
 .title b{display:block;font:300 clamp(20px,3.4vw,34px)/1.1 Jost;letter-spacing:.24em;text-transform:uppercase;text-indent:.24em}
 .title span{display:block;margin-top:8px;font:500 10.5px/1 Jost;letter-spacing:.32em;text-transform:uppercase;opacity:.7}
-.go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:86px;height:86px;border-radius:50%;border:0;background:rgba(243,239,232,.92);color:#0b0f18;cursor:pointer;pointer-events:auto;box-shadow:0 0 0 10px rgba(243,239,232,.12),0 20px 60px rgba(0,0,0,.5);display:grid;place-items:center;transition:opacity .4s,transform .4s}
-.go svg{width:30px;height:30px;margin-left:5px}
-body.playing .go,body.pre .go{opacity:0;pointer-events:none;transform:translate(-50%,-50%) scale(.8)}
+.go{position:absolute;inset:0;margin:auto;width:max-content;cursor:pointer;pointer-events:auto;transition:opacity .4s,transform .4s}
+.go svg{width:14px!important;height:14px!important}
+body.playing .go,body.pre .go{opacity:0;pointer-events:none;transform:scale(.8)}
 .bar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:min(520px,80vw);height:3px;border-radius:2px;background:rgba(255,255,255,.15);pointer-events:auto;cursor:pointer}
 .bar:before{content:"";position:absolute;inset:-12px 0}
 .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);border-radius:2px;width:0}

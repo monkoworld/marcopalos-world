@@ -4,7 +4,8 @@
 <meta name="description" content="Every Marco Palos release, from A Place We Don't Know to Adventure of a Lifetime. Pull a record off the shelf and listen.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Marco Palos"><meta property="og:title" content="Music · Marco Palos"><meta property="og:description" content="Every Marco Palos release, from A Place We Don't Know to Adventure of a Lifetime. Pull a record off the shelf and listen."><meta property="og:url" content="https://monkoworld.github.io/marcopalos-world/music/"><meta property="og:image" content="https://monkoworld.github.io/marcopalos-world/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../icon.png">
-<link rel="stylesheet" href="../nav.css"><script src="../nav.js"></script><style>@media(max-width:700px){.room{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}}@media(hover:none){.mirror,.beam,.motes{display:none!important}.bob{animation:none!important}}</style><meta name="theme-color" content="#f6f7f6"></head><body>
+<link rel="stylesheet" href="../nav.css"><script src="../nav.js"></script><style>@media(max-width:700px){.room{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}}@media(hover:none){.mirror,.beam,.motes{display:none!important}.bob{animation:none!important}}</style><meta name="theme-color" content="#f6f7f6"><link rel="stylesheet" href="../lab/brand/keys.css">
+</head><body>
 <meta name="claude:search" content="Interactive record library for singer-songwriter Marco Palos, set in an endless white construct room. Fifteen releases stand on a glossy reflective floor along one turquoise line; glide across the shelf and the records lean out like flipping a crate, pinch into a 3D crate, then open a release with its vinyl sliding out, story, credits and listen links. Thin vinyl jackets show their edges and the disc inside as the view tilts with the phone or a drag. Song titles and lyric fragments float in the distance, like the white loading room in The Matrix.">
 <meta name="claude:viewport-fit-sides" content="cover">
 
@@ -84,7 +85,7 @@ header p{color:var(--mute);font-size:14px;letter-spacing:.06em}
 .cap .hint{color:var(--mute);font-size:15px;letter-spacing:.02em}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px));position:relative;z-index:5}
 .bar .count{color:var(--mute);font-size:14px;font-weight:500;flex:1}
-.seg{display:flex;gap:22px}
+.seg{display:flex;gap:8px}
 .seg button{background:none;border:0;padding:10px 0;font-weight:500;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);border-bottom:1.5px solid transparent}
 .seg button[aria-pressed=true]{color:var(--ink);border-color:var(--teal)}
 .arrows{display:flex;gap:8px;flex:1;justify-content:flex-end}
@@ -118,7 +119,7 @@ header p{color:var(--mute);font-size:14px;letter-spacing:.06em}
 .head h1{font-size:clamp(32px,4.2vw,60px);line-height:1.08;margin-top:10px;letter-spacing:.12em}
 .head h1.long{font-size:clamp(22px,2.8vw,38px);letter-spacing:.1em}
 .body{grid-area:body;padding-top:14px;max-width:520px}
-.tabs{display:flex;gap:22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
 .tabs button{background:none;border:0;border-bottom:1.5px solid transparent;padding:8px 0;font-weight:500;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--teal)}
 .pane{padding-top:14px}
@@ -163,8 +164,8 @@ header p{color:var(--mute);font-size:14px;letter-spacing:.06em}
 @keyframes eq{0%,100%{height:3px}50%{height:12px}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.4)}}
 .art{cursor:pointer}
-.more{white-space:nowrap;position:fixed;left:50%;bottom:calc(18px + var(--dock,0px) + env(safe-area-inset-bottom,0px));transform:translate(-50%,8px);z-index:26;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:20px;background:rgba(255,255,255,.92);box-shadow:0 6px 20px rgba(0,0,0,.12);font:500 11px/1 inherit;font-family:inherit;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .4s,transform .4s}
-.more.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.more{white-space:nowrap;position:fixed;left:0;right:0;margin:0 auto!important;width:max-content;bottom:calc(18px + var(--dock,0px) + env(safe-area-inset-bottom,0px));transform:translateY(8px);z-index:26;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:0;border-radius:20px;background:rgba(255,255,255,.92);box-shadow:0 6px 20px rgba(0,0,0,.12);font:500 11px/1 inherit;font-family:inherit;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);opacity:0;pointer-events:none;transition:opacity .4s,transform .4s}
+.more.show{opacity:1;transform:none;pointer-events:auto}
 .more span{display:inline-block;animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{0%,100%{transform:translateY(-1px)}50%{transform:translateY(3px)}}
 .fade{animation:fd .5s ease both}
@@ -240,14 +241,14 @@ header p{color:var(--mute);font-size:14px;letter-spacing:.06em}
   </div>
   <div class="bar">
     <span class="count">2021 to 2025 · Chapter One and the new chapter</span>
-    <div class="seg" role="group" aria-label="View"><button id="vShelf" aria-pressed="true">Shelf</button><button id="vCrate" aria-pressed="false">Crate</button></div>
-    <div class="arrows"><button id="prev" aria-label="Previous release">←</button><button id="next" aria-label="Next release">→</button></div>
+    <div class="seg" role="group" aria-label="View"><button id="vShelf" class="kc sm" aria-pressed="true">Shelf</button><button id="vCrate" class="kc sm" aria-pressed="false">Crate</button></div>
+    <div class="arrows"><button id="prev" class="kc ic" aria-label="Previous release">←</button><button id="next" class="kc ic" aria-label="Next release">→</button></div>
   </div>
 </div>
 <div id="thread" class="ln" aria-hidden="true"></div>
 
 <section class="det" id="det" hidden role="dialog" aria-modal="true" aria-labelledby="dt">
-  <div class="dtop"><button id="close">← Library</button><div class="nav"><button id="dprev" aria-label="Previous release">←</button><button id="dnext" aria-label="Next release">→</button></div></div>
+  <div class="dtop"><button id="close" class="kc">← Library</button><div class="nav"><button id="dprev" class="kc ic" aria-label="Previous release">←</button><button id="dnext" class="kc ic" aria-label="Next release">→</button></div></div>
   <div class="dg">
     <div class="artc"><div class="art" id="art"><div class="vinyl" id="vin"></div><div class="vsheen" aria-hidden="true"></div><div class="dcov" id="dcov"></div></div></div>
     <div class="head" id="head"></div>
@@ -255,7 +256,7 @@ header p{color:var(--mute);font-size:14px;letter-spacing:.06em}
     <div class="refc"><div class="dref"></div></div>
     <div class="body" id="body"></div>
   </div>
-  <button class="more" id="more" aria-label="More about this song">More <span>↓</span></button>
+  <button class="more kc sm bare" id="more" aria-label="More about this song">More <span>↓</span></button>
 </section>
 
 <section class="inside" id="ins" hidden role="dialog" aria-modal="true" aria-labelledby="it">
@@ -263,7 +264,7 @@ header p{color:var(--mute);font-size:14px;letter-spacing:.06em}
  <div class="glow"></div>
  <div class="iv"></div>
  <div class="it"><div class="mk" id="imk"></div><h2 id="it"></h2><i class="iln"></i><p id="ip"></p>
-  <div class="row"><a id="ilisten" href="#">Listen ↗</a><button id="iback">Back to the room</button></div></div>
+  <div class="row"><a id="ilisten" class="kc go" href="#">Listen ↗</a><button id="iback" class="kc">Back to the room</button></div></div>
 </section>
 <script>{
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -428,7 +429,7 @@ function dockInset(){try{if(window.top===window)return 0;const d=window.top.docu
  return Math.max(0,Math.round(y+innerHeight-d.getBoundingClientRect().top))}catch(e){return 0}}
 function setDock(){document.documentElement.style.setProperty('--dock',dockInset()+'px')}
 setDock();addEventListener('resize',setDock);
-det.addEventListener('scroll',()=>{const m=$('more');if(m&&det.scrollTop>40)m.classList.remove('on')},{passive:true});
+det.addEventListener('scroll',()=>{const m=$('more');if(m&&det.scrollTop>40)m.classList.remove('show')},{passive:true});
 $('more').onclick=()=>{const b=$('body');det.scrollTo({top:b.offsetTop-90,behavior:'smooth'})};
 /* credits as filed in DistroKid, per song (pulled Dec 16 2026) */
 const CR={"pleasant-dreams":[["Written by",["Marco Palos"]],["Produced by",["Marco Palos"]],["Played by",["Marco Palos (acoustic guitar, bass, background vocals)"]],["Engineering",["Marco Palos (mixing)","Luciano Vassao (mastering)"]]],"adventure":[["Written by",["Marco Palos","Mary Carr"]],["Produced by",["Marco Palos"]],["Played by",["Marco Palos (acoustic guitar, bass, piano)","Mary Carr (background vocals)"]],["Engineering",["Luciano Vassao (mastering)","Marco Palos (mixing)"]]],"time":[["Written by",["Marco Palos","Patrick Avalon"]],["Produced by",["Patrick Avalon","Marco Palos"]],["Played by",["Marco Palos (vocals, background vocals, piano, bass)","Patrick Avalon (synthesizer)","Vitor Melo (electric guitar)","Matt Tecu (drums)"]],["Engineering",["Patrick Avalon (mixing, mastering)","Trent Slatton (drums)"]],["Recorded at",["Little Desert House","Aeon Musik Studios, Los Angeles","Stagg Street Studios, Van Nuys"]],["Photo",["Marco Palos"]]],"forever-wild":[["Written by",["Marco Palos"]],["Produced by",["Marco Palos"]],["Played by",["Marco Palos (bass, guitar, background vocals)"]],["Engineering",["Ira Grylack (mixing, mastering)"]]],"irreplaceable":[["Written by",["Marco Palos"]],["Produced by",["Patrick Avalon","Marco Palos"]],["Played by",["Marco Palos (vocals, piano, bass)","Vitor Melo (electric guitar)","Anthony Ty Johnson (drums)"]],["Engineering",["Patrick Avalon (mixing, mastering)","Ira Grylack (engineer)"]],["Recorded at",["Stagg Street Studios, Van Nuys","Flying Pig Studios, Saranac Lake, NY","The Courtyard by Marriott, Lyndhurst, NJ, on tour with Louis Prima Jr."]]],"pieces-of-me":[["Written by",["Marco Palos"]],["Produced by",["Patrick Avalon","Marco Palos"]],["Played by",["Marco Palos (vocals, bass, piano, guitar)","Anthony Ty Johnson (drums)"]],["Strings",["Tyler Vrooman (arrangement)","Mary Eliza Keating (violin)","Laurann Angel Woods (violin)","Chris Woods (viola)","Susanna Cervantes (cello)"]],["Engineering",["Ryland Talamo (recording)","Patrick Avalon (mixing, mastering)","Tom Brooks (strings)"]],["Recorded at",["Aeon Musik Studios, Los Angeles","Tom Brooks Music, Riverside"]],["Photo",["Amanda Irvine"]]],"one-step-closer":[["Written by",["Marco Palos"]]],"again":[["Written by",["Marco Palos"]],["Produced by",["Patrick Avalon","Marco Palos"]],["Played by",["Marco Palos (vocals, saxophone, electric guitar, piano)","Stefanos Pandis (bass)","Matt Tecu (drums)"]],["Engineering",["Patrick Avalon (mixing, mastering)","Trent Slatton (drums)"]],["Recorded at",["Little Desert House","Stagg Street Studios, Van Nuys"]],["Photo",["Cameron McCormick"]]],"ghost":[["Written by",["Marco Palos"]],["Produced by",["Patrick Avalon","Marco Palos"]],["Played by",["Marco Palos (vocals, piano, bass)","Vitor Melo (electric guitar)","Matt Tecu (drums)"]],["Engineering",["Patrick Avalon (mixing, mastering)","Trent Slatton (drums)"]],["Recorded at",["Little Desert House","Stagg Street Studios, Van Nuys"]],["Photo",["Donnae Menchaca"]]],"waltz":[["Written by",["Marco Palos","Cameron McCormick"]],["Produced by",["Patrick Avalon","Marco Palos"]],["Played by",["Matt Tecu (drums)","Marco Palos (acoustic guitar, electric guitar, bass, vocals)"]],["Engineering",["Patrick Avalon (mixing, mastering)","Trent Slatton (drums)"]],["Recorded at",["Aeon Musik Studios, Los Angeles","Stagg Street Studios, Van Nuys"]]],"december":[["Written by",["Marco Palos"]],["Produced by",["Patrick Avalon","Marco Palos"]],["Played by",["Luca Pino (acoustic guitar)","Marco Palos (electric guitar, bass, background vocals, vocals)"]],["Engineering",["Patrick Avalon (mixing, mastering)"]],["Recorded at",["Mountain Fir Farm, Saranac Lake, NY","Aeon Musik Studios, Los Angeles"]]],"kings-queens":[["Written by",["Marco Palos","Cameron McCormick"]],["Produced by",["Patrick Avalon","Marco Palos"]],["Played by",["Marco Palos (bass, guitar, vocals)","Anthony Ty Johnson (drums)"]],["Engineering",["Ryland Talamo (recording)","Patrick Avalon (mixing, mastering)"]],["Recorded at",["Aeon Musik Studios, Los Angeles","Tom Brooks Music, Riverside"]],["Photo",["Donnae Menchaca"]]],"amto":[["Written by",["Marco Palos"]],["Produced by",["Patrick Avalon","Marco Palos"]],["Played by",["Marco Palos (piano, vocals)"]],["Engineering",["Patrick Avalon (mixing, mastering)"]],["Recorded at",["Little Desert House"]],["Photo",["Donnae Menchaca"]]],"slow-down":[["Written by",["Marco Palos"]],["Produced by",["Marco Palos","Patrick Avalon"]],["Played by",["Anthony Ty Johnson (drums)","Vitor Melo (electric guitar)","Tyler Hindsley (bass)","Marco Palos (piano, background vocals, saxophone, vocals)"]],["Engineering",["Patrick Avalon (vocals, mixing, mastering)","Ryland Talamo (recording)"]],["Recorded at",["Aeon Musik Studios, Los Angeles","Tom Brooks Music, Riverside","Mountain Fir Farm, Saranac Lake, NY"]],["Photo",["Donnae Menchaca"]]],"apwdk":[["Written by",["Marco Palos"]],["Produced by",["Marco Palos","Benson Deluxe Recording Co"]],["Played by",["Anthony Ty Johnson (drums)","Marco Palos (piano, bass, guitar, background vocals, synthesizer)"]],["Strings",["Tyler Vrooman (arrangement)","Mary Eliza Keating (violin)","Laurann Angel Woods (violin)","Chris Woods (viola)","Susanna Cervantes (cello)"]],["Engineering",["Ryland Talamo (recording, mixing, mastering)","Tom Brooks (strings)"]],["Photo",["Donnae Menchaca"]]]};
@@ -438,16 +439,16 @@ function credOf(r){const c=CR[r.k];if(!c)return `<div class="rows"><div><span>Wr
   return '<div class="crl">'+c.map(([h,ns])=>'<div class="crg"><span>'+esc1(h)+'</span>'+ns.map(n=>{const m=n.match(/^(.*?) \((.*)\)$/);return m?'<b>'+esc1(m[1])+' <i>'+esc1(m[2])+'</i></b>':'<b>'+esc1(n)+'</b>'}).join('')+'</div>').join('')+'</div><div class="crsrc">As credited on the release</div>'}
 function fill(i){const r=R[i],tabs=[['rel','Release'],['cred','Credits']].concat(r.s?[['story','Story']]:[]).concat(r.v?[['watch','Watch']]:[]);if(!tabs.some(t=>t[0]===tab))tab='rel';
  const pane={
-  rel:`<div class="rows"><div><span>Released</span><b>${r.y}</b></div><div><span>Chapter</span><b>${r.ch}</b></div></div><div class="credl">${wroteBy(r)}</div><a class="svc" href="${spot(r)}" target="_blank" rel="noopener"><span>Listen on your platform</span><em>${svcIcons(r)}</em></a>${r.v?`<div class="cta"><a class="ghost" href="https://youtu.be/${r.v}">Watch the video ↗</a></div>`:''}`,
+  rel:`<div class="rows"><div><span>Released</span><b>${r.y}</b></div><div><span>Chapter</span><b>${r.ch}</b></div></div><div class="credl">${wroteBy(r)}</div><a class="svc" href="${spot(r)}" target="_blank" rel="noopener"><span>Listen on your platform</span><em>${svcIcons(r)}</em></a>${r.v?`<div class="cta"><a class="ghost kc" href="https://youtu.be/${r.v}">Watch the video ↗</a></div>`:''}`,
   story:`${r.s?`<p>${esc(r.s)}</p>`:''}`,
   cred:credOf(r),
   watch:r.v?`<p>${esc(r.vt)}.</p><div class="cta"><a href="https://youtu.be/${r.v}">Watch on YouTube ↗</a></div>`:''
  }[tab];
  const on=nowK()===r.k;
  $('head').innerHTML=`<div class="fade"><div class="k">${r.y} · ${r.ch}</div><h1 class="d${r.t.length>26?' long':''}" id="dt">${esc(r.t)}</h1>
-  <div class="acts"><button class="si" data-in><i></i>Step inside</button>${AUD.has(r.k)?`<button class="pl${on?' on':''}" data-play aria-pressed="${on}" aria-label="${on?'Stop':'Play'} the song"><span class="tri"></span><span class="eq"><b></b><b></b><b></b></span><em>${on?'Stop':'Play'}</em></button>`:''}</div></div>`;
+  <div class="acts"><button class="si kc go" data-in>Step inside</button>${AUD.has(r.k)?`<button class="pl kc ic${on?' on':''}" data-play aria-pressed="${on}" aria-label="${on?'Stop':'Play'} the song"><span class="tri"></span><span class="eq"><b></b><b></b><b></b></span><em>${on?'Stop':'Play'}</em></button>`:''}</div></div>`;
  $('head').querySelector('[data-in]').onclick=()=>inside(i);const pb=$('head').querySelector('[data-play]');if(pb)pb.onclick=()=>togglePlay(i);
- $('body').innerHTML=`<div class="tabs" role="tablist">${tabs.map(t=>`<button role="tab" data-t="${t[0]}" aria-selected="${t[0]===tab}">${t[1]}</button>`).join('')}</div><div class="pane fade" role="tabpanel">${pane}</div>`;
+ $('body').innerHTML=`<div class="tabs" role="tablist">${tabs.map(t=>`<button role="tab" class="kc sm" data-t="${t[0]}" aria-selected="${t[0]===tab}">${t[1]}</button>`).join('')}</div><div class="pane fade" role="tabpanel">${pane}</div>`;
  $('body').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;fill(i)});moreCue()}
 // play right here, on the tape deck
 let playingK=null,soloA=null;
@@ -459,7 +460,7 @@ function togglePlay(i){const r=R[i],d=D();
  else{if(!soloA)soloA=new Audio();if(playingK===r.k&&!soloA.paused){soloA.pause();playingK=null}else{soloA.src='../music/audio/'+r.k+'.m4a';soloA.play().catch(()=>{});playingK=r.k}}
  fill(i)}
 // there is more below: say so, and take you there
-function moreCue(){const m=$('more');if(!m)return;requestAnimationFrame(()=>{const dk=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dock'))||0;const hidden=$('body').getBoundingClientRect().top>innerHeight-dk-8;m.classList.toggle('on',hidden&&det.scrollTop<40)})}
+function moreCue(){const m=$('more');if(!m)return;requestAnimationFrame(()=>{const dk=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dock'))||0;const hidden=$('body').getBoundingClientRect().top>innerHeight-dk-8;m.classList.toggle('show',hidden&&det.scrollTop<40)})}
 function paint(i){det.style.setProperty('--img',`url(${R[i].k}.jpg)`);fill(i)}
 document.getElementById('art').addEventListener('click',()=>{if(openI!=null&&AUD.has(R[openI].k))togglePlay(openI)});
 function spinUp(){const v=$('vin');det.classList.remove('out');v.classList.remove('spin');setTimeout(()=>{det.classList.add('out');setTimeout(()=>v.classList.add('spin'),1000)},reduce?0:360)}

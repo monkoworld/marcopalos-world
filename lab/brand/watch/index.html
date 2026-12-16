@@ -23,9 +23,9 @@
 .void.inside .film.on .spill{opacity:.22}
 .ticks.many{gap:3px}.ticks.many i{width:6px}.ticks.many i.on{width:16px}
 /* reels: plain words under the title, so they never look like the deck's keys */
-.reels{display:flex;justify-content:center;gap:clamp(14px,3vw,30px);margin-top:12px;pointer-events:auto;transition:opacity .35s}
+.reels{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px;pointer-events:auto;transition:opacity .35s}
 .reels button{border:0;background:none;padding:6px 0;cursor:pointer;font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);position:relative}
-.reels button:after{content:"";position:absolute;left:50%;right:50%;bottom:0;height:2px;background:var(--teal);transition:left .35s,right .35s}
+.reels button:after{display:none;content:"";position:absolute;left:50%;right:50%;bottom:0;height:2px;background:var(--teal);transition:left .35s,right .35s}
 .reels button[aria-current=true]{color:var(--ink)}
 .reels button[aria-current=true]:after{left:0;right:0}
 .top.song .reels{display:none}
@@ -34,8 +34,9 @@
 .screen{position:fixed;z-index:3;background:#0d0f10;border-radius:2px;box-shadow:0 30px 60px -30px rgba(20,40,42,.6);opacity:0;transition:opacity .5s;pointer-events:none}
 .screen.on{opacity:1;pointer-events:auto}
 .screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-@media(max-width:700px){.reels{gap:16px}.reels button{font-size:10px;letter-spacing:.2em}}
+@media(max-width:700px){.reels{gap:8px}.reels button{font-size:10px;letter-spacing:.2em}}
 </style>
+<link rel="stylesheet" href="lab/brand/keys.css">
 </head>
 <body>
 <div class="void" id="void">
@@ -43,11 +44,11 @@
  <div class="cam"><div class="rig"></div></div>
  <div class="floor"></div><div class="horizon"><i></i></div>
  <div class="dust"></div>
- <button class="edge l" aria-label="Look left">&larr;</button><button class="edge r" aria-label="Look right">&rarr;</button>
+ <button class="edge l kc ic" aria-label="Look left">&larr;</button><button class="edge r kc ic" aria-label="Look right">&rarr;</button>
 </div>
 <div class="screen" id="screen"></div>
 <div class="top" id="top"><h1 id="tt">Watch</h1><p id="tp">Swipe · tap a film to watch</p><nav class="reels" id="reels" aria-label="Reels"></nav></div>
-<div class="base"><button class="play" id="pb"><svg viewBox="0 0 24 24" id="pi"><path d="M7 4.5v15l12-7.5z"/></svg><span id="pt">Watch</span></button></div>
+<div class="base"><button class="play kc go" id="pb"><svg viewBox="0 0 24 24" id="pi"><path d="M7 4.5v15l12-7.5z"/></svg><span id="pt">Watch</span></button></div>
 <script src="lab/brand/wall.js"></script>
 <script>
 {
@@ -72,7 +73,7 @@ let W=null;W=MovieWall({void:V,start:0,aimTop:'#tp',items:ALL.map(x=>({a:x.s?9/1
  onOut(i){if(playing===i)stop(true)}
 });
 document.querySelector('.ticks').classList.add('many');
-$('reels').classList.toggle('one',LISTS.length<2);$('reels').innerHTML=LISTS.map((l,i)=>`<button type="button" data-r="${i}">${l.n}</button>`).join('');
+$('reels').classList.toggle('one',LISTS.length<2);$('reels').innerHTML=LISTS.map((l,i)=>`<button type="button" class="kc sm" data-r="${i}">${l.n}</button>`).join('');
 $('reels').onclick=e=>{const b=e.target.closest('button');if(b){if(playing>=0)stop();W.to(FIRST[+b.dataset.r])}};
 function title(t,p,song){const top=$('top');top.classList.add('swap');setTimeout(()=>{$('tt').textContent=t;$('tp').textContent=p;top.classList.toggle('song',!!song);top.classList.remove('swap')},260)}
 function label(){const c=W?W.cur():0;$('pt').textContent=playing===c?'Step back':'Watch';$('pi').innerHTML=playing===c?'<path d="M15 5l-7 7 7 7"/>':'<path d="M7 4.5v15l12-7.5z"/>';$('pi').style.fill=playing===c?'none':'';$('pi').style.stroke=playing===c?'currentColor':'';$('pi').style.strokeWidth=2.4}

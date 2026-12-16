@@ -149,6 +149,7 @@ body{color:var(--tx)}
 @media(orientation:landscape) and (max-height:520px){.going{margin-top:6px}.going button{height:32px}}
 @media(prefers-reduced-motion:reduce){.ff,.ff.new{animation:none;opacity:.85}}
 </style>
+<link rel="stylesheet" href="../keys.css">
 </head>
 <body>
 <div class="roomlight"></div><div class="drift"><i></i><i></i></div><div class="breath" id="breath"></div>
@@ -159,7 +160,7 @@ body{color:var(--tx)}
   <div class="sub" id="count"></div>
   <div class="chips" id="chips" role="group" aria-label="Fly to a region"></div>
 </header>
-<button class="out" id="out" type="button" aria-label="Zoom out to the whole tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>WHOLE TOUR</span></button>
+<button class="out kc sm bare" id="out" type="button" aria-label="Zoom out to the whole tour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>WHOLE TOUR</span></button>
 <div class="hint" id="hint">DRAG TO ROAM · SWIPE THE CARD FOR DATES</div>
 <section class="card" id="card" aria-live="polite"></section>
 
@@ -267,7 +268,7 @@ function build(SHOWS,GEO,us){
   road.append('path').attr('class','road').attr('d',d3.line().curve(d3.curveCatmullRom.alpha(.5))(seq));
   /* regions */
   var regs=['All'];up.forEach(function(x){if(regs.indexOf(x.reg)<0)regs.push(x.reg)});
-  var chips=d3.select('#chips').selectAll('button').data(regs).join('button').attr('class','chip').attr('type','button')
+  var chips=d3.select('#chips').selectAll('button').data(regs).join('button').attr('class','chip kc sm').attr('type','button')
     .attr('aria-pressed',function(r){return r==='All'}).text(function(r){return r.toUpperCase()})
     .on('click',function(e,r){chips.attr('aria-pressed',function(q){return q===r});
       if(r==='All'){whole();return}
@@ -283,14 +284,14 @@ function build(SHOWS,GEO,us){
       '<div class="to">'+(b?'TO '+(b.getMonth()!==a.getMonth()?M[b.getMonth()]+' ':'')+b.getDate():W[a.getDay()])+'</div></div>'+
       '<div class="what"><div class="city">'+esc(x.c)+'</div><div class="nm">'+esc(x.n)+(x.v?' · '+esc(x.v):'')+'</div><div class="dt">'+esc(x.t)+'</div>'+
       (x.x?'<div class="x">'+esc(x.x)+'</div>':'')+
-      (sib.length?'<div class="also">'+sib.map(function(y){var d=D(y.s);return '<button type="button" data-i="'+y.i+'">ALSO '+M[d.getMonth()]+' '+d.getDate()+'</button>'}).join('')+'</div>':'')+
+      (sib.length?'<div class="also">'+sib.map(function(y){var d=D(y.s);return '<button type="button" class="kc sm bare" data-i="'+y.i+'">ALSO '+M[d.getMonth()]+' '+d.getDate()+'</button>'}).join('')+'</div>':'')+
       '</div></div>'+goingRow(x)+
-      '<div class="acts"><a class="go" href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.b||'Details')+'</a>'+
-      '<a class="ic" href="https://maps.apple.com/?q='+encodeURIComponent((x.v?x.v+', ':'')+x.c)+'" target="_blank" rel="noopener" aria-label="Directions">'+PIN+'</a>'+
-      '<button type="button" class="ic" id="cal" aria-label="Add to calendar">'+CAL+'</button></div>'+
-      '<div class="step"><button type="button" id="prev" aria-label="Earlier show"'+(i?'':' disabled')+'>&larr; '+(i?shortOf(up[i-1]):'')+'</button>'+
+      '<div class="acts"><a class="go kc" href="'+esc(x.u)+'" target="_blank" rel="noopener">'+esc(x.b||'Details')+'</a>'+
+      '<a class="ic kc" href="https://maps.apple.com/?q='+encodeURIComponent((x.v?x.v+', ':'')+x.c)+'" target="_blank" rel="noopener" aria-label="Directions">'+PIN+'</a>'+
+      '<button type="button" class="ic kc" id="cal" aria-label="Add to calendar">'+CAL+'</button></div>'+
+      '<div class="step"><button type="button" class="kc sm bare" id="prev" aria-label="Earlier show"'+(i?'':' disabled')+'>&larr; '+(i?shortOf(up[i-1]):'')+'</button>'+
       '<span>'+(i+1)+' / '+up.length+'</span>'+
-      '<button type="button" id="next" aria-label="Next show"'+(i<up.length-1?'':' disabled')+'>'+(i<up.length-1?shortOf(up[i+1]):'')+' &rarr;</button></div>';
+      '<button type="button" class="kc sm bare" id="next" aria-label="Next show"'+(i<up.length-1?'':' disabled')+'>'+(i<up.length-1?shortOf(up[i+1]):'')+' &rarr;</button></div>';
     tone();    card.classList.add('on');card.classList.remove('up','dn');if(anim&&!calm){void card.offsetWidth;card.classList.add(anim)}
     if(fly){var p=proj([GEO[x.c][1],GEO[x.c][0]]),f=frame(),k=Math.max(K,4.2),t=d3.zoomIdentity.translate((f.x0+f.x1)/2-p[0]*k,(f.y0+f.y1)/2-p[1]*k).scale(k);
       (calm?svg:svg.transition().duration(1300).ease(d3.easeCubicInOut)).call(zoom.transform,t)}}
@@ -330,7 +331,7 @@ function build(SHOWS,GEO,us){
     return fetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FK,{method:'POST',headers:{'Content-Type':'application/json'},
         body:'{"returnSecureToken":true}'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(save)}
   function goingRow(x){var n=GO[gid(x)]||0,me=!!mine[gid(x)];
-    return '<div class="going"><button type="button" id="going" aria-pressed="'+me+'"><i></i>'+(me?'YOU\'RE GOING':'I\'M GOING')+'</button>'+
+    return '<div class="going"><button type="button" class="kc sm" id="going" aria-pressed="'+me+'">'+(me?'YOU\'RE GOING':'I\'M GOING')+'</button>'+
       '<span>'+(n?n+(n===1?' firefly':' fireflies'):'be the first light')+'</span></div>'}
   function ffDraw(newC){lt.each(function(c){var g=d3.select(this),n=cities[c].reduce(function(s,x){return s+(GO[gid(x)]||0)},0),show=Math.min(n,24);
     var have=g.selectAll('.ff').size();g.selectAll('.ff').filter(function(d,k){return k>=show}).remove();

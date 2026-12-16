@@ -1,0 +1,50 @@
+/* ===== Keys: the one button family for marcopalos-world =====
+   Every button on the site wears this, so they all match the deck and each other.
+   Change the look here and it changes everywhere.
+
+   .kc            light key (normal buttons)
+   .kc.go         dark key with the warm lamp (the one main move on a screen)
+   .kc.ic         square key (icon only)
+   .kc.sm         small latching key (tabs, filters, toggles); latched = .on, aria-pressed=true, aria-selected=true
+   .kc.bare       light key with no lamp even when small
+*/
+:root{--kc-face:#fbfcfb;--kc-face2:#eef1ef;--kc-lip:#b7bfbc;--kc-ink:#2b3133;--kc-ink-on:#141617;
+  --kc-dk:#2f3638;--kc-dk2:#1d2223;--kc-dklip:#0b0e0f;--kc-dkink:#f6efe4;--kc-amber:#ffb46a;--kc-tq:#0c7f87}
+
+.kc{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;
+  height:46px!important;min-height:0!important;padding:0 20px!important;margin-bottom:4px;border:0!important;border-radius:4px!important;
+  font:500 12px/1 Jost,'Century Gothic',Futura,sans-serif!important;letter-spacing:.18em!important;text-transform:uppercase!important;text-decoration:none!important;white-space:nowrap;
+  color:var(--kc-ink)!important;background:linear-gradient(180deg,var(--kc-face),var(--kc-face2))!important;
+  box-shadow:inset 0 1px 0 #fff,0 4px 0 var(--kc-lip),0 5px 5px -1px rgba(0,0,0,.3)!important;
+  text-shadow:none!important;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  transition:transform .08s ease,box-shadow .08s ease,background .2s ease,color .2s ease,opacity .4s ease;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;outline-offset:3px}
+.kc svg{width:16px;height:16px;flex:none}
+.kc:active,.kc.on,.kc[aria-pressed=true],.kc[aria-selected=true],.kc[aria-current=true]{transform:translateY(3px)!important;
+  box-shadow:inset 0 1px 0 #fff,0 1px 0 var(--kc-lip),0 1px 2px rgba(0,0,0,.3)!important}
+.kc.on,.kc[aria-pressed=true],.kc[aria-selected=true],.kc[aria-current=true]{color:var(--kc-ink-on)!important;background:linear-gradient(180deg,#fffaf2,#f6efe4)!important}
+.kc:focus-visible{outline:2px solid var(--kc-tq)!important}
+:where(.kc:disabled,.kc[aria-disabled=true]){opacity:.38;cursor:default}
+
+/* the lamp: small keys and the dark key carry one; it lights when the key is latched */
+.kc.sm:not(.bare)::before,.kc.go::before{content:""!important;position:static!important;display:block!important;flex:none;width:5px!important;height:5px!important;
+  margin:0!important;border-radius:50%!important;background:#c8cecb!important;box-shadow:inset 0 1px 1px rgba(0,0,0,.25)!important;
+  opacity:1!important;transform:none!important;animation:none;inset:auto!important;filter:none!important}
+.kc.sm.on::before,.kc.sm[aria-pressed=true]::before,.kc.sm[aria-selected=true]::before,.kc.sm[aria-current=true]::before,.kc.go::before{background:var(--kc-amber)!important;box-shadow:0 0 7px 2px rgba(255,180,106,.8)!important}
+.kc.go::before{animation:kc-br 4.2s ease-in-out infinite!important}
+@keyframes kc-br{50%{opacity:.45}}
+
+/* dark key */
+.kc.go{color:var(--kc-dkink)!important;background:linear-gradient(180deg,var(--kc-dk),var(--kc-dk2))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 4px 0 var(--kc-dklip),0 6px 8px -2px rgba(0,0,0,.45)!important}
+.kc.go:active,.kc.go[aria-pressed=true],.kc.go.on{color:var(--kc-dkink)!important;background:linear-gradient(180deg,var(--kc-dk),var(--kc-dk2))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 1px 0 var(--kc-dklip),0 1px 2px rgba(0,0,0,.4)!important}
+
+/* square icon key */
+.kc.ic{width:46px!important;min-width:46px!important;padding:0!important;gap:0!important;font-size:16px!important;letter-spacing:0!important}
+
+/* small key */
+.kc.sm{height:34px!important;padding:0 13px!important;gap:8px!important;font-size:10.5px!important;letter-spacing:.16em!important}
+.kc.sm.ic{width:34px!important;min-width:34px!important;padding:0!important}
+
+@media(prefers-reduced-motion:reduce){.kc{transition:none!important}.kc.go::before{animation:none!important}}

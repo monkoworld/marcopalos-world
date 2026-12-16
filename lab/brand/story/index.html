@@ -88,6 +88,7 @@ main{position:relative;z-index:1}
   :root{transition:none}.js .beat:not(.hero)>*{opacity:1}.hero>*{opacity:1;transform:none;transition:none}
   .go i::after,.trail b::after,.breath,.drift i{animation:none}}
 </style>
+<link rel="stylesheet" href="../keys.css">
 </head>
 <body>
 
@@ -163,7 +164,7 @@ main{position:relative;z-index:1}
 <section class="scene" data-m="m/fog.jpg" data-a="1.778" data-still="1" data-tone="mist">
   <div class="beat end"><p class="place rv">into the fog</p>
     <p class="say rv">The trail keeps going. The rest of this walk opens soon.</p>
-    <div class="links rv"><a href="../home/">Back home</a><a href="../music/">Listen to Chapter 1</a></div></div>
+    <div class="links rv"><a class="kc" href="../home/">Back home</a><a class="kc go" href="../music/">Listen to Chapter 1</a></div></div>
 </section>
 </main>
 
@@ -289,6 +290,8 @@ function fadeWords(){
     var r=el.getBoundingClientRect();
     if(r.bottom<-50||r.top>H+50){if(el.style.opacity!=='0')el.style.opacity=0;return}
     var t=r.top/H,b=r.bottom/H;
+    /* the end of the walk stays once it arrives (the last words and the way out) */
+    if(el.closest('.end')){el.style.opacity=clamp((H-r.top)/(H*.35)).toFixed(3);return}
     el.style.opacity=(clamp((.62-b)/.14)*clamp((t+.12)/.16)).toFixed(3);
   });
 }

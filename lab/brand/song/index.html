@@ -123,15 +123,16 @@ html.night .breath{mix-blend-mode:screen}
 .ln.on.cue{color:var(--ink);transform:scale(1.08);text-shadow:0 0 22px color-mix(in srgb,var(--acc) 60%,transparent)}
 .ln.on.rest{color:color-mix(in srgb,var(--ink) 45%,transparent);transform:none}
 </style>
+<link rel="stylesheet" href="../keys.css">
 </head>
 <body>
 <img class="bd" id="bd" alt="" aria-hidden="true"><img class="bdr" id="bdr" alt="" aria-hidden="true"><div class="walls" id="walls"></div><div class="drift" id="drift"><i></i><i></i><i></i></div><div class="breath" id="breath"></div><div class="light"></div>
 <div class="col">
- <div class="bar"><button class="back" id="back">&larr; Back to the record</button><span class="tm" id="tm"></span></div>
+ <div class="bar"><button class="back kc" id="back">&larr; Back to the record</button><span class="tm" id="tm"></span></div>
  <div class="rec"><div class="spin" style="position:absolute;inset:0"><div class="vin"></div><div class="lab" id="lab"></div></div><div class="vsh"></div></div>
  <div class="headwrap"><div class="veil" id="veil"></div><h1 class="title" id="title"></h1></div>
  <div class="by" id="by"></div>
- <div class="needle"><button id="pb"><svg viewBox="0 0 24 24" id="pi"><path d="M7 4.5v15l12-7.5z"/></svg><span id="pt">Drop the needle</span></button></div>
+ <div class="needle"><button id="pb" class="kc go"><svg viewBox="0 0 24 24" id="pi"><path d="M7 4.5v15l12-7.5z"/></svg><span id="pt">Drop the needle</span></button></div>
  <div class="prog"><i id="pg"></i></div>
  <div class="words" id="words"><div class="track" id="track"></div></div>
  <div class="down" id="down">Notes on the song &darr;</div>
