@@ -81,6 +81,11 @@ body.songon .room-name{max-width:calc(100% - 82px)}
 @media(max-width:600px){body.songon .room-name:before{content:none}}
 .npb .pl{display:none}.npb.paused .pl{display:inline}.npb.paused .ps{display:none}
 .npb .pl,#nps rect{fill:currentColor;stroke:none}
+/* on phones the deck's case runs to the bottom edge, so nothing in the room peeks out below it */
+@media(max-width:700px){.dockwrap{padding:0}
+  .deck{max-width:none;border-radius:12px 12px 0 0;padding:7px 8px calc(9px + env(safe-area-inset-bottom,0px));
+    box-shadow:inset 0 1px 0 #fff,0 0 0 1px rgba(20,30,32,.07),0 -10px 24px -16px rgba(20,48,50,.35)}
+  .deck:before{display:none}}
 @media(min-width:701px){.dockwrap{padding-bottom:22px}.deck{max-width:480px}.beam{bottom:112px}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}}
 </style>
