@@ -437,18 +437,25 @@ const esc1=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function wroteBy(r){const w=(CR[r.k]||[]).find(x=>x[0]==='Written by');const n=w?w[1]:['Marco Palos'];return 'Written by <b>'+n.map(esc1).join('</b> and <b>')+'</b>'}
 function credOf(r){const c=CR[r.k];if(!c)return `<div class="rows"><div><span>Written by</span><b>Marco Palos</b></div></div>`;
   return '<div class="crl">'+c.map(([h,ns])=>'<div class="crg"><span>'+esc1(h)+'</span>'+ns.map(n=>{const m=n.match(/^(.*?) \((.*)\)$/);return m?'<b>'+esc1(m[1])+' <i>'+esc1(m[2])+'</i></b>':'<b>'+esc1(n)+'</b>'}).join('')+'</div>').join('')+'</div><div class="crsrc">As credited on the release</div>'}
-function fill(i){const r=R[i],tabs=[['rel','Release'],['cred','Credits']].concat(r.s?[['story','Story']]:[]).concat(r.v?[['watch','Watch']]:[]);if(!tabs.some(t=>t[0]===tab))tab='rel';
+/* songs with a film play it right here, stepping inside over the site (no trip to YouTube) */
+const FILM={'forever-wild':'forever-wild','slow-down':'slow-down','apwdk':'a-place-we-dont-know','adventure':'adventure-of-a-lifetime','amto':'a-million-to-one'};
+function openFilm(k){const slug=FILM[k];if(!slug)return;
+  const shell=window.top!==window.self&&window.top.__film;
+  const url=new URL('../lab/brand/watch/step-inside/'+slug+'/?back='+(shell?'../../../%23music&shell=1':encodeURIComponent('../../../../music/')),document.baseURI).href;
+  if(shell){window.top.__film(url)}else location.href=url}
+function fill(i){const r=R[i],tabs=[['rel','Release'],['cred','Credits']].concat(r.s?[['story','Story']]:[]).concat(FILM[r.k]?[['watch','Watch']]:[]);if(!tabs.some(t=>t[0]===tab))tab='rel';
  const pane={
-  rel:`<div class="rows"><div><span>Released</span><b>${r.y}</b></div><div><span>Chapter</span><b>${r.ch}</b></div></div><div class="credl">${wroteBy(r)}</div><a class="svc" href="${spot(r)}" target="_blank" rel="noopener"><span>Listen on your platform</span><em>${svcIcons(r)}</em></a>${r.v?`<div class="cta"><a class="ghost kc" href="https://youtu.be/${r.v}">Watch the video ↗</a></div>`:''}`,
+  rel:`<div class="rows"><div><span>Released</span><b>${r.y}</b></div><div><span>Chapter</span><b>${r.ch}</b></div></div><div class="credl">${wroteBy(r)}</div><a class="svc" href="${spot(r)}" target="_blank" rel="noopener"><span>Listen on your platform</span><em>${svcIcons(r)}</em></a>${FILM[r.k]?`<div class="cta"><button type="button" class="kc" data-film>Watch the film</button></div>`:''}`,
   story:`${r.s?`<p>${esc(r.s)}</p>`:''}`,
   cred:credOf(r),
-  watch:r.v?`<p>${esc(r.vt)}.</p><div class="cta"><a href="https://youtu.be/${r.v}">Watch on YouTube ↗</a></div>`:''
+  watch:FILM[r.k]?`${r.vt?`<p>${esc(r.vt)}.</p>`:''}<div class="cta"><button type="button" class="kc" data-film>Watch the film</button></div>`:''
  }[tab];
  const on=nowK()===r.k;
  $('head').innerHTML=`<div class="fade"><div class="k">${r.y} · ${r.ch}</div><h1 class="d${r.t.length>26?' long':''}" id="dt">${esc(r.t)}</h1>
   <div class="acts"><button class="si kc go" data-in>Step inside</button>${AUD.has(r.k)?`<button class="pl kc ic${on?' on':''}" data-play aria-pressed="${on}" aria-label="${on?'Stop':'Play'} the song"><span class="tri"></span><span class="eq"><b></b><b></b><b></b></span><em>${on?'Stop':'Play'}</em></button>`:''}</div></div>`;
  $('head').querySelector('[data-in]').onclick=()=>inside(i);const pb=$('head').querySelector('[data-play]');if(pb)pb.onclick=()=>togglePlay(i);
  $('body').innerHTML=`<div class="tabs" role="tablist">${tabs.map(t=>`<button role="tab" class="kc sm" data-t="${t[0]}" aria-selected="${t[0]===tab}">${t[1]}</button>`).join('')}</div><div class="pane fade" role="tabpanel">${pane}</div>`;
+ $('body').querySelectorAll('[data-film]').forEach(b=>b.onclick=()=>openFilm(r.k));
  $('body').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;fill(i)});moreCue()}
 // play right here, on the tape deck
 let playingK=null,soloA=null;
