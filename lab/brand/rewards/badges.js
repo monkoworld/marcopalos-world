@@ -164,6 +164,7 @@ window.BADGE={
  rep:()=>coaster({board:'#e9e3d2',ink1:'#c0603a',ink2:'#173f3a',art:'loop',title:'Another Round',size:28,foot:'ON REPEAT',marks:'rings',seed:8}),
  album:()=>rec({paper:'#ece4d2',ink1:'#5b3f78',ink2:'#21142e',off:[-1.1,1.2],reg:'-.7 .8',top:'FULL ALBUM',bottom:'CHAPTER ONE',rim:'MARCO PALOS · EVERY SONG · TO THE LAST NOTE',side:'A+B',runout:'all the way through',roAt:'31%',mat:'MP-003-A',seed:5}),
  guest:n=>ticket({paper:'#f3e9d6',ink1:'#2a9d9b',ink2:'#2a1d16',name:n.toUpperCase(),fs:13,note:'enjoy it',seed:41}),
+ regular:n=>keytag({brass:true,seed:80+n,swing:48+n*6,lines:[['CAMP',76,9,1.1],[String(n),112,32,1],['THE',138,8.4,1.05],['REGULAR',150,8.4,1.05],['ROOM KEPT',163,5,1.05]]}),
  lucky:()=>rec({paper:'#e8ecdf',ink1:'#2a7f7c',ink2:'#172624',off:[.8,1.1],reg:'.6 .7',top:'LUCKY CALLER',bottom:'No. 100',rim:'MARCO PALOS · A MILLION TO ONE · CALLER 100',side:'B',runout:'you got through',roAt:'30%',mat:'MP-100-B',seed:9}),
  since:()=>stamp({ink1:'#a94c2c',ink2:'#2a140c',title:'SUPPORTER SINCE',value:'2013',pm:['JAN 23','2013'],seed:301})
 };

@@ -293,6 +293,43 @@ h1{margin-top:16px;font-weight:300;font-size:clamp(26px,7vw,34px);letter-spacing
 .tdy .k{color:inherit;opacity:.7}
 .tdy p{margin-top:8px;font-size:14.5px;line-height:1.55;max-width:290px}
 .v4 .acts{opacity:1;margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:12px}
+/* the road so far: an expedition, not a calendar */
+.road{position:relative;width:100%;margin-top:30px;padding-left:40px}
+.road::before{content:"";position:absolute;left:15px;top:0;bottom:30px;width:1.5px;background:linear-gradient(180deg,transparent 0,color-mix(in srgb,var(--pink) 25%,transparent) 14%,color-mix(in srgb,var(--pink) 60%,transparent) 30%,color-mix(in srgb,var(--pink) 60%,transparent) 88%,transparent)}
+.fog{position:relative;padding-bottom:8px}
+.fog{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.35),#000 75%);mask-image:linear-gradient(180deg,rgba(0,0,0,.35),#000 75%)}
+.fog>*{filter:blur(1.3px);opacity:.62}
+.fog .rg{filter:blur(.8px);opacity:.75}
+.rg small,.here small,.stp em,.camp small{display:block;font:500 9.5px/1.3 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;font-style:normal;opacity:.7}
+.rg b{display:block;margin-top:6px;font-weight:300;font-size:26px;letter-spacing:.2em;text-transform:uppercase;line-height:1.1}
+.rg span{display:block;margin-top:6px;font:12.5px 'Courier Prime','Courier New',monospace;opacity:.8}
+.stp.ah img{filter:blur(5px) grayscale(.4)}
+.here{position:relative;display:flex;align-items:center;gap:16px;margin:22px 0 6px -40px}
+.here i{position:relative;flex:none;width:31px;height:31px;display:grid;place-items:center}
+.here i::before{content:"";position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,180,.95),rgba(255,210,150,.35) 55%,transparent);animation:glow 4s ease-in-out infinite alternate}
+.here i::after{content:"";position:relative;width:12px;height:12px;border-radius:50%;background:#ffb46a;box-shadow:0 0 0 2px #fff6e6,0 0 14px 4px rgba(255,180,106,.9)}
+.here b{display:block;margin-top:5px;font-weight:300;font-size:24px;letter-spacing:.16em;text-transform:uppercase;line-height:1.1}
+.stp{position:relative;display:flex;gap:16px;align-items:center;margin-top:20px}
+.stp::before{content:"";position:absolute;left:-29px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px color-mix(in srgb,var(--room) 85%,#fff)}
+.stp img{flex:none;width:76px;height:76px;object-fit:cover;border-radius:2px;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 14px 22px -12px rgba(40,15,5,.65)}
+.stp b{display:block;margin-top:5px;font-weight:400;font-size:15px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2}
+.stp p{margin-top:5px;font:12.5px/1.4 'Courier Prime','Courier New',monospace;opacity:.85}
+.stp.ow::before{background:#1c2346}.stp.ow img{filter:brightness(.7) saturate(.8) hue-rotate(-12deg)}
+.stp.gd::before{background:#e0a440;box-shadow:0 0 0 4px color-mix(in srgb,var(--room) 85%,#fff),0 0 12px 4px rgba(240,190,90,.8)}
+.stp.gd em{color:#7a4f0e;opacity:1}
+.camp{position:relative;display:flex;gap:14px;align-items:center;margin:28px 0 6px -40px;padding:16px 18px 16px 12px;color:#1f2324;background:linear-gradient(178deg,#fffdf8,#fbf6ec);border-radius:2px;box-shadow:0 30px 48px -30px rgba(60,40,10,.5);transform:rotate(-.5deg)}
+.camp+.camp,.more+.camp{transform:rotate(.4deg)}
+.camp .cb{flex:none;width:86px;height:86px}.camp .cb svg{width:100%;height:100%;display:block;overflow:visible}
+.camp b{display:block;margin-top:4px;font-weight:300;font-size:26px;letter-spacing:.2em;text-transform:uppercase;line-height:1.1}
+.camp p{margin-top:6px;font:12.5px/1.45 'Courier Prime','Courier New',monospace}
+.camp small{color:color-mix(in srgb,var(--acc) 75%,#6a5a40);opacity:1}
+.more{all:unset;cursor:pointer;display:block;margin:18px 0 0;font:500 9.5px/1 Jost,sans-serif;letter-spacing:.24em;text-transform:uppercase;opacity:.6}
+.more::before{content:"";display:inline-block;width:5px;height:5px;margin:0 12px 1px -27px;border-radius:50%;background:var(--pink);opacity:.6}
+.road .stp,.road .camp,.road .here{opacity:0}
+.ph.dl .road .stp,.ph.dl .road .camp{animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.6s + var(--i)*.18s)}
+.ph.dl .road .here{animation:rise 1s cubic-bezier(.2,.7,.2,1) .3s forwards}
+.ph.dl .road .fog .stp{animation:none;opacity:1}
+.v4 .tal+.road{margin-top:26px}
 /* notes for Marco */
 .nt h2{font-weight:400;font-size:26px;line-height:1.15}
 .nt ol{margin-top:14px;padding-left:20px;display:grid;gap:10px;font-size:15px;line-height:1.5}
@@ -391,14 +428,24 @@ h1{margin-top:16px;font-weight:300;font-size:clamp(26px,7vw,34px);letter-spacing
     <div class="wt">Welcome back, Mary</div>
     <div class="wb">Day 23 · with me since Nov 24</div>
     <div class="rule" style="margin-top:16px"></div>
-    <div class="tal"><div><b>41</b><span>songs to<br>the last note</span></div><div><b>2</b><span>full weeks<br>in a row</span></div><div><b>17</b><span>badges<br>collected</span></div></div>
-    <div class="paper"><div class="wkh"><div class="k" id="calk">This week</div><small id="calr">Dec 14 to 20</small></div>
-     <div class="cal wk" id="cal"></div>
-     <div class="lg"><span style="--c:var(--acc)">Listened</span><span style="--c:#1c2346">Night Owl</span><span style="--c:#c08a2e">First of the Day</span></div>
-     <div class="wks"><div class="full">Week 1<br>✓</div><div class="full">Week 2<br>✓</div><div class="now">Week 3<br>2 of 5</div><div>Week 4</div></div>
-     <p class="reg">Any 5 days in a week makes it a full week, and each one earns The Regular. One off day never breaks it.</p>
-     <button class="tap" id="calx"><i></i>See the whole month</button>
-    </div>
+    <div class="tal"><div><b>41</b><span>songs to<br>the last note</span></div><div><b>2</b><span>camps<br>reached</span></div><div><b>17</b><span>badges<br>collected</span></div></div>
+    <section class="road" id="road">
+     <div class="fog">
+      <div class="rg"><small>Region Two</small><b>Still in the fog</b><span>Opens after Camp 4</span></div>
+      <div class="stp ah"><img src="../../../music/time.jpg" alt=""><div><em>Next stop</em><b>Unknown</b><p>Come back tomorrow to see it.</p></div></div>
+     </div>
+     <div class="here"><i></i><div><small>You are here · Region One</small><b>Dec 16 · Day 23</b></div></div>
+     <div class="stp" style="--i:0"><img src="../../../music/slow-down.jpg" alt=""><div><em>Today</em><b>Slow Down</b><p>Unlocked: the first draft, 2020</p></div></div>
+     <div class="stp gd" style="--i:1"><img src="../../../music/amto.jpg" alt=""><div><em>Dec 15 · First of the Day</em><b>A Million to One</b><p>Unlocked: a note on the strings</p></div></div>
+     <div class="camp" style="--i:2"><div class="cb" id="camp2"></div><div><small>Dec 7 to 13 · 7 of 7 days</small><b>Camp 2</b><p>The Regular. They kept your room.</p></div></div>
+     <div class="stp" style="--i:3"><img src="../../../music/forever-wild.jpg" alt=""><div><em>Dec 13</em><b>Forever Wild</b><p>Unlocked: a photo from the session</p></div></div>
+     <div class="stp ow" style="--i:4"><img src="../../../music/pleasant-dreams.jpg" alt=""><div><em>Dec 12 · Night Owl · 1:12 am</em><b>Pleasant Dreams</b><p>Unlocked: a voice memo</p></div></div>
+     <div class="stp" style="--i:5"><img src="../../../music/waltz.jpg" alt=""><div><em>Dec 11</em><b>Waltz for Two</b><p>Unlocked: the lyric notebook</p></div></div>
+     <button class="more" id="more4">4 more stops</button>
+     <div class="camp" style="--i:6"><div class="cb" id="camp1"></div><div><small>Dec 1 to 6 · 5 of 6 days</small><b>Camp 1</b><p>The Regular. Your first week on the road.</p></div></div>
+     <button class="more" id="more5">5 earlier stops</button>
+     <div class="stp" style="--i:7"><img src="../../../music/apwdk.jpg" alt=""><div><em>Nov 24 · Day 1</em><b>A Place We Don't Know</b><p>Where it started.</p></div></div>
+    </section>
     <div class="paper"><div class="k">On your jacket</div>
      <div class="jk" id="jk"></div>
      <div class="kp"><div class="k" style="color:#1f2324;opacity:.8">The Back Porch key</div><div class="bar"><i><u></u></i></div><small><span>4 of 10 patches</span><span>3 badges = 1 patch</span></small></div>
@@ -423,7 +470,7 @@ h1{margin-top:16px;font-weight:300;font-size:clamp(26px,7vw,34px);letter-spacing
    <li>"Keep this badge" saves it: <span>email first (the more you save, the more of the site opens up), then pick where your collection lives: guitar case, road case, record sleeve or jacket. The badge lands on it.</span></li>
    <li>The first badge opens the reveal: six badges come up one at a time, straight and still, <span>yours lit, the rest waiting. Then badge → patch → key, and the locked Back Porch door.</span></li>
    <li>Email shows up once, quietly, at the bottom. <span>A returning phone never sees it again after saving.</span></li>
-   <li>"Daily collector" shows someone 23 days in: <span>welcomed back by first name, this week as one row of dots (tap to see the month), full weeks counted on any 5 of 7 days so one off day never breaks it, each full week earning The Regular, what's on their jacket with counts, the Back Porch key filling up, and what's still up for grabs today.</span></li>
+   <li>"Daily collector" shows someone 23 days in: <span>welcomed back by first name, the road so far: every day you listen is a stop with a page from my journal, each full week (any 5 of 7 days) reaches a camp and earns The Regular, and what's ahead stays in the fog, what's on their jacket with counts, the Back Porch key filling up, and what's still up for grabs today.</span></li>
    <li>One gesture hint on screen at a time. <span>Here: swipe down to go back.</span></li>
   </ol>
   <div class="q">Badges: your four picks (45, coaster, key tag, stamp) made with human limits. Names and words are drafts for you to design over. Tap the three scenarios up top to see each first badge.</div>
@@ -545,15 +592,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')back()});
 $('sv').addEventListener('submit',e=>{e.preventDefault();toast('Mockup: a sign-in link would go to that inbox')});
 
 /* daily collector: a few weeks in */
-const DAYS={1:'on',2:'on',3:'ow',4:'on',5:'on',7:'on',8:'ow',9:'fd',10:'on',11:'on',12:'ow',13:'on',15:'fd',16:'on td'};
-$('cal').innerHTML=['M','T','W','T','F','S','S'].map(d=>`<i>${d}</i>`).join('')+'<div></div>'+Array.from({length:31},(_,k)=>{const d=k+1,c=DAYS[d]||'';const cw=d>=14&&d<=20?' cw':'';return `<div class="${(c.includes('ow')||c.includes('fd')?'on '+c:c)+cw}">${d}</div>`}).join('');
-$('calx').onclick=()=>{const m=$('cal').classList.toggle('wk');$('calk').textContent=m?'This week':'December';$('calr').textContent=m?'Dec 14 to 20':'2 full weeks so far';$('calx').lastChild.textContent=m?'See the whole month':'Just this week'};
 const JK=[['night','Night Owl','×9 nights'],['rep','On Repeat','×4 · Slow Down'],['today','First of Day','Dec 9 · Dec 15'],['ever','First Listener','Slow Down'],['lucky','Lucky Caller','No. 100'],['album','Full Album','3 songs to go']];
 $('daily').onclick=()=>{document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed','false'));sc='ever';reset();
+ $('camp2').innerHTML=BADGE.regular(2);$('camp1').innerHTML=BADGE.regular(1);
  $('jk').innerHTML=JK.map(([k,n,h],i)=>`<div class="pc${k==='album'?' nx':''}" style="--i:${i}">${BADGE[k]()}<b>${n}</b><em>${h}</em></div>`).join('');
  $('v4').scrollTop=0;ph.classList.remove('dl');void ph.offsetWidth;ph.classList.add('dl')};
 $('dlback').onclick=()=>ph.classList.remove('dl');
 $('dlplay').onclick=()=>{ph.classList.remove('dl');toast('Mockup: plays a song you haven\'t finished yet')};
+$('more4').onclick=()=>toast('Mockup: opens Dec 7 to 10');$('more5').onclick=()=>toast('Mockup: opens Nov 25 to 30');
 $('dlnew').onclick=()=>toast('Mockup: 2 people finished A Million to One overnight');
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sc=b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));reset()});
 paint();ui();
