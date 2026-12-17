@@ -261,6 +261,18 @@ h1{margin-top:16px;font-weight:300;font-size:clamp(26px,7vw,34px);letter-spacing
 .cal div.fd::after{background:#c08a2e;box-shadow:0 0 0 3px rgba(192,138,46,.2)}
 .cal div.td{color:#1f2324;font-weight:700}
 .cal div.td::before{content:"";position:absolute;left:50%;top:-4px;width:22px;height:22px;margin-left:-11px;border:1px solid rgba(31,35,36,.35);border-radius:50%}
+.cal.wk div:not(.cw){display:none}
+.cal.wk{margin-top:12px}
+.wkh{display:flex;justify-content:space-between;align-items:baseline}
+.wkh small{font:500 9.5px/1 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#5f6869}
+.wks{display:flex;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(31,35,36,.1)}
+.wks div{flex:1;text-align:center;font:500 9px/1.3 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#5f6869}
+.wks div::before{content:"";display:block;height:3px;margin-bottom:8px;border-radius:2px;background:rgba(31,35,36,.12)}
+.wks div.full::before{background:#1f2324}
+.wks div.now::before{background:linear-gradient(90deg,var(--acc) 40%,rgba(31,35,36,.12) 40%)}
+.wks div.full{color:#1f2324}
+.reg{margin-top:12px;font:normal 13px/1.55 'Courier Prime','Courier New',monospace;color:#1f2324}
+.paper .tap{margin-top:12px}
 .lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font:500 9px/1 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#5f6869}
 .lg span{display:inline-flex;align-items:center;gap:6px}
 .lg span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
@@ -379,10 +391,13 @@ h1{margin-top:16px;font-weight:300;font-size:clamp(26px,7vw,34px);letter-spacing
     <div class="wt">Welcome back, Mary</div>
     <div class="wb">Day 23 · with me since Nov 24</div>
     <div class="rule" style="margin-top:16px"></div>
-    <div class="tal"><div><b>41</b><span>songs to<br>the last note</span></div><div><b>14</b><span>of 16 days<br>this month</span></div><div><b>17</b><span>badges<br>collected</span></div></div>
-    <div class="paper"><div class="k">December</div>
-     <div class="cal" id="cal"></div>
+    <div class="tal"><div><b>41</b><span>songs to<br>the last note</span></div><div><b>2</b><span>full weeks<br>in a row</span></div><div><b>17</b><span>badges<br>collected</span></div></div>
+    <div class="paper"><div class="wkh"><div class="k" id="calk">This week</div><small id="calr">Dec 14 to 20</small></div>
+     <div class="cal wk" id="cal"></div>
      <div class="lg"><span style="--c:var(--acc)">Listened</span><span style="--c:#1c2346">Night Owl</span><span style="--c:#c08a2e">First of the Day</span></div>
+     <div class="wks"><div class="full">Week 1<br>✓</div><div class="full">Week 2<br>✓</div><div class="now">Week 3<br>2 of 5</div><div>Week 4</div></div>
+     <p class="reg">Any 5 days in a week makes it a full week, and each one earns The Regular. One off day never breaks it.</p>
+     <button class="tap" id="calx"><i></i>See the whole month</button>
     </div>
     <div class="paper"><div class="k">On your jacket</div>
      <div class="jk" id="jk"></div>
@@ -408,7 +423,7 @@ h1{margin-top:16px;font-weight:300;font-size:clamp(26px,7vw,34px);letter-spacing
    <li>"Keep this badge" saves it: <span>email first (the more you save, the more of the site opens up), then pick where your collection lives: guitar case, road case, record sleeve or jacket. The badge lands on it.</span></li>
    <li>The first badge opens the reveal: six badges come up one at a time, straight and still, <span>yours lit, the rest waiting. Then badge → patch → key, and the locked Back Porch door.</span></li>
    <li>Email shows up once, quietly, at the bottom. <span>A returning phone never sees it again after saving.</span></li>
-   <li>"Daily collector" shows someone 23 days in: <span>welcomed back by first name, a December calendar of the days they came back (no streak guilt, missed days just stay quiet), what's on their jacket with counts, the Back Porch key filling up, and what's still up for grabs today.</span></li>
+   <li>"Daily collector" shows someone 23 days in: <span>welcomed back by first name, this week as one row of dots (tap to see the month), full weeks counted on any 5 of 7 days so one off day never breaks it, each full week earning The Regular, what's on their jacket with counts, the Back Porch key filling up, and what's still up for grabs today.</span></li>
    <li>One gesture hint on screen at a time. <span>Here: swipe down to go back.</span></li>
   </ol>
   <div class="q">Badges: your four picks (45, coaster, key tag, stamp) made with human limits. Names and words are drafts for you to design over. Tap the three scenarios up top to see each first badge.</div>
@@ -531,7 +546,8 @@ $('sv').addEventListener('submit',e=>{e.preventDefault();toast('Mockup: a sign-i
 
 /* daily collector: a few weeks in */
 const DAYS={1:'on',2:'on',3:'ow',4:'on',5:'on',7:'on',8:'ow',9:'fd',10:'on',11:'on',12:'ow',13:'on',15:'fd',16:'on td'};
-$('cal').innerHTML=['M','T','W','T','F','S','S'].map(d=>`<i>${d}</i>`).join('')+'<div></div>'+Array.from({length:31},(_,k)=>{const d=k+1,c=DAYS[d]||'';return `<div class="${c.includes('ow')||c.includes('fd')?'on '+c:c}">${d}</div>`}).join('');
+$('cal').innerHTML=['M','T','W','T','F','S','S'].map(d=>`<i>${d}</i>`).join('')+'<div></div>'+Array.from({length:31},(_,k)=>{const d=k+1,c=DAYS[d]||'';const cw=d>=14&&d<=20?' cw':'';return `<div class="${(c.includes('ow')||c.includes('fd')?'on '+c:c)+cw}">${d}</div>`}).join('');
+$('calx').onclick=()=>{const m=$('cal').classList.toggle('wk');$('calk').textContent=m?'This week':'December';$('calr').textContent=m?'Dec 14 to 20':'2 full weeks so far';$('calx').lastChild.textContent=m?'See the whole month':'Just this week'};
 const JK=[['night','Night Owl','×9 nights'],['rep','On Repeat','×4 · Slow Down'],['today','First of Day','Dec 9 · Dec 15'],['ever','First Listener','Slow Down'],['lucky','Lucky Caller','No. 100'],['album','Full Album','3 songs to go']];
 $('daily').onclick=()=>{document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed','false'));sc='ever';reset();
  $('jk').innerHTML=JK.map(([k,n,h],i)=>`<div class="pc${k==='album'?' nx':''}" style="--i:${i}">${BADGE[k]()}<b>${n}</b><em>${h}</em></div>`).join('');
