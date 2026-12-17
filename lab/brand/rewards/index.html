@@ -235,6 +235,52 @@ h1{margin-top:16px;font-weight:300;font-size:clamp(26px,7vw,34px);letter-spacing
 .toast{position:absolute;left:50%;bottom:20px;translate:-50% 0;padding:8px 14px;border-radius:4px;background:rgba(20,14,12,.82);color:#fff;font-size:13px;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1}
 
+
+/* daily collector: someone a few weeks in */
+.v4{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;padding:22px 18px 30px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;opacity:0;pointer-events:none;transition:opacity 1.2s cubic-bezier(.2,.7,.2,1);background:linear-gradient(180deg,var(--glow2) 0%,var(--room) 46%,color-mix(in srgb,var(--room) 70%,var(--floor)) 100%)}
+.v4::-webkit-scrollbar{display:none}
+.v4 .bd{opacity:.3;position:fixed}
+.ph.dl .v4{opacity:1;pointer-events:auto}
+.ph.dl .v1{opacity:0;pointer-events:none}
+.v4>*{position:relative}
+.v4 .top button{all:unset;cursor:pointer}
+.v4 .wt{margin-top:30px;font-weight:300;font-size:24px;letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;line-height:1.2;text-align:center}
+.v4 .wb{margin-top:9px;font:500 10.5px/1 Jost,sans-serif;letter-spacing:.26em;text-transform:uppercase;opacity:.62}
+.v4 .rule{opacity:1}
+.tal{display:flex;justify-content:center;gap:26px;margin-top:18px;text-align:center}
+.tal b{display:block;font-weight:300;font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.tal span{display:block;margin-top:6px;font:500 9px/1.3 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.65}
+.v4 .paper{margin-top:22px;transform:rotate(-.6deg);opacity:1;display:block}
+.v4 .paper+.paper{transform:rotate(.4deg);margin-top:18px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px 0;margin-top:14px;text-align:center}
+.cal i{font:normal 11px/1 Jost,sans-serif;letter-spacing:.1em;color:#8b9192;text-transform:uppercase}
+.cal div{position:relative;height:36px;font:12px/1 'Courier Prime','Courier New',monospace;color:#b9b6ad;padding-top:2px}
+.cal div.on{color:#1f2324}
+.cal div.on::after{content:"";position:absolute;left:50%;top:24px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 20%,transparent)}
+.cal div.ow::after{background:#1c2346;box-shadow:0 0 0 3px rgba(28,35,70,.16)}
+.cal div.fd::after{background:#c08a2e;box-shadow:0 0 0 3px rgba(192,138,46,.2)}
+.cal div.td{color:#1f2324;font-weight:700}
+.cal div.td::before{content:"";position:absolute;left:50%;top:-4px;width:22px;height:22px;margin-left:-11px;border:1px solid rgba(31,35,36,.35);border-radius:50%}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font:500 9px/1 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#5f6869}
+.lg span{display:inline-flex;align-items:center;gap:6px}
+.lg span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+.jk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;margin-top:16px}
+.jk .pc{text-align:center}
+.jk svg{width:82%;height:auto;display:block;margin:0 auto;overflow:visible;opacity:0}
+.ph.dl .jk svg{animation:haze 1.1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.5s + var(--i)*.2s)}
+.jk b{display:block;margin-top:8px;font:500 9px/1.3 Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#1f2324}
+.jk em{display:block;margin-top:3px;font:normal 11.5px/1.3 'Courier Prime','Courier New',monospace;color:#5f6869}
+.jk .nx svg{opacity:0;filter:grayscale(1)}.ph.dl .jk .nx svg{animation-name:hazelk}
+.kp{margin-top:18px}
+.kp .bar{position:relative;height:2px;margin-top:12px;background:rgba(31,35,36,.12);border-radius:2px}
+.kp .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:#1f2324;border-radius:2px;transition:width 2.4s cubic-bezier(.2,.7,.2,1) .8s}
+.ph.dl .kp .bar i{width:40%}
+.kp .bar u{position:absolute;right:-4px;top:-3.5px;width:9px;height:9px;border-radius:50%;background:#fff6e6;box-shadow:0 0 0 1.5px #1f2324,0 0 10px 3px rgba(255,214,150,.9);animation:glow 3s ease-in-out infinite alternate}
+.kp small{display:flex;justify-content:space-between;gap:12px;margin-top:9px;white-space:nowrap;font:500 9.5px/1.4 Jost,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#5f6869}
+.tdy{margin-top:22px;text-align:center}
+.tdy .k{color:inherit;opacity:.7}
+.tdy p{margin-top:8px;font-size:14.5px;line-height:1.55;max-width:290px}
+.v4 .acts{opacity:1;margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:12px}
 /* notes for Marco */
 .nt h2{font-weight:400;font-size:26px;line-height:1.15}
 .nt ol{margin-top:14px;padding-left:20px;display:grid;gap:10px;font-size:15px;line-height:1.5}
@@ -250,6 +296,7 @@ h1{margin-top:16px;font-weight:300;font-size:clamp(26px,7vw,34px);letter-spacing
    <button class="kc sm" data-s="today" aria-pressed="false">First today</button>
    <button class="kc sm" data-s="night" aria-pressed="false">Night Owl</button>
    <button class="kc sm" id="friend">Open a friend's link</button>
+   <button class="kc sm" id="daily">Daily collector</button>
    <p>Mockup controls. Counts other than 0 to 1 are sample numbers.</p>
   </div>
 
@@ -326,6 +373,24 @@ h1{margin-top:16px;font-weight:300;font-size:clamp(26px,7vw,34px);letter-spacing
      <div class="acts" style="opacity:1"><button class="ink" id="enter">Start listening</button><div class="taps"><button class="tap" id="who"><i></i>Who's Marco?</button></div></div>
     </div></div>
    </div>
+   <div class="v4" id="v4">
+    <img class="bd" src="../../../music/slow-down.jpg" alt="">
+    <div class="top"><button id="dlback">← Records</button><span>Your jacket</span></div>
+    <div class="wt">Welcome back, Mary</div>
+    <div class="wb">Day 23 · with me since Nov 24</div>
+    <div class="rule" style="margin-top:16px"></div>
+    <div class="tal"><div><b>41</b><span>songs to<br>the last note</span></div><div><b>14</b><span>of 16 days<br>this month</span></div><div><b>17</b><span>badges<br>collected</span></div></div>
+    <div class="paper"><div class="k">December</div>
+     <div class="cal" id="cal"></div>
+     <div class="lg"><span style="--c:var(--acc)">Listened</span><span style="--c:#1c2346">Night Owl</span><span style="--c:#c08a2e">First of the Day</span></div>
+    </div>
+    <div class="paper"><div class="k">On your jacket</div>
+     <div class="jk" id="jk"></div>
+     <div class="kp"><div class="k" style="color:#1f2324;opacity:.8">The Back Porch key</div><div class="bar"><i><u></u></i></div><small><span>4 of 10 patches</span><span>3 badges = 1 patch</span></small></div>
+    </div>
+    <div class="tdy"><div class="k">Today</div><p>Someone beat you to First of the Day at 6:02 am. Night Owl opens again at midnight.</p></div>
+    <div class="acts"><button class="ink" id="dlplay">Today's song</button><div class="taps"><button class="tap" id="dlnew"><i></i>What's new since yesterday</button></div></div>
+   </div>
    <div class="toast" id="toast"></div>
    <div class="hold" role="dialog" aria-label="Almost there"><div class="hl" style="font-size:30px;letter-spacing:.2em">You're close</div><div class="sub2">Something unlocks at the last note.</div><p id="hl">0:07 left</p><div class="ks2"><button class="kc go" id="stay">Stay for it</button><button class="kc sm glass" id="go">Leave anyway</button></div></div>
   </div>
@@ -343,6 +408,7 @@ h1{margin-top:16px;font-weight:300;font-size:clamp(26px,7vw,34px);letter-spacing
    <li>"Keep this badge" saves it: <span>email first (the more you save, the more of the site opens up), then pick where your collection lives: guitar case, road case, record sleeve or jacket. The badge lands on it.</span></li>
    <li>The first badge opens the reveal: six badges come up one at a time, straight and still, <span>yours lit, the rest waiting. Then badge → patch → key, and the locked Back Porch door.</span></li>
    <li>Email shows up once, quietly, at the bottom. <span>A returning phone never sees it again after saving.</span></li>
+   <li>"Daily collector" shows someone 23 days in: <span>welcomed back by first name, a December calendar of the days they came back (no streak guilt, missed days just stay quiet), what's on their jacket with counts, the Back Porch key filling up, and what's still up for grabs today.</span></li>
    <li>One gesture hint on screen at a time. <span>Here: swipe down to go back.</span></li>
   </ol>
   <div class="q">Badges: your four picks (45, coaster, key tag, stamp) made with human limits. Names and words are drafts for you to design over. Tap the three scenarios up top to see each first badge.</div>
@@ -462,6 +528,17 @@ v2.addEventListener('touchend',e=>{if(y0!=null&&e.changedTouches[0].clientY-y0>7
 v2.addEventListener('wheel',e=>{if(v2.scrollTop<=0&&e.deltaY<-40)back()},{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')back()});
 $('sv').addEventListener('submit',e=>{e.preventDefault();toast('Mockup: a sign-in link would go to that inbox')});
+
+/* daily collector: a few weeks in */
+const DAYS={1:'on',2:'on',3:'ow',4:'on',5:'on',7:'on',8:'ow',9:'fd',10:'on',11:'on',12:'ow',13:'on',15:'fd',16:'on td'};
+$('cal').innerHTML=['M','T','W','T','F','S','S'].map(d=>`<i>${d}</i>`).join('')+'<div></div>'+Array.from({length:31},(_,k)=>{const d=k+1,c=DAYS[d]||'';return `<div class="${c.includes('ow')||c.includes('fd')?'on '+c:c}">${d}</div>`}).join('');
+const JK=[['night','Night Owl','×9 nights'],['rep','On Repeat','×4 · Slow Down'],['today','First of Day','Dec 9 · Dec 15'],['ever','First Listener','Slow Down'],['lucky','Lucky Caller','No. 100'],['album','Full Album','3 songs to go']];
+$('daily').onclick=()=>{document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed','false'));sc='ever';reset();
+ $('jk').innerHTML=JK.map(([k,n,h],i)=>`<div class="pc${k==='album'?' nx':''}" style="--i:${i}">${BADGE[k]()}<b>${n}</b><em>${h}</em></div>`).join('');
+ $('v4').scrollTop=0;ph.classList.remove('dl');void ph.offsetWidth;ph.classList.add('dl')};
+$('dlback').onclick=()=>ph.classList.remove('dl');
+$('dlplay').onclick=()=>{ph.classList.remove('dl');toast('Mockup: plays a song you haven\'t finished yet')};
+$('dlnew').onclick=()=>toast('Mockup: 2 people finished A Million to One overnight');
 document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sc=b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));reset()});
 paint();ui();
 }</script>
